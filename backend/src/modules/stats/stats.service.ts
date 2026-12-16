@@ -19,8 +19,7 @@ export type CityEquipmentSummaryRow = {
   education_count: string;
   health_count: string;
   commerce_count: string;
-  sport_count: string;
-  other_count: string;
+  sport_culture_count: string;
 };
 
 function buildCitySocialSummaryWhere(
@@ -277,8 +276,7 @@ export class StatsService {
         education_count::text,
         health_count::text,
         commerce_count::text,
-        sport_count::text,
-        other_count::text
+        sport_culture_count::text
       FROM app_city_equipment_summary
       ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
       ORDER BY code_commune

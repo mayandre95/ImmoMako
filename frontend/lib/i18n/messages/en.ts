@@ -169,6 +169,7 @@ export const en = {
     infoIrisMany:
       "Neighbourhood-level (IRIS) breakdown available for {count} areas.",
     hintMedianIncome: "€/year per household",
+    hintNotPublished: "Not published for this commune",
     hintPovertyRate: "Below poverty line",
     hintInequality: "Smaller ratio means incomes are closer together",
     hintInequalityWithIncomes:
@@ -178,24 +179,30 @@ export const en = {
     hintIrisMany: "{count} neighbourhoods",
   },
   equipment: {
-    title: "Public equipment",
-    description: "Schools, health and shops",
-    sourceName: "INSEE public facilities",
+    title: "Everyday services",
+    description: "Schools, health, shops, sport and culture",
+    sourceName: "INSEE facilities database (BPE)",
     sourceAbout:
-      "Schools, health services, shops, and leisure facilities open to residents.",
+      "Services people use day to day. Restaurants, taxis, tradespeople, estate agencies and medical specialists are not counted.",
     sourceVintage: "Reference year: {year}",
     total: "Total",
     education: "Education",
     health: "Health",
-    commerceSport: "Shops & leisure",
-    infoTotal: "All public facilities counted in the commune.",
-    infoEducation: "Schools, libraries, and similar education facilities.",
-    infoHealth: "Hospitals, pharmacies, and other care facilities.",
-    infoCommerceSport: "Shops, leisure venues, and other local services.",
+    commerce: "Shops",
+    sportCulture: "Sport & culture",
+    infoTotal:
+      "Sum of the four categories. Divided by the population, it gives the \"Amenities per inhabitant\" score.",
+    infoEducation: "Nursery, primary, middle and high schools.",
+    infoHealth:
+      "GPs, dentists, nurses, physiotherapists, pharmacies, laboratories, health centres and hospitals. Each professional counts as one.",
+    infoCommerce: "Food shops, newsagents and post office service points.",
+    infoSportCulture:
+      "Sports halls, pitches, pools, gyms, cinemas, libraries, conservatories, museums and theatres.",
     hintTotal: "In the commune",
-    hintEducation: "Schools & libraries",
-    hintHealth: "Hospitals & pharmacies",
-    hintCommerceSport: "Shops & leisure",
+    hintEducation: "Nursery to high school",
+    hintHealth: "Everyday care, pharmacies & hospitals",
+    hintCommerce: "Food, press & post",
+    hintSportCulture: "Sports halls, cinemas, libraries…",
   },
   opportunity: {
     title: "Opportunity score",
@@ -259,7 +266,6 @@ export const en = {
       "Sale prices not available: Alsace, Moselle and Mayotte are not part of the public sales data.",
     noSales: "No home sale recorded over the last 12 months.",
     tooFewSales: "Fewer than 5 sales over the last 12 months: the median price would not be reliable.",
-    income: "Income not published at commune level.",
     socialMix: "Socio-professional categories not published.",
     equipment: "Facilities per inhabitant not available.",
     safety: "Recorded crime not available.",

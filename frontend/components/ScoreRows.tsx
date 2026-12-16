@@ -12,7 +12,6 @@ const MISSING_DATA_KEYS: Record<MissingData, MessageKey> = {
   price_not_published: "missing.priceNotPublished",
   no_sales: "missing.noSales",
   too_few_sales: "missing.tooFewSales",
-  income: "missing.income",
   social_mix: "missing.socialMix",
   equipment: "missing.equipment",
   safety: "missing.safety",

@@ -31,13 +31,13 @@ export function SocialStatCards({ row, irisCount = 0, opportunity, loading }: Pr
       label: t("social.medianIncome"),
       value: loading ? t("common.ellipsis") : fmt.formatEuro(parseNumeric(row?.median_income_eur)),
       info: t("social.infoMedianIncome"),
-      hint: t("social.hintMedianIncome"),
+      hint: t(!loading && row?.median_income_eur == null ? "social.hintNotPublished" : "social.hintMedianIncome"),
     },
     {
       label: t("social.povertyRate"),
       value: loading ? t("common.ellipsis") : fmt.formatPercent(parseNumeric(row?.poverty_rate)),
       info: t("social.infoPovertyRate"),
-      hint: t("social.hintPovertyRate"),
+      hint: t(!loading && row?.poverty_rate == null ? "social.hintNotPublished" : "social.hintPovertyRate"),
     },
     // INSEE stopped publishing these two per commune in 2023: shown only when available.
     ...(inequalityRatio == null

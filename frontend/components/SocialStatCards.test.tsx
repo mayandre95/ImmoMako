@@ -42,6 +42,7 @@ describe("SocialStatCards", () => {
   it("shows dashes when row is missing", () => {
     render(<SocialStatCards row={null} />);
     expect(screen.getAllByText("-")).toHaveLength(2);
+    expect(screen.getAllByText("Not published for this commune")).toHaveLength(2);
   });
 
   it("shows ellipsis while loading", () => {

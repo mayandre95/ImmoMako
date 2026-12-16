@@ -3,17 +3,12 @@
 Load INSEE BPE (Base Permanente des Équipements) CSV into raw_bpe_equipement.
 
 BPE is distributed as a ZIP archive containing a semicolon-delimited CSV.
-One row per équipement. Key column: TYPEQU (equipment type code, e.g. C101
+One row per équipement. Key column: TYPEQU (equipment type code, e.g. C107
 for école maternelle). DCIRIS encodes the IRIS code (9 chars) or commune
 code (5 chars) - the first 5 chars always give the commune.
 
-Useful TYPEQU families:
-  C1xx  Enseignement (C101 maternelle, C102 primaire, C201 collège, C301 lycée)
-  D1xx  Médecins (D101 omnipraticien, D106 pédiatre)
-  A5xx  Commerce alimentaire (A504 supermarché, A505 hypermarché)
-  F1xx  Sport (F101 salle multisports)
-
-Full nomenclature: https://www.insee.fr/fr/statistiques/3568614
+Codes change between editions. Types counted by the app: dbt/seeds/bpe_daily_service.csv.
+Full nomenclature: https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv
 
 Environment:
   DATABASE_URL  PostgreSQL connection URI

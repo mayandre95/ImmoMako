@@ -81,7 +81,7 @@ models:
           - unique
 
   - name: app_city_equipment_summary
-    description: BPE equipment counts per commune.
+    description: Everyday services per commune (BPE), by category.
     columns:
       - name: code_commune
         tests:
@@ -115,7 +115,7 @@ models:
       - name: qpv_count
         description: Number of priority districts (QPV). NULL for arrondissements, where it is not published.
       - name: equipment_per_1000
-        description: BPE facilities per 1,000 inhabitants.
+        description: Everyday services (BPE) per 1,000 inhabitants.
       - name: crime_rate_per_1000
         description: Recorded crimes per 1,000 inhabitants, with the SSMSI estimate for confidential counts.
       - name: property_tax_rate_pct
@@ -127,13 +127,13 @@ models:
       - name: price_to_capacity_ratio
         description: Median sale value ÷ borrowing capacity (>1 = out of reach on the local median income).
       - name: is_ranked
-        description: True when no data is missing.
+        description: True when the four criteria are known.
         tests:
           - not_null
       - name: missing_data
         description: >
           Why the commune is not ranked: split_by_arrondissement, price_not_published, no_sales,
-          too_few_sales, income, social_mix, equipment, safety. Empty when ranked.
+          too_few_sales, social_mix, equipment, safety. Empty when ranked.
         tests:
           - not_null
       - name: composite_score

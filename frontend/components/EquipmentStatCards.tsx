@@ -36,15 +36,16 @@ export function EquipmentStatCards({ row, loading }: Props) {
       hint: t("equipment.hintHealth"),
     },
     {
-      label: t("equipment.commerceSport"),
-      value: loading
-        ? t("common.ellipsis")
-        : formatCount(
-            sumCounts(row?.commerce_count, row?.sport_count, row?.other_count),
-            fmt,
-          ),
-      info: t("equipment.infoCommerceSport"),
-      hint: t("equipment.hintCommerceSport"),
+      label: t("equipment.commerce"),
+      value: loading ? t("common.ellipsis") : formatCount(row?.commerce_count, fmt),
+      info: t("equipment.infoCommerce"),
+      hint: t("equipment.hintCommerce"),
+    },
+    {
+      label: t("equipment.sportCulture"),
+      value: loading ? t("common.ellipsis") : formatCount(row?.sport_culture_count, fmt),
+      info: t("equipment.infoSportCulture"),
+      hint: t("equipment.hintSportCulture"),
     },
   ];
 
@@ -82,19 +83,4 @@ function formatCount(
 ): string {
   const n = parseNumeric(value);
   return n != null ? fmt.formatFrNumber(n) : fmt.formatFrNumber(null);
-}
-
-function sumCounts(
-  ...values: Array<string | null | undefined>
-): string | null {
-  let total = 0;
-  let hasValue = false;
-  for (const value of values) {
-    const n = parseNumeric(value);
-    if (n != null) {
-      total += n;
-      hasValue = true;
-    }
-  }
-  return hasValue ? String(total) : null;
 }

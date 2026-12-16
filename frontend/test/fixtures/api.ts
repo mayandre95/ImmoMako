@@ -46,8 +46,7 @@ export const fixtureEquipmentSummary: CityEquipmentSummaryRow = {
   education_count: "4",
   health_count: "2",
   commerce_count: "3",
-  sport_count: "2",
-  other_count: "1",
+  sport_culture_count: "2",
 };
 
 export const fixtureSocialSummary: CitySocialSummaryRow = {

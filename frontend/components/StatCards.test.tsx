@@ -17,7 +17,9 @@ describe("StatCards", () => {
     );
     expect(screen.getByText(/4,500\s*€/)).toBeInTheDocument();
     expect(screen.getByText(/120,000/)).toBeInTheDocument();
-    expect(screen.getByText(/2020-01-15/)).toBeInTheDocument();
+    expect(screen.getByText("15 Jan 2020 → 1 Jun 2024")).toBeInTheDocument();
+    const labels = screen.getAllByText(/^(period|sales)$/i).map((el) => el.textContent);
+    expect(labels[0]).toMatch(/period/i);
   });
 
   it("shows em dash when summary is null", () => {

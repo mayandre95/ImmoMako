@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  formatDate,
+  formatPeriod,
   formatEuro,
   formatFrNumber,
   formatMonthLabel,
@@ -95,5 +97,17 @@ describe("formatMonthLabel", () => {
 
   it("falls back to YYYY-MM prefix for invalid dates", () => {
     expect(formatMonthLabel("not-a-date")).toBe("not-a-d");
+  });
+});
+
+describe("formatDate", () => {
+  it("uses the reader's usual order", () => {
+    expect(formatDate("2025-01-30T00:00:00.000Z", "fr")).toBe("30-01-2025");
+    expect(formatDate("2025-01-30T00:00:00.000Z", "en")).toBe("30 Jan 2025");
+  });
+
+  it("shows a dash without a valid date", () => {
+    expect(formatDate(null, "fr")).toBe("-");
+    expect(formatPeriod("2025-01-30", null, "fr")).toBe("-");
   });
 });

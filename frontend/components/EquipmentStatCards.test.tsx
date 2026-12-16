@@ -13,25 +13,21 @@ describe("EquipmentStatCards", () => {
 
   it("shows dashes when row is missing", () => {
     render(<EquipmentStatCards row={null} />);
-    expect(screen.getAllByText("-")).toHaveLength(4);
+    expect(screen.getAllByText("-")).toHaveLength(5);
   });
 
   it("shows ellipsis while loading", () => {
     render(<EquipmentStatCards row={null} loading />);
-    expect(screen.getAllByText("…")).toHaveLength(4);
+    expect(screen.getAllByText("…")).toHaveLength(5);
   });
 
-  it("sums commerce, sport and other in combined card", () => {
+  it("shows shops apart from sport and culture", () => {
     render(
       <EquipmentStatCards
-        row={{
-          ...fixtureEquipmentSummary,
-          commerce_count: "3",
-          sport_count: "2",
-          other_count: "1",
-        }}
+        row={{ ...fixtureEquipmentSummary, commerce_count: "31", sport_culture_count: "27" }}
       />,
     );
-    expect(screen.getByText("6")).toBeInTheDocument();
+    expect(screen.getByText("31")).toBeInTheDocument();
+    expect(screen.getByText("27")).toBeInTheDocument();
   });
 });

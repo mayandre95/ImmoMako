@@ -164,7 +164,7 @@ describe("HomeDashboard", () => {
     expect(
       screen.getByRole("heading", { name: /Social indicators/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Public equipment/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Everyday services/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Opportunity score/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Price history per m²/i })).toBeInTheDocument();
   });

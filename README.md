@@ -31,7 +31,7 @@ flowchart LR
 | DVF géolocalisées | DGFiP / Etalab | prix de vente, surface, type de bien |
 | COG | INSEE | référentiel communes, départements, régions |
 | FiLoSoFi | INSEE | revenu médian, taux de pauvreté |
-| BPE | INSEE | équipements (écoles, santé, commerces, sport) |
+| BPE | INSEE | services du quotidien (écoles, santé, commerces, sport, culture) |
 | Recensement, CSP | INSEE | diversité socioprofessionnelle |
 | QPV | ANCT | quartiers prioritaires |
 | Taux de crédit immobilier (MIR) | BCE | capacité d'emprunt |
@@ -52,7 +52,7 @@ habitant (15 %) et sécurité (10 %).
 | Choix | Pourquoi |
 |---|---|
 | La mixité sociale mesure seulement la diversité des catégories socioprofessionnelles | Noter le revenu ou la pauvreté ferait monter les communes riches, pas les communes mixtes. Ces chiffres sont affichés, sans compter dans le score. |
-| Une commune n'est classée que si ses prix (au moins 5 ventes sur un an), ses revenus et les quatre critères sont connus | Une note calculée sur des données manquantes serait trompeuse. L'application affiche la raison. |
+| Une commune n'est classée que si ses quatre critères sont connus, avec au moins 5 ventes sur un an | Une note calculée sur des données manquantes serait trompeuse. L'application affiche la raison. |
 | Paris, Lyon et Marseille sont classées par arrondissement | Les prix varient trop dans ces villes pour une seule note. |
 
 **Couverture.** Les 101 départements sont affichés, mais certaines données ne sont pas publiées partout :
@@ -61,7 +61,7 @@ habitant (15 %) et sécurité (10 %).
 |---|---|---|---|
 | Métropole (hors ligne suivante), La Réunion | oui | oui | oui |
 | Bas-Rhin, Haut-Rhin, Moselle | non | oui | non |
-| Guadeloupe, Martinique, Guyane | oui | non | non |
+| Guadeloupe, Martinique, Guyane | oui | non | oui, revenu signalé « non publié » |
 | Mayotte | non | non | non |
 
 **Limites.** Le budget ne compte pas les frais de notaire. Les prix mélangent maisons et

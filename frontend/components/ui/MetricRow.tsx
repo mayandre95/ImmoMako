@@ -36,7 +36,7 @@ export function MetricRow({ label, value, hint, info, loading, highlight }: Prop
         ) : null}
       </div>
       <p
-        className={`mt-1 font-bold tabular-nums tracking-tight text-ink-900 dark:text-ink-50 ${
+        className={`mt-1 whitespace-pre-line font-bold tabular-nums tracking-tight text-ink-900 dark:text-ink-50 ${
           highlight ? "text-xl" : "text-lg"
         } ${loading ? "animate-pulse text-ink-400" : ""}`}
         title={value}

@@ -173,8 +173,7 @@ class MockDbService {
             education_count: '2',
             health_count: '1',
             commerce_count: '1',
-            sport_count: '1',
-            other_count: '0',
+            sport_culture_count: '1',
           },
         ],
       };

@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: bpe_daily_service
+    description: >
+      Facility types counted as everyday services, with the labels of the BPE 2025 nomenclature
+      (https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv). Every other type
+      (taxis, building trades, estate agencies, restaurants, specialists...) is loaded but not counted.
+    columns:
+      - name: typequ
+        tests:
+          - not_null
+          - unique
+      - name: equipment_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: [education, health, commerce, sport_culture]

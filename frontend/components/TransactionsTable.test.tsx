@@ -34,7 +34,7 @@ describe("TransactionsTable", () => {
   it("renders transaction rows in a table", () => {
     render(<TransactionsTable rows={[row]} />);
     expect(screen.getByRole("table")).toBeInTheDocument();
-    expect(screen.getByText("2021-03-15")).toBeInTheDocument();
+    expect(screen.getByText("15 Mar 2021")).toBeInTheDocument();
     expect(screen.getByText("Apartment")).toBeInTheDocument();
     expect(screen.getByText(/450,000\s*€/)).toBeInTheDocument();
     expect(screen.getByText(/45 m²/)).toBeInTheDocument();

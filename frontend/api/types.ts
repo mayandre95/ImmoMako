@@ -89,8 +89,7 @@ export type CityEquipmentSummaryRow = {
   education_count: string;
   health_count: string;
   commerce_count: string;
-  sport_count: string;
-  other_count: string;
+  sport_culture_count: string;
 };
 
 export type CitySocialSummaryRow = {
@@ -130,7 +129,6 @@ export type MissingData =
   | "price_not_published"
   | "no_sales"
   | "too_few_sales"
-  | "income"
   | "social_mix"
   | "equipment"
   | "safety";

@@ -30,6 +30,14 @@ export function StatCards({
 
   const items = [
     {
+      label: t("dvf.dateRange"),
+      value: loading
+        ? t("common.ellipsis")
+        : fmt.formatPeriod(summary?.min_date_mutation, summary?.max_date_mutation),
+      info: t("dvf.infoDateRange"),
+      hint: t("dvf.hintDateRange"),
+    },
+    {
       label: t("dvf.transactions"),
       value: loading
         ? t("common.ellipsis")
@@ -50,16 +58,6 @@ export function StatCards({
       value: loading ? t("common.ellipsis") : fmt.formatEuro(medianM2),
       info: t("dvf.infoMedianPricePerSqm"),
       hint: t("dvf.hintMedianPricePerSqm"),
-    },
-    {
-      label: t("dvf.dateRange"),
-      value: loading
-        ? t("common.ellipsis")
-        : summary?.min_date_mutation && summary?.max_date_mutation
-          ? `${summary.min_date_mutation.slice(0, 10)} → ${summary.max_date_mutation.slice(0, 10)}`
-          : t("common.emDash"),
-      info: t("dvf.infoDateRange"),
-      hint: t("dvf.hintDateRange"),
     },
   ];
 

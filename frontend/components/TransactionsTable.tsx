@@ -46,7 +46,7 @@ export function TransactionsTable({ rows, loading }: Props) {
               className="border-b border-ink-100 last:border-0 dark:border-ink-800"
             >
               <td className="px-3 py-2 tabular-nums text-ink-900 dark:text-ink-50">
-                {tx.date_mutation?.slice(0, 10) ?? t("common.emDash")}
+                {fmt.formatDate(tx.date_mutation)}
               </td>
               <td className="px-3 py-2 text-ink-700 dark:text-ink-300">
                 {fmt.formatPropertyType(tx.type_local)}

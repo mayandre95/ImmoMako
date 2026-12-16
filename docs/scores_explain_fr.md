@@ -11,7 +11,7 @@ Pour chaque métrique :
 | **?** (popover) | Explication détaillée |
 | **Calcul** | Logique mathématique ou source de données (non affiché dans l'UI) |
 
-Ordre d'affichage sur le tableau de bord : **Marché immobilier** → **Indicateurs sociaux** → **Équipements publics** → **Score d'opportunité** → **Historique prix / m²**.
+Ordre d'affichage sur le tableau de bord : **Marché immobilier** → **Indicateurs sociaux** → **Services du quotidien** → **Score d'opportunité** → **Historique prix / m²**.
 
 Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platform/dbt/models/marts/app_opportunity_score.sql).
 
@@ -54,7 +54,7 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 
 | | |
 |---|---|
-| **Valeur** | Plage de dates (ex. `2020-01-15 → 2024-06-30`) |
+| **Valeur** | Plage de dates (ex. `15-01-2025 → 19-12-2025`, en anglais `15 Jan 2025 → 19 Dec 2025`) |
 | **Indice** | *Première à dernière vente* |
 | **?** | Dates de vente la plus ancienne et la plus récente dans cette vue. |
 | **Calcul** | `MIN` et `MAX` de `date_mutation` sur les ventes incluses dans le filtre. |
@@ -151,47 +151,28 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 
 ---
 
-## Équipements publics
+## Services du quotidien
 
-**Sous-titre :** Écoles, santé et commerces  
-**Source :** Équipements publics (INSEE) - *Écoles, santé, commerces et loisirs ouverts aux habitants.*  
+**Sous-titre :** Écoles, santé, commerces, sport et culture  
+**Source :** Base permanente des équipements (BPE, INSEE)  
 **Détail source :** *Millésime de référence : {année}*
 
-### Total
+Seuls les services utiles au quotidien sont comptés. La liste exacte des types, avec leurs libellés
+INSEE, est dans [`bpe_daily_service.csv`](../data_platform/dbt/seeds/bpe_daily_service.csv).
 
-| | |
-|---|---|
-| **Valeur** | Nombre entier |
-| **Indice** | *Dans la commune* |
-| **?** | Ensemble des équipements publics recensés dans la commune. |
-| **Calcul** | `equipment_total_count` - décompte BPE de tous les équipements (toutes catégories). Rapporté à 1 000 habitants, il donne la note **Équipements par habitant**. |
+| Carte | Colonne | Contenu |
+|---|---|---|
+| **Total** | `equipment_total_count` | somme des quatre catégories ; pour 1 000 habitants, elle donne la note **Équipements par habitant** |
+| **Éducation** | `education_count` | écoles maternelles et élémentaires, collèges, lycées |
+| **Santé** | `health_count` | généralistes, dentistes, infirmiers, kinésithérapeutes, pharmacies, laboratoires, centres de santé, hôpitaux |
+| **Commerces** | `commerce_count` | commerces alimentaires, presse, points de service de La Poste |
+| **Sport & culture** | `sport_culture_count` | équipements sportifs courants, cinémas, bibliothèques, conservatoires, musées, salles de spectacle |
 
-### Éducation
+Non comptés : restaurants, taxis, artisans du bâtiment, agences immobilières, médecins spécialistes,
+enseignement supérieur, tourisme.
 
-| | |
-|---|---|
-| **Valeur** | Nombre entier |
-| **Indice** | *Écoles & bibliothèques* |
-| **?** | Écoles, bibliothèques et équipements éducatifs similaires. |
-| **Calcul** | `education_count` - filtre BPE `equipment_category = 'education'`. |
-
-### Santé
-
-| | |
-|---|---|
-| **Valeur** | Nombre entier |
-| **Indice** | *Hôpitaux & pharmacies* |
-| **?** | Hôpitaux, pharmacies et autres structures de soins. |
-| **Calcul** | `health_count` - filtre BPE `equipment_category = 'health'`. |
-
-### Commerces & loisirs
-
-| | |
-|---|---|
-| **Valeur** | Nombre entier (somme affichée dans l'UI) |
-| **Indice** | *Commerces & loisirs* |
-| **?** | Commerces, loisirs et autres services de proximité. |
-| **Calcul** | Somme frontend de `commerce_count` + `sport_count` + `other_count` (pas un champ unique en base). |
+Limite : chaque équipement compte pour un, qu'il s'agisse d'un hôpital ou d'un terrain de pétanque.
+Les soignants, déclarés un par un, pèsent souvent plus de la moitié du total.
 
 ---
 
@@ -207,7 +188,7 @@ Chaque critère est une note **0-100** : la position de la commune parmi toutes 
 |---|---|---|---|
 | **Prix** | 50 % | prix médian au m² sur les 12 derniers mois de ventes ; moins cher = mieux | DVF |
 | **Mixité sociale** | 25 % | diversité des 6 catégories socioprofessionnelles ; plus varié = mieux | INSEE, recensement |
-| **Équipements par habitant** | 15 % | équipements pour 1 000 habitants ; plus = mieux | BPE |
+| **Équipements par habitant** | 15 % | services du quotidien pour 1 000 habitants ; plus = mieux | BPE |
 | **Sécurité** | 10 % | faits enregistrés pour 1 000 habitants ; moins = mieux | SSMSI |
 
 ```
@@ -235,14 +216,14 @@ prioritaires sont affichés sur la fiche mais ne comptent pas.
 
 ### Communes non classées
 
-Une commune est classée seulement si rien ne manque. Sinon la fiche affiche « Pas d'informations
+Une commune est classée seulement si ses quatre critères sont connus. Un revenu non publié (Guadeloupe,
+Martinique, Guyane, très petites communes) n'empêche pas le classement. Sinon la fiche affiche « Pas d'informations
 suffisantes pour classer cette commune » avec la raison (colonne `missing_data`) :
 
 | Code | Raison |
 |---|---|
 | `price_not_published` | Bas-Rhin, Haut-Rhin, Moselle et Mayotte ne figurent pas dans DVF |
 | `no_sales`, `too_few_sales` | aucune vente, ou moins de 5 sur un an |
-| `income` | revenu non publié (Guadeloupe, Martinique, Guyane, Mayotte, très petites communes) |
 | `social_mix`, `equipment`, `safety` | donnée du critère absente |
 | `split_by_arrondissement` | ville entière de Paris, Lyon ou Marseille : choisir un arrondissement |
 
@@ -267,7 +248,7 @@ suffisantes pour classer cette commune » avec la raison (colonne `missing_data`
 1. **Commencer par le contexte** : commune sélectionnée, filtres actifs (type de bien, période).
 2. **Marché immobilier** : chiffres bruts DVF (volume, prix, €/m²).
 3. **Indicateurs sociaux** : profil social (revenus, pauvreté, quartiers prioritaires).
-4. **Équipements publics** : décomptes BPE par catégorie.
+4. **Services du quotidien** : décomptes BPE par catégorie.
 5. **Score d'opportunité** : synthèse 0-100 - expliquer que c'est un **classement relatif** vs les autres communes, pas une note absolue.
 6. **Historique** : tendance dans le temps sur le même indicateur €/m².
 

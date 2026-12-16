@@ -7,7 +7,7 @@ SOURCES below, then run:
   python3 scripts/build_demo_sample.py <folder>
 
 Two reductions keep the sample small: at most SALES_PER_COMMUNE sales per commune, and only the
-facility types that the dbt models put in a category (schools, health, shops, sport).
+facility types counted as everyday services (dbt/seeds/bpe_daily_service.csv).
 """
 
 from __future__ import annotations
@@ -39,9 +39,9 @@ COMMUNES = ARRONDISSEMENTS | SPLIT_CITIES | {
     "73011", "74010", "74056", "86194",
 }
 
-BPE_TYPES = {
-    "C101", "C102", "C201", "C301", "D101", "D106", "D201", "D501", "A504", "A505", "F101",
-}
+SERVICES = Path(__file__).resolve().parents[1] / "dbt" / "seeds" / "bpe_daily_service.csv"
+with SERVICES.open(encoding="utf-8") as services:
+    BPE_TYPES = {row["typequ"] for row in csv.DictReader(services)}
 BPE_COLUMNS = ["AN", "DCIRIS", "DEP", "REG", "TYPEQU", "LAMBERT_X", "LAMBERT_Y", "QUALITE_XY"]
 RP_COLUMNS = ["IRIS", "COM", "P21_ACT1564"] + [f"C21_ACT1564_CS{n}" for n in range(1, 7)]
 

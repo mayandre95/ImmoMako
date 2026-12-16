@@ -27,12 +27,5 @@ SELECT
     CASE
         WHEN NULLIF(TRIM(dciris), '') IS NULL THEN NULL
         WHEN LENGTH(TRIM(dciris)) = 9 THEN TRIM(dciris)
-    END AS code_iris,
-    CASE
-        WHEN NULLIF(TRIM(typequ), '') IN ('C101', 'C102', 'C201', 'C301') THEN 'education'
-        WHEN NULLIF(TRIM(typequ), '') IN ('D101', 'D106', 'D201', 'D501') THEN 'health'
-        WHEN NULLIF(TRIM(typequ), '') IN ('A504', 'A505') THEN 'commerce'
-        WHEN NULLIF(TRIM(typequ), '') IN ('F101') THEN 'sport'
-        ELSE 'other'
-    END AS equipment_category
+    END AS code_iris
 FROM {{ source('raw', 'raw_bpe_equipement') }}

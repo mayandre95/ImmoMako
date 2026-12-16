@@ -173,6 +173,7 @@ export const fr: Messages = {
     infoIrisMany:
       "Détail par quartier (IRIS) disponible pour {count} zones.",
     hintMedianIncome: "€/an par ménage",
+    hintNotPublished: "Non publié pour cette commune",
     hintPovertyRate: "Sous le seuil de pauvreté",
     hintInequality: "Un ratio plus faible signifie des revenus plus proches",
     hintInequalityWithIncomes:
@@ -182,24 +183,30 @@ export const fr: Messages = {
     hintIrisMany: "{count} quartiers",
   },
   equipment: {
-    title: "Équipements publics",
-    description: "Écoles, santé et commerces",
-    sourceName: "Équipements publics (INSEE)",
+    title: "Services du quotidien",
+    description: "Écoles, santé, commerces, sport et culture",
+    sourceName: "Base permanente des équipements (INSEE)",
     sourceAbout:
-      "Écoles, santé, commerces et loisirs ouverts aux habitants.",
+      "Services utiles au quotidien. Les restaurants, taxis, artisans, agences immobilières et médecins spécialistes ne sont pas comptés.",
     sourceVintage: "Millésime de référence : {year}",
     total: "Total",
     education: "Éducation",
     health: "Santé",
-    commerceSport: "Commerces & loisirs",
-    infoTotal: "Ensemble des équipements publics recensés dans la commune.",
-    infoEducation: "Écoles, bibliothèques et équipements éducatifs similaires.",
-    infoHealth: "Hôpitaux, pharmacies et autres structures de soins.",
-    infoCommerceSport: "Commerces, loisirs et autres services de proximité.",
+    commerce: "Commerces",
+    sportCulture: "Sport & culture",
+    infoTotal:
+      "Somme des quatre catégories. Rapportée au nombre d'habitants, elle donne la note « Équipements par habitant ».",
+    infoEducation: "Écoles maternelles et élémentaires, collèges et lycées.",
+    infoHealth:
+      "Médecins généralistes, dentistes, infirmiers, kinésithérapeutes, pharmacies, laboratoires, centres de santé et hôpitaux. Un professionnel compte pour un.",
+    infoCommerce: "Commerces alimentaires, presse et points de service de La Poste.",
+    infoSportCulture:
+      "Gymnases, terrains, piscines, salles de sport, cinémas, bibliothèques, conservatoires, musées et salles de spectacle.",
     hintTotal: "Dans la commune",
-    hintEducation: "Écoles & bibliothèques",
-    hintHealth: "Hôpitaux & pharmacies",
-    hintCommerceSport: "Commerces & loisirs",
+    hintEducation: "De la maternelle au lycée",
+    hintHealth: "Soins courants, pharmacies & hôpitaux",
+    hintCommerce: "Alimentation, presse & poste",
+    hintSportCulture: "Gymnases, cinémas, bibliothèques…",
   },
   opportunity: {
     title: "Score d'opportunité",
@@ -263,7 +270,6 @@ export const fr: Messages = {
       "Prix de vente non disponibles : l'Alsace, la Moselle et Mayotte ne figurent pas dans les données publiques de ventes.",
     noSales: "Aucune vente de logement enregistrée sur les 12 derniers mois.",
     tooFewSales: "Moins de 5 ventes sur les 12 derniers mois : le prix médian ne serait pas fiable.",
-    income: "Revenus non publiés à l'échelle de la commune.",
     socialMix: "Catégories socioprofessionnelles non publiées.",
     equipment: "Nombre d'équipements par habitant non disponible.",
     safety: "Délinquance enregistrée non disponible.",

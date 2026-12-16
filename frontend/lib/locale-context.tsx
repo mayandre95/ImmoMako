@@ -14,10 +14,12 @@ import {
   translate,
 } from "@/lib/i18n";
 import {
+  formatDate,
   formatEuro,
   formatFrNumber,
   formatMonthLabel,
   formatPercent,
+  formatPeriod,
   formatPropertyType,
   formatScore,
 } from "@/lib/format";
@@ -90,6 +92,9 @@ export function useFormat() {
         opts?: Parameters<typeof formatFrNumber>[1],
       ) => formatFrNumber(n, opts, locale),
       formatEuro: (n: Parameters<typeof formatEuro>[0]) => formatEuro(n, locale),
+      formatDate: (iso: string | null | undefined) => formatDate(iso, locale),
+      formatPeriod: (from: string | null | undefined, to: string | null | undefined) =>
+        formatPeriod(from, to, locale),
       formatMonthLabel: (iso: string) => formatMonthLabel(iso, locale),
       formatPercent: (
         n: Parameters<typeof formatPercent>[0],

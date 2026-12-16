@@ -122,12 +122,12 @@ One file per level; the loader auto-detects the target table from the CSV header
 
 ```bash
 ./scripts/load_bpe.sh url --url 'https://www.insee.fr/fr/statistiques/fichier/8217525/BPE25.zip' --truncate --millesime 2025
-./scripts/load_bpe.sh url --url 'https://…' --typequ-filter C101,C102,C201,C301,D101,D201,D501,A504,A505 --truncate
+./scripts/load_bpe.sh url --url 'https://…' --typequ-filter C107,C108,C201,C301,D265,D307,B105,B207,F121,F303 --truncate
 ```
 
 - Env: `BPE_URL`
 - Format: semicolon-separated CSV inside a ZIP (or plain CSV / CSV.gz)
-- `--typequ-filter`: keep only listed equipment codes ([nomenclature](https://www.insee.fr/fr/statistiques/3568614))
+- `--typequ-filter`: keep only listed equipment codes ([nomenclature](https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv))
 - `--truncate`: `TRUNCATE` the whole `raw_bpe_equipement` table
 
 ### FiLoSoFi (revenus & pauvreté)
@@ -169,7 +169,7 @@ Default URLs (override via env):
 | `FILOSOFI_LEGACY_COMMUNE_URL` | Optional Filosofi 1 wide commune zip (`url-wide`) |
 | `FILOSOFI_IRIS_URL` | Filosofi 1 wide IRIS (`BASE_TD_FILO_IRIS_2021_DISP_CSV.zip`, `url-wide`) |
 
-Optional: `DVF_MAX_ROWS=100000` (trial cap), `BPE_TYPEQU_FILTER=C101,C102,…`, `SKIP_DBT=1` (raw load only).
+Optional: `DVF_MAX_ROWS=100000` (trial cap), `BPE_TYPEQU_FILTER=C107,C108,…`, `SKIP_DBT=1` (raw load only).
 
 Manual equivalent:
 
@@ -177,7 +177,7 @@ Manual equivalent:
 ./scripts/load_dvf.sh url --url 'https://…/dvf.csv.gz' --truncate
 ./scripts/load_cog.sh url --url 'https://…/v_commune_2024.csv' --truncate
 # … (see load_*.sh --help)
-./scripts/dbt.sh deps && ./scripts/dbt.sh run && ./scripts/dbt.sh test
+./scripts/dbt.sh deps && ./scripts/dbt.sh build
 ```
 
 ## dbt models

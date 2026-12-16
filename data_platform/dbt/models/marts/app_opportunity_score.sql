@@ -16,8 +16,9 @@
     - equipment_score   facilities per 1,000 inhabitants (BPE)
     - safety_score      recorded-crime rate (SSMSI), lower rate = higher score
 
-  A commune is ranked only when nothing is missing: missing_data lists the reasons otherwise and
-  its scores stay NULL. The API applies each user's own weights; composite_score uses the
+  A commune is ranked only when its four criteria are known: missing_data lists the reasons
+  otherwise and its scores stay NULL. Income is not one of them, so overseas departments without
+  published income are ranked too. The API applies each user's own weights; composite_score uses the
   defaults below, which can be overridden:
     dbt run --vars '{w_price: 0.4, w_social: 0.3, w_equipment: 0.2, w_safety: 0.1}'
 */
@@ -138,7 +139,6 @@ checked AS (
                     WHEN sale_count = 0 THEN 'no_sales'
                     ELSE 'too_few_sales'
                 END,
-                CASE WHEN median_income_eur IS NULL THEN 'income' END,
                 CASE WHEN csp_diversity_index IS NULL THEN 'social_mix' END,
                 CASE WHEN equipment_per_1000 IS NULL THEN 'equipment' END,
                 CASE WHEN crime_rate_per_1000 IS NULL THEN 'safety' END

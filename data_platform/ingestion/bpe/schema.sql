@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS raw_bpe_equipement (
     dciris              TEXT,  -- Code commune (5 chars) or code IRIS (9 chars)
     dep                 TEXT,  -- Code département
     reg                 TEXT,  -- Code région
-    typequ              TEXT,  -- Code type d'équipement (e.g. C101 = école maternelle)
+    typequ              TEXT,  -- Code type d'équipement (e.g. C107 = école maternelle)
     lambert_x           TEXT,  -- Coordonnée X Lambert 93
     lambert_y           TEXT,  -- Coordonnée Y Lambert 93
     qualite_xy          TEXT   -- Qualité du géocodage (Bonne/Acceptable/Mauvaise/Non géocodé)

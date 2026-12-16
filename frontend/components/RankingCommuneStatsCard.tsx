@@ -76,7 +76,7 @@ export function RankingCommuneStatsCard({
             : fmt.formatEuro(parseNumeric(social?.median_income_eur))
         }
         info={t("social.infoMedianIncome")}
-        hint={t("social.hintMedianIncome")}
+        hint={t(!loading && social?.median_income_eur == null ? "social.hintNotPublished" : "social.hintMedianIncome")}
         loading={loading}
       />
       <MetricRow
@@ -87,7 +87,7 @@ export function RankingCommuneStatsCard({
             : fmt.formatPercent(parseNumeric(social?.poverty_rate))
         }
         info={t("social.infoPovertyRate")}
-        hint={t("social.hintPovertyRate")}
+        hint={t(!loading && social?.poverty_rate == null ? "social.hintNotPublished" : "social.hintPovertyRate")}
         loading={loading}
       />
       {inequalityRatio == null ? null : (
@@ -143,6 +143,17 @@ export function RankingCommuneStatsCard({
 
       <SectionLabel>{t("ranking.sectionHousing")}</SectionLabel>
       <MetricRow
+        label={t("dvf.dateRange")}
+        value={
+          loading
+            ? t("common.ellipsis")
+            : fmt.formatPeriod(dvf?.min_date_mutation, dvf?.max_date_mutation)
+        }
+        info={t("dvf.infoDateRange")}
+        hint={t("dvf.hintDateRange")}
+        loading={loading}
+      />
+      <MetricRow
         label={t("dvf.transactions")}
         value={
           loading
@@ -167,19 +178,6 @@ export function RankingCommuneStatsCard({
         value={loading ? t("common.ellipsis") : fmt.formatEuro(medianM2)}
         info={t("dvf.infoMedianPricePerSqm")}
         hint={t("dvf.hintMedianPricePerSqm")}
-        loading={loading}
-      />
-      <MetricRow
-        label={t("dvf.dateRange")}
-        value={
-          loading
-            ? t("common.ellipsis")
-            : dvf?.min_date_mutation && dvf?.max_date_mutation
-              ? `${dvf.min_date_mutation.slice(0, 10)} → ${dvf.max_date_mutation.slice(0, 10)}`
-              : t("common.emDash")
-        }
-        info={t("dvf.infoDateRange")}
-        hint={t("dvf.hintDateRange")}
         loading={loading}
       />
 

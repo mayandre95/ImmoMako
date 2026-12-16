@@ -5,7 +5,7 @@
   )
 }}
 
--- Core: BPE équipement with valid commune code. Grain = one équipement (raw row).
+-- Core: BPE équipement with valid commune code, and its category when it is an everyday service. Grain = one équipement (raw row).
 SELECT
     raw_id AS normalized_equipment_id,
     ingested_at,
@@ -19,10 +19,11 @@ SELECT
     dep AS code_departement,
     reg AS code_region,
     typequ,
-    equipment_category,
+    COALESCE(s.equipment_category, 'other') AS equipment_category,
     lambert_x,
     lambert_y,
     qualite_xy
-FROM {{ ref('stg_bpe__equipement') }}
+FROM {{ ref('stg_bpe__equipement') }} e
+LEFT JOIN {{ ref('bpe_daily_service') }} s USING (typequ)
 WHERE code_commune IS NOT NULL
   AND typequ IS NOT NULL

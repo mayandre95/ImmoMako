@@ -48,3 +48,62 @@ models:
         tests:
           - not_null
           - unique
+
+  - name: stg_rates__interest_rate
+    description: Monthly housing-loan rates (ECB).
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_taxe_fonciere
+    description: Taxe foncière rates, one row per commune × exercice.
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_qpv
+    description: Quartiers prioritaires, one row per quartier × host commune.
+    columns:
+      - name: code_qp
+        tests:
+          - not_null
+      - name: code_commune
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - raw_id
+              - code_commune
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "code_commune ~ '^[0-9][0-9AB][0-9]{3}$'"
+
+  - name: stg_rp__csp
+    description: Active population by socio-professional category, one row per IRIS.
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_delinquance
+    description: Recorded crime, one row per commune × year × indicator.
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_codes_postaux
+    description: La Poste postal codes, one row per commune × postal code.
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique

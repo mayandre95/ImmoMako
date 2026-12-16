@@ -76,3 +76,52 @@ models:
         tests:
           - not_null
           - unique
+
+  - name: normalized_interest_rate_monthly
+    description: One housing-loan rate per month.
+    columns:
+      - name: rate_month
+        tests:
+          - not_null
+          - unique
+
+  - name: normalized_taxe_fonciere_commune
+    description: Latest taxe foncière rate per commune.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - unique
+
+  - name: normalized_qpv_commune
+    description: Number of quartiers prioritaires per commune.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - unique
+
+  - name: normalized_rp_csp_commune
+    description: Socio-professional mix per commune.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - unique
+
+  - name: normalized_delinquance_commune
+    description: Overall recorded-crime rate per commune, latest year.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - unique
+
+  - name: dvf_mutation_price
+    description: One row per sale (id_mutation × commune), with price per built square metre.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - id_mutation
+              - code_commune

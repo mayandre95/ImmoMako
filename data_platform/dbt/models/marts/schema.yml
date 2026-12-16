@@ -135,14 +135,33 @@ models:
         description: Weighted mean of non-NULL dimension scores. 0-100.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - code_commune
-            - period_month
+          arguments:
+            combination_of_columns:
+              - code_commune
+              - period_month
       - dbt_utils.expression_is_true:
-          expression: "composite_score IS NULL OR (composite_score >= 0 AND composite_score <= 100)"
+          arguments:
+            expression: "composite_score IS NULL OR (composite_score >= 0 AND composite_score <= 100)"
       - dbt_utils.expression_is_true:
-          expression: "price_score IS NULL OR (price_score >= 0 AND price_score <= 100)"
+          arguments:
+            expression: "price_score IS NULL OR (price_score >= 0 AND price_score <= 100)"
       - dbt_utils.expression_is_true:
-          expression: "social_mix_score IS NULL OR (social_mix_score >= 0 AND social_mix_score <= 100)"
+          arguments:
+            expression: "social_mix_score IS NULL OR (social_mix_score >= 0 AND social_mix_score <= 100)"
       - dbt_utils.expression_is_true:
-          expression: "quality_of_life_score IS NULL OR (quality_of_life_score >= 0 AND quality_of_life_score <= 100)"
+          arguments:
+            expression: "quality_of_life_score IS NULL OR (quality_of_life_score >= 0 AND quality_of_life_score <= 100)"
+
+  - name: dim_commune_postal
+    description: Commune INSEE code to postal code lookup (many-to-many).
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: code_commune
+      - name: code_postal
+        tests:
+          - not_null

@@ -138,7 +138,7 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 | **?** (sans montants D1/D9) | Ratio interdécile INSEE (D9/D1) : revenu des 10 % les plus aisés divisé par celui des 10 % les plus modestes. Les communes françaises se situent souvent entre 3 et 8, sans plafond fixe. Plus bas = plus égalitaire. |
 | **?** (avec ratio seul) | Les 10 % les plus aisés gagnent environ {ratio} fois plus que les 10 % les plus modestes. Plus bas = mieux : vers 3, l'écart est modéré ; au-delà de 6, les inégalités sont marquées. |
 | **?** (avec D1 et D9) | 10 % modestes : env. {d1}/an. 10 % aisés : env. {d9}/an (écart {ratio}×). Plus bas = mieux : un ratio plus faible signifie des revenus plus proches. |
-| **Calcul** | Champ FiLoSoFi `rd` = **D9 / D1** (9e décile ÷ 1er décile du revenu par unité de consommation). Champs `d1` et `d9` pour les montants absolus. **Non utilisé** dans le score Mix social (affiché à part). |
+| **Calcul** | Champ FiLoSoFi `rd` = **D9 / D1** (9e décile ÷ 1er décile du revenu par unité de consommation). Champs `d1` et `d9` pour les montants absolus. **Non utilisé** dans le score. Carte affichée seulement si la valeur existe : l'INSEE ne la publie plus par commune pour 2023. |
 
 ### Bénéficiaires CAF
 
@@ -147,7 +147,7 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 | **Valeur** | Pourcentage (ex. `18,5 %`) |
 | **Indice** | *Part allocations familiales* - ou, si quartiers IRIS : *{n} quartier(s)* |
 | **?** | Part des ménages bénéficiaires des allocations familiales (CAF). Si la commune a des zones IRIS : mention du détail par quartier disponible. |
-| **Calcul** | Champ FiLoSoFi `pcaf` (`income_share_caf_pct`). Le nombre de quartiers IRIS vient d'un comptage séparé côté API. |
+| **Calcul** | Champ FiLoSoFi `pcaf` (`income_share_caf_pct`). Le nombre de quartiers IRIS vient d'un comptage séparé côté API. Même remarque que pour les inégalités : carte masquée sans valeur publiée. |
 
 ---
 
@@ -164,7 +164,7 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 | **Valeur** | Nombre entier |
 | **Indice** | *Dans la commune* |
 | **?** | Ensemble des équipements publics recensés dans la commune. |
-| **Calcul** | `equipment_total_count` - décompte BPE de tous les équipements (toutes catégories). Alimente aussi le score **Équipements** du score d'opportunité. |
+| **Calcul** | `equipment_total_count` - décompte BPE de tous les équipements (toutes catégories). Rapporté à 1 000 habitants, il donne la note **Équipements par habitant**. |
 
 ### Éducation
 
@@ -197,87 +197,54 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 
 ## Score d'opportunité
 
-**Sous-titre :** Prix, mix social et équipements  
-**Source :** Score ImmoMako - *Classement combinant les prix immobiliers, les indicateurs sociaux et les équipements à proximité.*  
-**Détail source :** *Dernier mois de référence : {mois}*
+**Sous-titre :** Prix, mixité sociale, équipements et sécurité  
+**Grain :** une ligne par commune. Paris, Lyon et Marseille sont notées par arrondissement.
 
-Tous les scores sont sur **0-100**. **Plus c'est élevé, mieux c'est.**
+Chaque critère est une note **0-100** : la position de la commune parmi toutes les communes classées.
+**Plus c'est élevé, mieux c'est.** C'est un classement relatif, pas une note absolue.
 
-### Global
+| Critère | Poids conseillé | Mesure | Source |
+|---|---|---|---|
+| **Prix** | 50 % | prix médian au m² sur les 12 derniers mois de ventes ; moins cher = mieux | DVF |
+| **Mixité sociale** | 25 % | diversité des 6 catégories socioprofessionnelles ; plus varié = mieux | INSEE, recensement |
+| **Équipements par habitant** | 15 % | équipements pour 1 000 habitants ; plus = mieux | BPE |
+| **Sécurité** | 10 % | faits enregistrés pour 1 000 habitants ; moins = mieux | SSMSI |
 
-| | |
+```
+note d'un critère = 100 × PERCENT_RANK() parmi les communes classées (inversé pour prix et sécurité)
+votre score       = somme(poids × note) / somme(poids)
+```
+
+Exemple avec les poids conseillés : prix 80, mixité 60, équipements 40, sécurité 50
+→ `0,50×80 + 0,25×60 + 0,15×40 + 0,10×50 = 66`.
+
+Les poids viennent des curseurs de l'utilisateur. Un curseur à 0 retire le critère. Si tous sont à 0,
+les poids conseillés s'appliquent.
+
+### Le budget est un filtre
+
+Il ne donne pas de points. Avec un revenu renseigné, l'application calcule la capacité d'emprunt, ajoute
+l'apport, divise par la surface voulue et écarte les communes dont le prix médian au m² est supérieur.
+Les frais de notaire ne sont pas inclus.
+
+### Diversité socioprofessionnelle
+
+Indice de Simpson : `1 - somme(part de chaque catégorie²)`. Il vaut 0 si tous les actifs sont dans la
+même catégorie, et 0,83 si les six sont à égalité. Le revenu, la pauvreté et les quartiers
+prioritaires sont affichés sur la fiche mais ne comptent pas.
+
+### Communes non classées
+
+Une commune est classée seulement si rien ne manque. Sinon la fiche affiche « Pas d'informations
+suffisantes pour classer cette commune » avec la raison (colonne `missing_data`) :
+
+| Code | Raison |
 |---|---|
-| **Valeur** | `{score} / 100` (ex. `58 / 100`) - ligne mise en avant |
-| **Indice** | *Plus c'est élevé, mieux c'est* |
-| **?** | Classement global de 0 à 100. Un score plus élevé indique une meilleure opportunité. |
-| **Calcul** | Moyenne pondérée des trois dimensions ci-dessous. Poids par défaut : **Prix 50 %**, **Mix social 25 %**, **Équipements 25 %**. Les dimensions sans donnée sont exclues et les poids restants sont re-normalisés. |
-
-```
-composite = (0,50×prix + 0,25×mix + 0,25×équipements) / (somme des poids disponibles)
-```
-
-Exemple : prix = 80, mix = 60, pas d'équipements → `(0,50×80 + 0,25×60) / 0,75 ≈ 93`.
-
-### Prix
-
-| | |
-|---|---|
-| **Valeur** | `{score} / 100` |
-| **Indice** | *Un score plus élevé signifie un logement plus abordable* |
-| **?** (sans prix médian) | Score d'accessibilité de 0 à 100. Basé sur le prix de vente typique au m² dans la commune sur le mois, comparé à toutes les communes. Un score plus élevé signifie un logement plus abordable. |
-| **?** (avec prix médian) | Prix de vente typique ce mois : {price} (médiane des ventes déclarées avec surface bâtie). Le score 0-100 classe l'accessibilité par rapport à toutes les communes. Un score plus élevé signifie un logement plus abordable. |
-| **Calcul** | Source DVF, médiane €/m² du mois (`price_median_per_sqm`). Classement **dans le même mois** sur toutes les communes : |
-
-```
-price_rank = PERCENT_RANK() par mois, ordre croissant sur le prix au m²
-price_score = 100 × (1 - price_rank)
-```
-
-Moins cher dans le mois → rang bas → **score proche de 100**.
-
-### Mix social
-
-| | |
-|---|---|
-| **Valeur** | `{score} / 100` |
-| **Indice** | *Un score plus élevé signifie des revenus plus élevés, moins de pauvreté, une meilleure mixité sociale et moins de QPV* |
-| **?** (sans données) | Score de 0 à 100. Classe la commune sur le revenu médian des ménages, le taux de pauvreté, la diversité des catégories socioprofessionnelles et la présence de quartiers prioritaires (QPV) par rapport à toutes les communes. Un score plus élevé signifie des revenus plus élevés, moins de pauvreté et une meilleure mixité sociale. |
-| **?** (avec revenu et pauvreté) | Revenu médian : {income}/an. Taux de pauvreté : {poverty}. Le score 0-100 classe cette commune par rapport aux autres en tenant compte aussi de la diversité socioprofessionnelle et de la présence de QPV. Un score plus élevé signifie des revenus plus élevés, moins de pauvreté et une meilleure mixité sociale. |
-| **Calcul** | Sources FiLoSoFi (dernier millésime), RP INSEE et ANCT. Le score combine **quatre composantes** classées sur **toutes les communes** : |
-
-```
-income_rank  = PERCENT_RANK() sur revenu médian (plus haut = mieux)
-poverty_rank = PERCENT_RANK() sur taux de pauvreté (plus bas = mieux)
-csp_rank     = PERCENT_RANK() sur csp_diversity_index
-               (indice de Simpson des 6 CSP, RP INSEE ; plus divers = mieux)
-qpv_component = faible présence de QPV (ANCT ; moins de QPV = mieux)
-
-social_mix_score = combinaison de (income_rank, 1 - poverty_rank,
-                   csp_rank, qpv_component)  → 0-100, plus élevé = mieux
-```
-
-Si une entrée manque, sa composante vaut 0,5 (neutre).
-
-### Équipements
-
-| | |
-|---|---|
-| **Valeur** | `{score} / 100` |
-| **Indice** | *Un score plus élevé signifie plus d'équipements à proximité et une meilleure sécurité* |
-| **?** (sans décompte) | Score de 0 à 100. Classe la commune sur ses équipements publics (écoles, santé, commerces, loisirs) et sa sécurité (taux de délinquance inversé) par rapport à toutes les communes. Un score plus élevé signifie plus d'équipements à proximité et une meilleure sécurité. |
-| **?** (avec décompte) | Équipements publics dans la commune : {count}. Le score 0-100 classe cette commune par rapport aux autres en tenant compte aussi de la sécurité. Un score plus élevé signifie plus d'équipements à proximité et une meilleure sécurité. |
-| **Calcul** | Sources BPE (`equipment_total_count`, même total que la carte Équipements publics) et SSMSI. Le score combine **deux composantes** classées sur toutes les communes : |
-
-```
-density_rank  = PERCENT_RANK() sur equipment_total_count (plus haut = mieux)
-safety_rank   = indice inverse du taux de délinquance SSMSI
-                (moins de délinquance = mieux)
-
-quality_of_life_score = combinaison de (density_rank, safety_rank)
-                        → 0-100, plus élevé = mieux
-```
-
-Plus d'équipements et moins de délinquance → score plus élevé.
+| `price_not_published` | Bas-Rhin, Haut-Rhin, Moselle et Mayotte ne figurent pas dans DVF |
+| `no_sales`, `too_few_sales` | aucune vente, ou moins de 5 sur un an |
+| `income` | revenu non publié (Guadeloupe, Martinique, Guyane, Mayotte, très petites communes) |
+| `social_mix`, `equipment`, `safety` | donnée du critère absente |
+| `split_by_arrondissement` | ville entière de Paris, Lyon ou Marseille : choisir un arrondissement |
 
 ---
 
@@ -299,7 +266,7 @@ Plus d'équipements et moins de délinquance → score plus élevé.
 
 1. **Commencer par le contexte** : commune sélectionnée, filtres actifs (type de bien, période).
 2. **Marché immobilier** : chiffres bruts DVF (volume, prix, €/m²).
-3. **Indicateurs sociaux** : profil social FiLoSoFi (revenus, pauvreté, inégalités D9/D1).
+3. **Indicateurs sociaux** : profil social (revenus, pauvreté, quartiers prioritaires).
 4. **Équipements publics** : décomptes BPE par catégorie.
 5. **Score d'opportunité** : synthèse 0-100 - expliquer que c'est un **classement relatif** vs les autres communes, pas une note absolue.
 6. **Historique** : tendance dans le temps sur le même indicateur €/m².

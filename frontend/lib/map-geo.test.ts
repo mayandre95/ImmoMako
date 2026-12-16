@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   boundsFromGeometry,
   boundsFromFeatureCollection,
@@ -9,6 +10,8 @@ import {
   filterCommunesGeoJson,
   findCommuneBounds,
   findDepartmentBounds,
+  loadCommunesGeoJson,
+  UNRANKED_COLOR,
 } from "./map-geo";
 
 describe("boundsFromGeometry", () => {
@@ -176,6 +179,22 @@ describe("findCommuneBounds", () => {
     );
     expect(bounds?.[0]).toEqual([2.3, 48.8]);
   });
+
+  it("covers every arrondissement when the whole city is selected", () => {
+    const square = (code: string, lon: number) => ({
+      type: "Feature" as const,
+      properties: { code },
+      geometry: {
+        type: "Polygon" as const,
+        coordinates: [[[lon, 48], [lon + 1, 48], [lon + 1, 49], [lon, 49], [lon, 48]]],
+      },
+    });
+    const data = {
+      type: "FeatureCollection" as const,
+      features: [square("75101", 2), square("75120", 3), square("92050", 8)],
+    };
+    expect(findCommuneBounds(data, "75056")).toEqual([[2, 48], [4, 49]]);
+  });
 });
 
 describe("departmentCodeFromFeature", () => {
@@ -233,5 +252,56 @@ describe("enrichDepartmentsGeoJson", () => {
     expect(enriched.features[1].properties.hp_fill_color).toBe(
       departmentBlueColor("01"),
     );
+  });
+});
+
+describe("outline downloads", () => {
+  const collection = (...codes: string[]) => ({
+    type: "FeatureCollection" as const,
+    features: codes.map((code) => ({ type: "Feature" as const, properties: { code }, geometry: {} })),
+  });
+  const codesOf = (data: { features: { properties: Record<string, unknown> }[] }) =>
+    data.features.map((f) => f.properties.code);
+  const stubFetch = (reply: (url: string) => unknown) =>
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => ({ ok: true, json: async () => reply(url) })),
+    );
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("ships the 101 departments, overseas included", () => {
+    const codes = codesOf(
+      JSON.parse(readFileSync("public/geo/departements.json", "utf-8")),
+    );
+    expect(codes).toHaveLength(101);
+    expect(codes).toEqual(expect.arrayContaining(["2A", "57", "971", "976"]));
+  });
+
+  it("replaces Lyon by its arrondissements", async () => {
+    stubFetch((url) =>
+      url.includes("arrondissement-municipal")
+        ? collection("69381", "69382")
+        : collection("69001", "69123"),
+    );
+    expect(codesOf(await loadCommunesGeoJson("69"))).toEqual(["69001", "69381", "69382"]);
+  });
+
+  it("retries after a failed download", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, status: 503 })));
+    await expect(loadCommunesGeoJson("01")).rejects.toThrow("HTTP 503");
+    stubFetch(() => collection("01001"));
+    expect(codesOf(await loadCommunesGeoJson("01"))).toEqual(["01001"]);
+  });
+
+  it("greys out communes that are not ranked", () => {
+    const filtered = filterCommunesGeoJson(
+      collection("67482"),
+      new Set(["67482"]),
+      undefined,
+      "light",
+      new Set(["67482"]),
+    );
+    expect(filtered.features[0].properties.hp_fill_color).toBe(UNRANKED_COLOR.light);
   });
 });

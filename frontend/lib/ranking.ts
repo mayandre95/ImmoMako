@@ -6,16 +6,17 @@ export type PageSize = (typeof PAGE_SIZE_OPTIONS)[number];
 
 export const RANKING_METRICS = [
   "personalized",
-  "median_income_eur",
   "composite_score",
   "social_mix_score",
-  "quality_of_life_score",
+  "equipment_score",
+  "safety_score",
   "price_median_per_sqm",
+  "median_income_eur",
 ] as const;
 
 export type RankingMetric = (typeof RANKING_METRICS)[number];
 
-export const DEFAULT_RANKING_METRIC: RankingMetric = "median_income_eur";
+export const DEFAULT_RANKING_METRIC: RankingMetric = "personalized";
 
 export const RANKING_METRIC_OPTION_KEYS: Record<
   RankingMetric,
@@ -25,7 +26,8 @@ export const RANKING_METRIC_OPTION_KEYS: Record<
   median_income_eur: "ranking.metricMedianIncome",
   composite_score: "ranking.metricComposite",
   social_mix_score: "ranking.metricSocialMix",
-  quality_of_life_score: "ranking.metricAmenities",
+  equipment_score: "ranking.metricAmenities",
+  safety_score: "ranking.metricSafety",
   price_median_per_sqm: "ranking.metricPricePerSqm",
 };
 
@@ -34,7 +36,8 @@ export const RANKING_METRIC_TITLE_KEYS: Record<RankingMetric, MessageKey> = {
   median_income_eur: "ranking.medianIncomeTitle",
   composite_score: "ranking.titleComposite",
   social_mix_score: "ranking.titleSocialMix",
-  quality_of_life_score: "ranking.titleAmenities",
+  equipment_score: "ranking.titleAmenities",
+  safety_score: "ranking.titleSafety",
   price_median_per_sqm: "ranking.titlePricePerSqm",
 };
 
@@ -44,7 +47,8 @@ export const RANKING_METRIC_DESCRIPTION_KEYS: Record<RankingMetric, MessageKey> 
     median_income_eur: "ranking.medianIncomeDescription",
     composite_score: "ranking.descComposite",
     social_mix_score: "ranking.descSocialMix",
-    quality_of_life_score: "ranking.descAmenities",
+    equipment_score: "ranking.descAmenities",
+    safety_score: "ranking.descSafety",
     price_median_per_sqm: "ranking.descPricePerSqm",
   };
 
@@ -53,7 +57,8 @@ export const RANKING_METRIC_COLUMN_KEYS: Record<RankingMetric, MessageKey> = {
   median_income_eur: "ranking.medianIncome",
   composite_score: "ranking.columnComposite",
   social_mix_score: "ranking.columnSocialMix",
-  quality_of_life_score: "ranking.columnAmenities",
+  equipment_score: "ranking.columnAmenities",
+  safety_score: "ranking.columnSafety",
   price_median_per_sqm: "ranking.columnPricePerSqm",
 };
 
@@ -61,7 +66,8 @@ const SCORE_METRICS = new Set<RankingMetric>([
   "personalized",
   "composite_score",
   "social_mix_score",
-  "quality_of_life_score",
+  "equipment_score",
+  "safety_score",
 ]);
 
 export function formatRankingValue(

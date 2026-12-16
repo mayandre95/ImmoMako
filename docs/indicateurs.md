@@ -2,7 +2,7 @@
 
 ## Contexte et problématique
 
-L'application vise à répondre à la question : **"Comment concilier capacité d'emprunt réelle et indicateurs de mixité sociale pour identifier les meilleures opportunités locales ?"**
+L'application vise à répondre à la question : **« Où acheter en France selon son budget réel, l'équilibre social et le cadre de vie ? »**
 
 L'utilisateur renseigne son profil financier (salaire net, apport, durée souhaitée) et ses critères de vie (écoles, calme, transports…). L'application croise sa capacité d'emprunt avec les données de territoire pour afficher sur une carte les zones accessibles et correspondant à ses valeurs.
 
@@ -86,7 +86,7 @@ Toutes les tables utilisent le **code INSEE commune** (`code_commune`) comme cl�
 | Taux de locataires dont parc social (%) | INSEE RP | commune | |
 | Taux de vacance des logements (%) | INSEE RP | commune | |
 | Taux de logements sociaux — SRU (%) | RPLS | commune | *planifié (pas de loader)* |
-| Présence / proximité d'un QPV | ANCT | commune (géométrie PostGIS) | **Implémenté** (`raw_qpv` → `normalized_qpv_commune`, DAG `immomako_demo`) — alimente `social_mix_score` |
+| Présence / proximité d'un QPV | ANCT | commune (géométrie PostGIS) | **Implémenté** (`raw_qpv` → `normalized_qpv_commune`, DAG `immomako_demo`) — affiché sur la fiche, hors score |
 | Diversité socio-professionnelle (indice de Simpson, 6 CSP de la population active) | INSEE RP | commune | **Implémenté** (`raw_rp_csp` → `normalized_rp_csp_commune`, DAG `immomako_demo`) — colonne `csp_diversity_index` du mart |
 
 ---
@@ -138,15 +138,15 @@ Toutes les tables utilisent le **code INSEE commune** (`code_commune`) comme cl�
 
 ### Sécurité (Interstats — SSMSI) — **implémenté**
 
-`raw_delinquance` → `normalized_delinquance_commune` (taux total pour mille, dernière année) — DAG `immomako_cadre_vie`. Alimente `quality_of_life_score` via un indice inverse du taux de délinquance.
+`raw_delinquance` → `normalized_delinquance_commune` (taux total pour mille, dernière année) — DAG `immomako_cadre_vie`. Alimente `safety_score` (taux le plus bas = meilleure note).
 
 | Indicateur | Granularité | Notes |
 |---|---|---|
-| Taux total de délinquance pour 1 000 hab | commune | Indice inverse intégré au `quality_of_life_score` |
+| Taux total de délinquance pour 1 000 hab | commune | Donne le `safety_score` |
 | Taux de criminalité pour 1 000 hab | communes > 20 000 hab uniquement | Crimes et délits |
 | Taux de cambriolages pour 1 000 hab | communes > 20 000 hab uniquement | Signal "qualité de vie / calme" |
 
-> ⚠️ Les données Interstats détaillées ne couvrent que les communes de plus de 20 000 habitants. Pour les communes plus petites, ces indicateurs sont absents (non imputés).
+> Quand le SSMSI ne diffuse pas un chiffre communal (secret statistique), son taux estimé est utilisé.
 
 ### Dynamisme de construction (Sit@del2) — *planifié (pas de loader)*
 
@@ -158,24 +158,12 @@ Toutes les tables utilisent le **code INSEE commune** (`code_commune`) comme cl�
 
 ## Score composite — `app_opportunity_score`
 
-Grain : **commune × mois**. Le score final agrège trois dimensions, chacune normalisée de 0 à 100.
+Grain : **commune** (arrondissement à Paris, Lyon et Marseille). Le score agrège quatre critères,
+chacun noté de 0 à 100 : `price_score` (50 %), `social_mix_score` (25 %), `equipment_score` (15 %) et
+`safety_score` (10 %). Ces poids par défaut sont modifiables par l'utilisateur dans l'application et
+par les variables dbt `w_price`, `w_social`, `w_equipment`, `w_safety`.
 
-```
-score_final = w_price × price_score
-            + w_social × social_mix_score
-            + w_quality × quality_of_life_score
-
-Poids par défaut (configurables via dbt vars) :
-  w_price   = 0.50
-  w_social  = 0.25
-  w_quality = 0.25
-```
-
-| Dimension | Indicateurs inclus |
-|---|---|
-| `price_score` | Percentile inversé du prix/m² (implémenté dans dbt) |
-| `social_mix_score` | Revenu médian UC + taux de pauvreté + **diversité CSP (indice de Simpson sur les 6 CSP de la population active, RP INSEE)** + **présence QPV (ANCT)** — tous implémentés |
-| `quality_of_life_score` | Densité d'équipements BPE + **sécurité (indice inverse du taux de délinquance SSMSI)** — implémentés. Accessibilité transit (GTFS) prévue, `transit_accessibility` reste NULL pour l'instant |
+Définitions, règles de classement et données manquantes : [`scores_explain_fr.md`](scores_explain_fr.md).
 
 ### Capacité d'emprunt réelle
 

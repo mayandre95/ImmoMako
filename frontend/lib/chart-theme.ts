@@ -43,7 +43,10 @@ export function priceTrendChartOption(
           type: "dashed",
         },
       },
-      axisLabel: { color: dark ? "#9aa8bc" : "#5c6b82" },
+      axisLabel: {
+        color: dark ? "#9aa8bc" : "#5c6b82",
+        formatter: (v: number) => v.toLocaleString(INTL_LOCALE[locale]),
+      },
     },
     series: [
       {

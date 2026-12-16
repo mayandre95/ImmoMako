@@ -98,50 +98,50 @@ models:
 
   - name: app_opportunity_score
     description: >
-      Composite opportunity score per commune × period_month combining price (DVF),
-      social mix (FiLoSoFi income/poverty + RP CSP diversity + ANCT QPV), and quality
-      of life (BPE equipment density + SSMSI safety). Borrowing capacity uses the real
-      monthly ECB/BdF housing-loan rate; DGFiP taxe foncière is exposed as holding cost.
+      One row per commune (arrondissements for Paris, Lyon and Marseille). Four 0-100 criteria:
+      price (DVF), social mix (RP), facilities per inhabitant (BPE) and safety (SSMSI). Communes
+      with missing data are listed with the reason but not ranked.
     columns:
       - name: code_commune
         tests:
           - not_null
-      - name: period_month
-        tests:
-          - not_null
-      - name: price_score
-        description: 0-100, higher = cheaper relative to other communes in the same month.
-      - name: social_mix_score
-        description: 0-100 from income, poverty (FiLoSoFi), CSP diversity (RP) and QPV presence (ANCT).
-      - name: quality_of_life_score
-        description: 0-100 blending BPE equipment density and SSMSI safety (inverse crime rate).
+          - unique
+      - name: period_start
+        description: First day of the 12 months of sales used for prices.
+      - name: sale_count
+        description: Number of sales over those 12 months.
       - name: csp_diversity_index
         description: Simpson diversity of the 6 CSP shares of the active 15-64 population (0-1).
-      - name: qpv_share
-        description: Number of Quartiers Prioritaires hosted by the commune (0 when none).
-      - name: safety_index
-        description: 0-100, higher = safer (inverse percentile of total recorded-crime rate). NULL if no SSMSI data.
-      - name: transit_accessibility
-        description: Reserved for GTFS-derived transit access. NULL until GTFS ingestion is added.
+      - name: qpv_count
+        description: Number of priority districts (QPV). NULL for arrondissements, where it is not published.
+      - name: equipment_per_1000
+        description: BPE facilities per 1,000 inhabitants.
+      - name: crime_rate_per_1000
+        description: Recorded crimes per 1,000 inhabitants, with the SSMSI estimate for confidential counts.
       - name: property_tax_rate_pct
-        description: DGFiP taxe foncière global rate on built property (latest exercice), in percent.
+        description: DGFiP property tax rate on built property. Arrondissements use the rate of their city.
       - name: assumed_interest_rate
-        description: Monthly housing-loan rate used for capacity (real ECB/BdF rate, else var fallback).
+        description: Latest monthly housing-loan rate (ECB), else var fallback.
       - name: borrowing_capacity_eur
-        description: Indicative loan principal affordable from median income at assumed_max_dti over the term.
+        description: Loan affordable from the local median income at assumed_max_dti over the term.
       - name: price_to_capacity_ratio
         description: Median sale value ÷ borrowing capacity (>1 = out of reach on the local median income).
+      - name: is_ranked
+        description: True when no data is missing.
+        tests:
+          - not_null
+      - name: missing_data
+        description: >
+          Why the commune is not ranked: split_by_arrondissement, price_not_published, no_sales,
+          too_few_sales, income, social_mix, equipment, safety. Empty when ranked.
+        tests:
+          - not_null
       - name: composite_score
-        description: Weighted mean of non-NULL dimension scores. 0-100.
+        description: Weighted mean of the four criteria with the default weights. NULL when not ranked.
     tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - code_commune
-              - period_month
       - dbt_utils.expression_is_true:
           arguments:
-            expression: "composite_score IS NULL OR (composite_score >= 0 AND composite_score <= 100)"
+            expression: "is_ranked = (composite_score IS NOT NULL)"
       - dbt_utils.expression_is_true:
           arguments:
             expression: "price_score IS NULL OR (price_score >= 0 AND price_score <= 100)"
@@ -150,7 +150,13 @@ models:
             expression: "social_mix_score IS NULL OR (social_mix_score >= 0 AND social_mix_score <= 100)"
       - dbt_utils.expression_is_true:
           arguments:
-            expression: "quality_of_life_score IS NULL OR (quality_of_life_score >= 0 AND quality_of_life_score <= 100)"
+            expression: "equipment_score IS NULL OR (equipment_score >= 0 AND equipment_score <= 100)"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "safety_score IS NULL OR (safety_score >= 0 AND safety_score <= 100)"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "composite_score IS NULL OR (composite_score >= 0 AND composite_score <= 100)"
 
   - name: dim_commune_postal
     description: Commune INSEE code to postal code lookup (many-to-many).

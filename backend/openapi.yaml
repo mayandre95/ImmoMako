@@ -219,6 +219,12 @@ paths:
                     cog_millesime:
                       type: integer
                       nullable: true
+                    code_postal:
+                      type: string
+                      nullable: true
+                    is_ranked:
+                      type: boolean
+                      description: False when the commune lacks data to be ranked.
                   required:
                     - location_id
                     - code_commune
@@ -275,7 +281,7 @@ paths:
         - name: q
           required: false
           in: query
-          description: Search by commune name or INSEE code prefix.
+          description: Search by commune name, postal code, or INSEE code prefix.
           schema: {}
       responses:
         "200":
@@ -308,6 +314,9 @@ paths:
                       nullable: true
                     cog_millesime:
                       type: integer
+                      nullable: true
+                    code_postal:
+                      type: string
                       nullable: true
                   required:
                     - location_id
@@ -351,6 +360,9 @@ paths:
                     nullable: true
                   cog_millesime:
                     type: integer
+                    nullable: true
+                  code_postal:
+                    type: string
                     nullable: true
                 required:
                   - location_id
@@ -731,6 +743,21 @@ paths:
           schema:
             type: integer
             default: 500
+        - name: order
+          required: false
+          in: query
+          schema:
+            enum:
+              - asc
+              - desc
+            type: string
+        - name: sort_by
+          required: false
+          in: query
+          schema:
+            enum:
+              - median_income_eur
+            type: string
         - name: code_commune
           required: false
           in: query
@@ -769,6 +796,34 @@ paths:
                       nullable: true
                   required:
                     - code_commune
+      tags: *a3
+  /stats/city-social-summary/count:
+    get:
+      operationId: StatsController_citySocialSummaryCount
+      parameters:
+        - name: sort_by
+          required: false
+          in: query
+          schema:
+            enum:
+              - median_income_eur
+            type: string
+        - name: code_commune
+          required: false
+          in: query
+          schema: {}
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                required:
+                  - count
       tags: *a3
   /stats/iris-social-summary:
     get:
@@ -845,16 +900,6 @@ paths:
           schema:
             type: integer
             default: 500
-        - name: to
-          required: false
-          in: query
-          description: YYYY-MM-DD (inclusive)
-          schema: {}
-        - name: from
-          required: false
-          in: query
-          description: YYYY-MM-DD (inclusive)
-          schema: {}
         - name: code_commune
           required: false
           in: query
@@ -874,10 +919,15 @@ paths:
                     nom_commune:
                       type: string
                       nullable: true
-                    period_month:
+                    period_start:
                       type: string
-                      format: date-time
-                    sale_line_count:
+                      nullable: true
+                      format: date
+                    period_end:
+                      type: string
+                      nullable: true
+                      format: date
+                    sale_count:
                       type: string
                     median_valeur_fonciere:
                       nullable: true
@@ -887,13 +937,19 @@ paths:
                       nullable: true
                     poverty_rate:
                       nullable: true
-                    qpv_share:
+                    csp_diversity_index:
                       nullable: true
-                    equipment_density:
+                    qpv_count:
                       nullable: true
-                    transit_accessibility:
+                    population:
                       nullable: true
-                    safety_index:
+                    equipment_count:
+                      nullable: true
+                    equipment_per_1000:
+                      nullable: true
+                    crime_rate_per_1000:
+                      nullable: true
+                    property_tax_rate_pct:
                       nullable: true
                     assumed_interest_rate:
                       nullable: true
@@ -906,18 +962,155 @@ paths:
                       nullable: true
                     price_to_capacity_ratio:
                       nullable: true
+                    is_ranked:
+                      type: boolean
+                    missing_data:
+                      type: array
+                      items:
+                        type: string
+                      description: Why the commune is not ranked. Empty when it is.
                     price_score:
                       nullable: true
                     social_mix_score:
                       nullable: true
-                    quality_of_life_score:
+                    equipment_score:
+                      nullable: true
+                    safety_score:
                       nullable: true
                     composite_score:
                       nullable: true
                   required:
                     - code_commune
-                    - period_month
-                    - sale_line_count
+                    - sale_count
+                    - is_ranked
+                    - missing_data
+      tags: *a3
+  /stats/commune-ranking/count:
+    get:
+      operationId: StatsController_communeRankingCount
+      parameters:
+        - name: surface
+          required: false
+          in: query
+          description: Wanted surface in m², with max_price
+          schema: {}
+        - name: max_price
+          required: false
+          in: query
+          description: Budget in euros, with surface
+          schema: {}
+        - name: metric
+          required: true
+          in: query
+          schema:
+            enum:
+              - personalized
+              - composite_score
+              - social_mix_score
+              - equipment_score
+              - safety_score
+              - median_income_eur
+              - price_median_per_sqm
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                required:
+                  - count
+      tags: *a3
+  /stats/commune-ranking:
+    get:
+      operationId: StatsController_communeRanking
+      parameters:
+        - name: surface
+          required: false
+          in: query
+          description: Wanted surface in m², with max_price
+          schema: {}
+        - name: max_price
+          required: false
+          in: query
+          description: Budget in euros, with surface
+          schema: {}
+        - name: w_safety
+          required: false
+          in: query
+          description: Weight 0-1, metric=personalized only
+          schema: {}
+        - name: w_equipment
+          required: false
+          in: query
+          description: Weight 0-1, metric=personalized only
+          schema: {}
+        - name: w_social
+          required: false
+          in: query
+          description: Weight 0-1, metric=personalized only
+          schema: {}
+        - name: w_price
+          required: false
+          in: query
+          description: Weight 0-1, metric=personalized only
+          schema: {}
+        - name: offset
+          required: false
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: limit
+          required: false
+          in: query
+          schema:
+            type: integer
+            default: 500
+        - name: order
+          required: false
+          in: query
+          schema:
+            enum:
+              - asc
+              - desc
+            type: string
+        - name: metric
+          required: true
+          in: query
+          schema:
+            enum:
+              - personalized
+              - composite_score
+              - social_mix_score
+              - equipment_score
+              - safety_score
+              - median_income_eur
+              - price_median_per_sqm
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    code_commune:
+                      type: string
+                    nom_commune:
+                      type: string
+                      nullable: true
+                    value:
+                      nullable: true
+                  required:
+                    - code_commune
       tags: *a3
   /equipment:
     get:
@@ -1068,6 +1261,91 @@ paths:
                     - latitude
       tags:
         - map
+  /auth/register:
+    post:
+      operationId: AuthController_register
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  displayName:
+                    type: string
+                  locale:
+                    type: string
+                    enum:
+                      - en
+                      - fr
+                  theme:
+                    type: string
+                    enum:
+                      - light
+                      - dark
+                required:
+                  - id
+                  - email
+                  - displayName
+                  - locale
+                  - theme
+      tags: &a4
+        - auth
+  /auth/login:
+    post:
+      operationId: AuthController_login
+      parameters: []
+      responses:
+        "201":
+          description: ""
+      tags: *a4
+  /auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                  - ok
+      tags: *a4
+  /auth/me:
+    get:
+      operationId: AuthController_me
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      tags: *a4
+  /auth/me/settings:
+    patch:
+      operationId: AuthController_updateSettings
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      tags: *a4
+  /auth/me/preferences:
+    patch:
+      operationId: AuthController_updatePreferences
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      tags: *a4
 info:
   title: ImmoMako API
   description: API on top of dbt marts from data_platform.

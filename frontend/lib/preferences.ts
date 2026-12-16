@@ -1,4 +1,13 @@
-import type { SearchPreferences } from "@/api";
+import type { OpportunityScoreRow, ScoreWeights, SearchPreferences } from "@/api";
+import { parseNumeric } from "@/lib/format";
+
+/** Same defaults as the API and the dbt model. */
+export const DEFAULT_WEIGHTS: ScoreWeights = {
+  price: 0.5,
+  social: 0.25,
+  equipment: 0.15,
+  safety: 0.1,
+};
 
 export const DEFAULT_PREFERENCES: SearchPreferences = {
   incomeMonthlyEur: null,
@@ -6,7 +15,8 @@ export const DEFAULT_PREFERENCES: SearchPreferences = {
   maxDti: 0.35,
   termYears: 20,
   propertyType: "",
-  weights: { price: 0.5, social: 0.25, quality: 0.25 },
+  surfaceM2: 50,
+  weights: DEFAULT_WEIGHTS,
 };
 
 /**
@@ -27,43 +37,29 @@ export function personalBorrowingCapacity(
   return principal + (prefs.downPaymentEur ?? 0);
 }
 
-/** Recompute a 0-100 composite from the three sub-scores using user weights. */
-export function weightedComposite(
-  scores: {
-    price: number | null;
-    social: number | null;
-    quality: number | null;
-  },
-  weights: SearchPreferences["weights"],
-): number | null {
-  let num = 0;
-  let den = 0;
-  if (scores.price != null) {
-    num += scores.price * weights.price;
-    den += weights.price;
-  }
-  if (scores.social != null) {
-    num += scores.social * weights.social;
-    den += weights.social;
-  }
-  if (scores.quality != null) {
-    num += scores.quality * weights.quality;
-    den += weights.quality;
-  }
-  return den > 0 ? num / den : null;
-}
-
-/** Normalise three raw weight values (e.g. slider 0-100) so they sum to 1. */
-export function normaliseWeights(raw: {
-  price: number;
-  social: number;
-  quality: number;
-}): SearchPreferences["weights"] {
-  const sum = raw.price + raw.social + raw.quality;
-  if (sum <= 0) return { price: 1 / 3, social: 1 / 3, quality: 1 / 3 };
+/** Scale weights so they sum to 1. All at zero means no preference: use the defaults. */
+export function normaliseWeights(raw: ScoreWeights): ScoreWeights {
+  const sum = raw.price + raw.social + raw.equipment + raw.safety;
+  if (sum <= 0) return DEFAULT_WEIGHTS;
   return {
     price: raw.price / sum,
     social: raw.social / sum,
-    quality: raw.quality / sum,
+    equipment: raw.equipment / sum,
+    safety: raw.safety / sum,
   };
+}
+
+/** 0-100 score of a commune with the given weights. Null when the commune is not ranked. */
+export function weightedScore(
+  row: OpportunityScoreRow | null,
+  weights: ScoreWeights,
+): number | null {
+  if (!row?.is_ranked) return null;
+  const w = normaliseWeights(weights);
+  return (
+    (parseNumeric(row.price_score) ?? 0) * w.price +
+    (parseNumeric(row.social_mix_score) ?? 0) * w.social +
+    (parseNumeric(row.equipment_score) ?? 0) * w.equipment +
+    (parseNumeric(row.safety_score) ?? 0) * w.safety
+  );
 }

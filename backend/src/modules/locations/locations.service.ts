@@ -23,6 +23,8 @@ export type LocationRow = {
   code_commune_parent: string | null;
   cog_millesime: number | null;
   code_postal: string | null;
+  /** Only returned when listing the communes of a department. */
+  is_ranked?: boolean;
 };
 
 export type DepartmentRow = {
@@ -155,7 +157,12 @@ export class LocationsService {
   }): Promise<LocationRow[]> {
     const res = await this.db.query<LocationRow>(
       `
-      SELECT ${LOCATION_COLUMNS}
+      SELECT ${LOCATION_COLUMNS},
+        EXISTS (
+          SELECT 1
+          FROM app_opportunity_score s
+          WHERE s.code_commune = dim_location.code_commune AND s.is_ranked
+        ) AS is_ranked
       FROM dim_location
       WHERE code_departement = $1
       ORDER BY code_commune

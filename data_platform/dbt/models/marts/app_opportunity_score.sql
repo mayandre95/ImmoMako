@@ -6,237 +6,192 @@
 }}
 
 /*
-  Mart "opportunity score" - grain commune × period_month.
+  Mart "opportunity score" - one row per commune. Paris, Lyon and Marseille are ranked by
+  arrondissement: the whole city is listed but never ranked.
 
-  Score composite (0-100) pondérant 3 dimensions normalisées :
-    - price_score            (DVF, rang percentile inversé du prix médian €/m² par mois)
-    - social_mix_score       (FiLoSoFi revenu + pauvreté, mixité CSP RP, présence QPV)
-    - quality_of_life_score  (densité d'équipements BPE + sécurité SSMSI)
+  Four criteria, each a 0-100 percentile among ranked communes (higher = better):
+    - price_score       median €/m² over the last 12 months of sales (DVF), cheaper = higher
+    - social_mix_score  diversity of the 6 socio-professional categories (RP). Income, poverty
+                        and priority districts are shown to users but never scored.
+    - equipment_score   facilities per 1,000 inhabitants (BPE)
+    - safety_score      recorded-crime rate (SSMSI), lower rate = higher score
 
-  Capacité d'emprunt réelle (borrow_dim) :
-    - assumed_interest_rate  = taux mensuel BCE/BdF (housing_loan_rate) pour le mois,
-                               à défaut var('assumed_interest_rate').
-    - borrowing_capacity_eur = mensualité soutenable (revenu médian × DTI / 12) capitalisée
-                               sur assumed_term_months au taux mensuel.
-    - price_to_capacity_ratio= prix médian de vente / capacité d'emprunt.
-
-  Les dimensions NULL sont exclues du dénominateur - le score reste calculable
-  avec une seule dimension disponible. Poids surchargeables via vars dbt :
-    dbt run --vars '{w_price: 0.6, w_social: 0.2, w_quality: 0.2}'
+  A commune is ranked only when nothing is missing: missing_data lists the reasons otherwise and
+  its scores stay NULL. The API applies each user's own weights; composite_score uses the
+  defaults below, which can be overridden:
+    dbt run --vars '{w_price: 0.4, w_social: 0.3, w_equipment: 0.2, w_safety: 0.1}'
 */
 
-WITH base AS (
+{% set w_price = var('w_price', 0.50) %}
+{% set w_social = var('w_social', 0.25) %}
+{% set w_equipment = var('w_equipment', 0.15) %}
+{% set w_safety = var('w_safety', 0.10) %}
+{% set min_sales = var('min_sales_for_ranking', 5) %}
+
+WITH communes AS (
     SELECT
-        code_commune,
-        nom_commune,
-        period_month,
-        sale_line_count,
-        median_valeur_fonciere,
-        median_price_per_sqm_built AS price_median_per_sqm
-    FROM {{ ref('app_city_housing_summary') }}
+        d.code_commune,
+        d.nom_commune,
+        d.code_departement,
+        d.type_commune,
+        d.code_commune_parent,
+        EXISTS (
+            SELECT 1
+            FROM {{ ref('dim_location') }} a
+            WHERE a.type_commune = 'ARM'
+              AND a.code_commune_parent = d.code_commune
+        ) AS has_arrondissements
+    FROM {{ ref('dim_location') }} d
+    WHERE d.type_commune IN ('COM', 'ARM')
 ),
 
-months AS (
-    SELECT DISTINCT period_month FROM base
+sales_period AS (
+    SELECT
+        (date_trunc('month', MAX(date_mutation)) - INTERVAL '11 months')::date AS period_start,
+        MAX(date_mutation)::date AS period_end
+    FROM {{ ref('dvf_mutation_price') }}
+    WHERE price_per_sqm_built IS NOT NULL
 ),
 
-price_dim AS (
+sales AS (
     SELECT
-        code_commune,
-        period_month,
-        100.0 * (1.0 - PERCENT_RANK() OVER (
-            PARTITION BY period_month
-            ORDER BY price_median_per_sqm
-        )) AS price_score
-    FROM base
-    WHERE price_median_per_sqm IS NOT NULL
+        m.code_commune,
+        COUNT(*) AS sale_count,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY m.valeur_fonciere) AS median_valeur_fonciere,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY m.price_per_sqm_built) AS price_median_per_sqm
+    FROM {{ ref('dvf_mutation_price') }} m
+    JOIN sales_period p ON m.date_mutation >= p.period_start
+    WHERE m.price_per_sqm_built IS NOT NULL
+    GROUP BY m.code_commune
 ),
 
--- ---- Social dimension: income + poverty (FiLoSoFi) + CSP mix (RP) + QPV (ANCT) ----
-social_base AS (
+-- A buyer borrows at today's rate, whatever the date of past sales.
+latest_rate AS (
+    SELECT housing_loan_rate_pct / 100.0 AS rate
+    FROM {{ ref('normalized_interest_rate_monthly') }}
+    ORDER BY rate_month DESC
+    LIMIT 1
+),
+
+loan AS (
     SELECT
-        soc.code_commune,
+        COALESCE((SELECT rate FROM latest_rate), {{ var('assumed_interest_rate', 0.035) }}) AS assumed_interest_rate,
+        {{ var('assumed_term_months', 240) }}::int AS assumed_term_months,
+        {{ var('assumed_max_dti', 0.35) }}::numeric AS assumed_max_dti
+),
+
+indicators AS (
+    SELECT
+        c.code_commune,
+        c.nom_commune,
+        c.code_departement,
+        c.has_arrondissements,
+        p.period_start,
+        p.period_end,
+        COALESCE(s.sale_count, 0) AS sale_count,
+        s.median_valeur_fonciere,
+        s.price_median_per_sqm,
         soc.median_income_eur,
         soc.poverty_rate,
-        soc.inequality_ratio,
         csp.csp_diversity_index,
-        COALESCE(qpv.qpv_count, 0) AS qpv_count
-    FROM {{ ref('app_city_social_summary') }} soc
-    LEFT JOIN {{ ref('normalized_rp_csp_commune') }} csp ON csp.code_commune = soc.code_commune
-    LEFT JOIN {{ ref('normalized_qpv_commune') }} qpv ON qpv.code_commune = soc.code_commune
-),
-
-social_ranked AS (
-    SELECT
-        code_commune,
-        median_income_eur,
-        poverty_rate,
-        inequality_ratio,
-        csp_diversity_index,
-        qpv_count,
-        PERCENT_RANK() OVER (ORDER BY median_income_eur)    AS income_rank,
-        PERCENT_RANK() OVER (ORDER BY poverty_rate)         AS poverty_rank,
-        PERCENT_RANK() OVER (ORDER BY csp_diversity_index)  AS csp_rank,
-        PERCENT_RANK() OVER (ORDER BY qpv_count)            AS qpv_rank
-    FROM social_base
-    WHERE median_income_eur IS NOT NULL
-       OR poverty_rate IS NOT NULL
-),
-
-social_dim AS (
-    SELECT
-        b.code_commune,
-        m.period_month,
-        b.median_income_eur,
-        b.poverty_rate,
-        b.csp_diversity_index,
-        b.qpv_count AS qpv_share,
+        -- Priority districts are published for the whole city only: unknown, not zero.
+        CASE WHEN c.type_commune = 'ARM' THEN NULL ELSE COALESCE(qpv.qpv_count, 0) END AS qpv_count,
+        crime.population,
+        -- BPE is exhaustive, so no row means no facility. Whole cities are counted by arrondissement.
+        CASE WHEN NOT c.has_arrondissements THEN COALESCE(eq.equipment_total_count, 0) END AS equipment_count,
         CASE
-            WHEN b.median_income_eur IS NULL AND b.poverty_rate IS NULL THEN NULL
-            ELSE 100.0 * (
-                0.35 * COALESCE(b.income_rank, 0.5)
-              + 0.30 * (1.0 - COALESCE(b.poverty_rank, 0.5))
-              + 0.20 * COALESCE(b.csp_rank, 0.5)
-              + 0.15 * (1.0 - COALESCE(b.qpv_rank, 0.0))
-            )
-        END AS social_mix_score
-    FROM social_ranked b
-    CROSS JOIN months m
+            WHEN NOT c.has_arrondissements
+            THEN 1000.0 * COALESCE(eq.equipment_total_count, 0) / NULLIF(crime.population, 0)
+        END AS equipment_per_1000,
+        crime.total_crime_rate_per_1000 AS crime_rate_per_1000,
+        -- The property tax rate is voted by the city and applies to its arrondissements.
+        COALESCE(tax.taux_global_tfb_pct, city_tax.taux_global_tfb_pct) AS property_tax_rate_pct,
+        l.assumed_interest_rate,
+        l.assumed_term_months,
+        l.assumed_max_dti,
+        (soc.median_income_eur / 12.0) * l.assumed_max_dti
+            * (1.0 - power(1.0 + l.assumed_interest_rate / 12.0, -l.assumed_term_months))
+            / NULLIF(l.assumed_interest_rate / 12.0, 0) AS borrowing_capacity_eur
+    FROM communes c
+    CROSS JOIN sales_period p
+    CROSS JOIN loan l
+    LEFT JOIN sales s ON s.code_commune = c.code_commune
+    LEFT JOIN {{ ref('app_city_social_summary') }} soc ON soc.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_rp_csp_commune') }} csp ON csp.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_qpv_commune') }} qpv ON qpv.code_commune = c.code_commune
+    LEFT JOIN {{ ref('app_city_equipment_summary') }} eq ON eq.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_delinquance_commune') }} crime ON crime.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_taxe_fonciere_commune') }} tax ON tax.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_taxe_fonciere_commune') }} city_tax ON city_tax.code_commune = c.code_commune_parent
 ),
 
--- ---- Quality of life: equipment density (BPE) + safety (SSMSI) ----
-equipment_ranked AS (
+checked AS (
     SELECT
-        code_commune,
-        equipment_total_count,
-        PERCENT_RANK() OVER (ORDER BY equipment_total_count) AS density_rank
-    FROM {{ ref('app_city_equipment_summary') }}
-    WHERE equipment_total_count > 0
-),
-
-crime_ranked AS (
-    SELECT
-        code_commune,
-        total_crime_rate_per_1000,
-        PERCENT_RANK() OVER (ORDER BY total_crime_rate_per_1000) AS crime_rank
-    FROM {{ ref('normalized_delinquance_commune') }}
-    WHERE total_crime_rate_per_1000 IS NOT NULL
-),
-
-quality_dim AS (
-    SELECT
-        e.code_commune,
-        m.period_month,
-        e.equipment_total_count AS equipment_density,
-        CAST(NULL AS NUMERIC) AS transit_accessibility,
-        CASE WHEN c.crime_rank IS NOT NULL THEN 100.0 * (1.0 - c.crime_rank) END AS safety_index,
-        (
-            0.60 * 100.0 * e.density_rank
-          + COALESCE(0.40 * 100.0 * (1.0 - c.crime_rank), 0)
-        ) / (0.60 + CASE WHEN c.crime_rank IS NOT NULL THEN 0.40 ELSE 0 END) AS quality_of_life_score
-    FROM equipment_ranked e
-    CROSS JOIN months m
-    LEFT JOIN crime_ranked c ON c.code_commune = e.code_commune
-),
-
--- ---- Property tax (DGFiP) — recurring holding cost ----
-tax_dim AS (
-    SELECT
-        code_commune,
-        taux_global_tfb_pct AS property_tax_rate_pct
-    FROM {{ ref('normalized_taxe_fonciere_commune') }}
-),
-
--- ---- Borrowing capacity: real monthly rate (BCE/BdF) × median income ----
-rate_dim AS (
-    SELECT rate_month, housing_loan_rate_pct
-    FROM {{ ref('normalized_interest_rate_monthly') }}
-),
-
-borrow_dim AS (
-    SELECT
-        b.code_commune,
-        b.period_month,
-        b.median_valeur_fonciere,
-        COALESCE(r.housing_loan_rate_pct / 100.0, {{ var('assumed_interest_rate', 0.035) }})
-            AS assumed_interest_rate,
-        CAST({{ var('assumed_term_months', 240) }} AS INT) AS assumed_term_months,
-        CAST({{ var('assumed_max_dti', 0.35) }} AS NUMERIC) AS assumed_max_dti,
-        sr.median_income_eur
-    FROM base b
-    LEFT JOIN rate_dim r ON r.rate_month = b.period_month
-    LEFT JOIN social_ranked sr ON sr.code_commune = b.code_commune
-),
-
-borrow_calc AS (
-    SELECT
-        code_commune,
-        period_month,
-        assumed_interest_rate,
-        assumed_term_months,
-        assumed_max_dti,
-        median_income_eur,
-        median_valeur_fonciere,
-        (assumed_interest_rate / 12.0) AS monthly_rate,
-        (median_income_eur / 12.0) * assumed_max_dti AS max_monthly_payment
-    FROM borrow_dim
-),
-
-borrow_final AS (
-    SELECT
-        code_commune,
-        period_month,
-        assumed_interest_rate,
-        assumed_term_months,
-        assumed_max_dti,
+        i.*,
         CASE
-            WHEN median_income_eur IS NULL OR monthly_rate IS NULL OR monthly_rate <= 0 THEN NULL
-            ELSE max_monthly_payment
-                 * (1.0 - power(1.0 + monthly_rate, -assumed_term_months))
-                 / monthly_rate
-        END AS borrowing_capacity_eur,
-        median_valeur_fonciere
-    FROM borrow_calc
+            WHEN has_arrondissements THEN ARRAY['split_by_arrondissement']
+            ELSE array_remove(ARRAY[
+                CASE
+                    WHEN sale_count >= {{ min_sales }} THEN NULL
+                    -- Land registry areas (Alsace, Moselle) and Mayotte are not part of DVF.
+                    WHEN sale_count = 0 AND code_departement IN ('57', '67', '68', '976') THEN 'price_not_published'
+                    WHEN sale_count = 0 THEN 'no_sales'
+                    ELSE 'too_few_sales'
+                END,
+                CASE WHEN median_income_eur IS NULL THEN 'income' END,
+                CASE WHEN csp_diversity_index IS NULL THEN 'social_mix' END,
+                CASE WHEN equipment_per_1000 IS NULL THEN 'equipment' END,
+                CASE WHEN crime_rate_per_1000 IS NULL THEN 'safety' END
+            ], NULL)
+        END AS missing_data
+    FROM indicators i
+),
+
+scores AS (
+    SELECT
+        code_commune,
+        100.0 * (1.0 - PERCENT_RANK() OVER (ORDER BY price_median_per_sqm)) AS price_score,
+        100.0 * PERCENT_RANK() OVER (ORDER BY csp_diversity_index) AS social_mix_score,
+        100.0 * PERCENT_RANK() OVER (ORDER BY equipment_per_1000) AS equipment_score,
+        100.0 * (1.0 - PERCENT_RANK() OVER (ORDER BY crime_rate_per_1000)) AS safety_score
+    FROM checked
+    WHERE cardinality(missing_data) = 0
 )
 
 SELECT
-    b.code_commune,
-    b.nom_commune,
-    b.period_month,
-    b.sale_line_count,
-    b.median_valeur_fonciere,
-    b.price_median_per_sqm,
-    s.median_income_eur,
-    s.poverty_rate,
-    s.csp_diversity_index,
-    s.qpv_share,
-    q.equipment_density,
-    q.transit_accessibility,
-    q.safety_index,
-    t.property_tax_rate_pct,
-    bo.assumed_interest_rate,
-    bo.assumed_term_months,
-    bo.assumed_max_dti,
-    bo.borrowing_capacity_eur,
-    CASE
-        WHEN bo.borrowing_capacity_eur IS NULL OR bo.borrowing_capacity_eur <= 0 THEN NULL
-        ELSE b.median_valeur_fonciere / bo.borrowing_capacity_eur
-    END AS price_to_capacity_ratio,
-    p.price_score,
+    c.code_commune,
+    c.nom_commune,
+    c.code_departement,
+    c.period_start,
+    c.period_end,
+    c.sale_count,
+    c.median_valeur_fonciere,
+    c.price_median_per_sqm,
+    c.median_income_eur,
+    c.poverty_rate,
+    c.csp_diversity_index,
+    c.qpv_count,
+    c.population,
+    c.equipment_count,
+    c.equipment_per_1000,
+    c.crime_rate_per_1000,
+    c.property_tax_rate_pct,
+    c.assumed_interest_rate,
+    c.assumed_term_months,
+    c.assumed_max_dti,
+    c.borrowing_capacity_eur,
+    c.median_valeur_fonciere / NULLIF(c.borrowing_capacity_eur, 0) AS price_to_capacity_ratio,
+    cardinality(c.missing_data) = 0 AS is_ranked,
+    c.missing_data,
+    s.price_score,
     s.social_mix_score,
-    q.quality_of_life_score,
+    s.equipment_score,
+    s.safety_score,
     (
-        COALESCE(p.price_score           * {{ var('w_price',   0.50) }}, 0)
-      + COALESCE(s.social_mix_score      * {{ var('w_social',  0.25) }}, 0)
-      + COALESCE(q.quality_of_life_score * {{ var('w_quality', 0.25) }}, 0)
-    ) / NULLIF(
-        CASE WHEN p.price_score           IS NOT NULL THEN {{ var('w_price',   0.50) }} ELSE 0 END
-      + CASE WHEN s.social_mix_score      IS NOT NULL THEN {{ var('w_social',  0.25) }} ELSE 0 END
-      + CASE WHEN q.quality_of_life_score IS NOT NULL THEN {{ var('w_quality', 0.25) }} ELSE 0 END
-    , 0) AS composite_score
-FROM base b
-LEFT JOIN price_dim   p  ON p.code_commune  = b.code_commune AND p.period_month  = b.period_month
-LEFT JOIN social_dim  s  ON s.code_commune  = b.code_commune AND s.period_month  = b.period_month
-LEFT JOIN quality_dim q  ON q.code_commune  = b.code_commune AND q.period_month  = b.period_month
-LEFT JOIN tax_dim     t  ON t.code_commune  = b.code_commune
-LEFT JOIN borrow_final bo ON bo.code_commune = b.code_commune AND bo.period_month = b.period_month
+        s.price_score * {{ w_price }}
+      + s.social_mix_score * {{ w_social }}
+      + s.equipment_score * {{ w_equipment }}
+      + s.safety_score * {{ w_safety }}
+    ) / ({{ w_price }} + {{ w_social }} + {{ w_equipment }} + {{ w_safety }}) AS composite_score
+FROM checked c
+LEFT JOIN scores s ON s.code_commune = c.code_commune

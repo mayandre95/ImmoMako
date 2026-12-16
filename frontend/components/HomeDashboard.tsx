@@ -160,6 +160,7 @@ export function HomeDashboard() {
             <SocialStatCards
               row={data.socialSummary}
               irisCount={data.irisSocialSummary.length}
+              opportunity={data.opportunityScore}
               loading={state.loading}
             />
             <EquipmentStatCards row={data.equipmentSummary} loading={state.loading} />

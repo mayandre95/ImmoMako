@@ -75,9 +75,9 @@ SOURCES = {
     ),
     "BPE_URL": _env(
         "BPE_URL",
-        "https://www.insee.fr/fr/statistiques/fichier/8217525/BPE24.zip",
+        "https://www.insee.fr/fr/statistiques/fichier/8217525/BPE25.zip",
     ),
-    "BPE_MILLESIME": _env("BPE_MILLESIME", "2024"),
+    "BPE_MILLESIME": _env("BPE_MILLESIME", "2025"),
     "FILOSOFI_COMMUNE_URL": _env(
         "FILOSOFI_COMMUNE_URL",
         "https://www.insee.fr/fr/statistiques/fichier/8984752/FILOSOFI_CC_csv.zip",
@@ -112,7 +112,7 @@ SOURCES = {
     # Référentiel: codes postaux (La Poste / Etalab).
     "CODE_POSTAL_URL": _env(
         "CODE_POSTAL_URL",
-        "https://datanova.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw",
+        "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw",
     ),
 }
 

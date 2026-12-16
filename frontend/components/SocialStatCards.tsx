@@ -1,9 +1,10 @@
 "use client";
 
+import { PriorityDistrictsRow } from "@/components/PriorityDistrictsRow";
 import { DatasetCard } from "@/components/ui/DatasetCard";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { IconUsers } from "@/components/ui/icons";
-import type { CitySocialSummaryRow } from "@/api";
+import type { CitySocialSummaryRow, OpportunityScoreRow } from "@/api";
 import { parseNumeric } from "@/lib/format";
 import {
   buildInequalityHint,
@@ -15,13 +16,15 @@ import { useFormat, useLocale } from "@/lib/locale-context";
 type Props = {
   row: CitySocialSummaryRow | null;
   irisCount?: number;
+  opportunity?: OpportunityScoreRow | null;
   loading?: boolean;
 };
 
-export function SocialStatCards({ row, irisCount = 0, loading }: Props) {
+export function SocialStatCards({ row, irisCount = 0, opportunity, loading }: Props) {
   const { t } = useLocale();
   const fmt = useFormat();
   const inequalityRatio = parseNumeric(row?.inequality_ratio);
+  const cafShare = parseNumeric(row?.caf_beneficiary_share);
 
   const items = [
     {
@@ -36,42 +39,51 @@ export function SocialStatCards({ row, irisCount = 0, loading }: Props) {
       info: t("social.infoPovertyRate"),
       hint: t("social.hintPovertyRate"),
     },
-    {
-      label: t("social.inequality"),
-      value: loading
-        ? t("common.ellipsis")
-        : formatInequalityRatio(inequalityRatio, fmt),
-      info: buildInequalityInfo(
-        inequalityRatio,
-        row?.income_d1_eur,
-        row?.income_d9_eur,
-        t,
-        fmt,
-      ),
-      hint: buildInequalityHint(
-        inequalityRatio,
-        row?.income_d1_eur,
-        row?.income_d9_eur,
-        t,
-        fmt,
-      ),
-    },
-    {
-      label: t("social.cafBeneficiaries"),
-      value: loading
-        ? t("common.ellipsis")
-        : fmt.formatPercent(parseNumeric(row?.caf_beneficiary_share)),
-      info:
-        irisCount > 0
-          ? `${t("social.infoCafBeneficiaries")} ${irisCount === 1 ? t("social.infoIrisOne", { count: irisCount }) : t("social.infoIrisMany", { count: irisCount })}`
-          : t("social.infoCafBeneficiaries"),
-      hint:
-        irisCount > 0
-          ? irisCount === 1
-            ? t("social.hintIrisOne", { count: irisCount })
-            : t("social.hintIrisMany", { count: irisCount })
-          : t("social.hintCafBeneficiaries"),
-    },
+    // INSEE stopped publishing these two per commune in 2023: shown only when available.
+    ...(inequalityRatio == null
+      ? []
+      : [
+        {
+          label: t("social.inequality"),
+          value: loading
+            ? t("common.ellipsis")
+            : formatInequalityRatio(inequalityRatio, fmt),
+          info: buildInequalityInfo(
+            inequalityRatio,
+            row?.income_d1_eur,
+            row?.income_d9_eur,
+            t,
+            fmt,
+          ),
+          hint: buildInequalityHint(
+            inequalityRatio,
+            row?.income_d1_eur,
+            row?.income_d9_eur,
+            t,
+            fmt,
+          ),
+        },
+        ]),
+    ...(cafShare == null
+      ? []
+      : [
+        {
+          label: t("social.cafBeneficiaries"),
+          value: loading
+            ? t("common.ellipsis")
+            : fmt.formatPercent(cafShare),
+          info:
+            irisCount > 0
+              ? `${t("social.infoCafBeneficiaries")} ${irisCount === 1 ? t("social.infoIrisOne", { count: irisCount }) : t("social.infoIrisMany", { count: irisCount })}`
+              : t("social.infoCafBeneficiaries"),
+          hint:
+            irisCount > 0
+              ? irisCount === 1
+                ? t("social.hintIrisOne", { count: irisCount })
+                : t("social.hintIrisMany", { count: irisCount })
+              : t("social.hintCafBeneficiaries"),
+        },
+        ]),
   ];
 
   return (
@@ -98,6 +110,7 @@ export function SocialStatCards({ row, irisCount = 0, loading }: Props) {
           loading={loading}
         />
       ))}
+      {opportunity ? <PriorityDistrictsRow row={opportunity} loading={loading} /> : null}
     </DatasetCard>
   );
 }

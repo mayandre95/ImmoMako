@@ -82,9 +82,11 @@ export const fr: Messages = {
   },
   map: {
     departmentsUnavailable: "Contours des départements indisponibles ({error}).",
+    loadingCommunes: "Chargement des contours des communes…",
+    communesUnavailable: "Contours des communes indisponibles pour le moment.",
     loadingSales: "Chargement des ventes pour la commune…",
-    saleOne: "{count} vente dans la commune",
-    saleMany: "{count} ventes dans la commune",
+    saleOne: "{count} bien vendu dans la commune",
+    saleMany: "{count} biens vendus dans la commune",
     selectCommune: "Sélectionnez une commune",
     communeOne: "{count} commune",
     communeMany: "{count} communes",
@@ -93,6 +95,9 @@ export const fr: Messages = {
     errorMapPoints: "Impossible de charger les points sur la carte",
     errorResolveCommune: "Impossible de résoudre la commune depuis la carte",
     errorGeneric: "Erreur carte",
+    territories: "Aller à un territoire",
+    mainland: "Métropole",
+    unrankedLegend: "Informations insuffisantes",
   },
   dashboard: {
     priceHistoryTitle: "Historique prix / m²",
@@ -147,6 +152,11 @@ export const fr: Messages = {
     povertyRate: "Taux de pauvreté",
     inequality: "Inégalités",
     cafBeneficiaries: "Bénéficiaires CAF",
+    priorityDistricts: "Quartiers prioritaires",
+    hintPriorityDistricts: "Politique de la ville (QPV)",
+    hintPriorityDistrictsMissing: "Non publié par arrondissement",
+    infoPriorityDistricts:
+      "Nombre de quartiers prioritaires de la politique de la ville dans la commune. À titre d'information : ne compte pas dans le score.",
     infoMedianIncome:
       "Revenu médian disponible des ménages de la commune (€ par an).",
     infoPovertyRate: "Part des ménages sous le seuil de pauvreté national.",
@@ -193,36 +203,70 @@ export const fr: Messages = {
   },
   opportunity: {
     title: "Score d'opportunité",
-    description: "Prix, mix social et équipements",
+    description: "Prix, mixité sociale, équipements et sécurité",
     sourceName: "Score ImmoMako",
     sourceAbout:
-      "Classement combinant les prix immobiliers, les indicateurs sociaux et les équipements à proximité.",
-    sourcePeriod: "Dernier mois de référence : {month}",
+      "Quatre critères notés de 0 à 100 par comparaison avec les autres communes classées, puis combinés selon des poids réglables.",
+    sourcePeriod: "Ventes de {from} à {to}",
     composite: "Global",
     compositePersonalized: "Votre score",
     hintPersonalized: "Pondéré selon vos priorités",
-    price: "Prix",
-    socialMix: "Mix social",
-    qualityOfLife: "Équipements",
+    hintComposite: "Réglages conseillés",
     scoreOutOf: "{score} / 100",
+    share: "Compte pour {share} du score",
     infoComposite:
-      "Classement global de 0 à 100. Un score plus élevé indique une meilleure opportunité.",
-    infoPrice:
-      "Score d'accessibilité de 0 à 100. Basé sur le prix de vente typique au m² dans la commune sur le mois, comparé à toutes les communes. Un score plus élevé signifie un logement plus abordable.",
-    infoPriceWithMedian:
-      "Prix de vente typique ce mois : {price} (médiane des ventes déclarées avec surface bâtie). Le score 0-100 classe l'accessibilité par rapport à toutes les communes. Un score plus élevé signifie un logement plus abordable.",
+      "Moyenne des quatre critères selon leur poids. 80 ne veut pas dire « bien » dans l'absolu : c'est une position par rapport aux autres communes.",
+    valuePrice: "Prix médian : {price} au m² sur les 12 derniers mois de ventes.",
+    infoPrice: "Plus la commune est abordable par rapport aux autres, plus la note est haute.",
     infoSocialMix:
-      "Score de 0 à 100. Classe la commune sur le revenu médian des ménages et le taux de pauvreté par rapport à toutes les communes. Un score plus élevé signifie des revenus plus élevés et moins de pauvreté.",
-    infoSocialMixWithData:
-      "Revenu médian : {income}/an. Taux de pauvreté : {poverty}. Le score 0-100 classe cette commune par rapport aux autres. Un score plus élevé signifie des revenus plus élevés et moins de pauvreté.",
-    infoQualityOfLife:
-      "Score de 0 à 100. Classe les équipements publics de la commune (écoles, santé, commerces, loisirs) par rapport à toutes les communes. Un score plus élevé signifie plus d'équipements à proximité.",
-    infoQualityOfLifeWithData:
-      "Équipements publics dans la commune : {count}. Le score 0-100 classe cette commune par rapport aux autres. Un score plus élevé signifie plus d'équipements à proximité.",
-    hintComposite: "Plus c'est élevé, mieux c'est",
-    hintPrice: "Un score plus élevé signifie un logement plus abordable",
-    hintSocialMix: "Un score plus élevé signifie des revenus plus élevés et moins de pauvreté",
-    hintQualityOfLife: "Un score plus élevé signifie plus d'équipements à proximité",
+      "Diversité des six catégories socioprofessionnelles parmi les actifs. Plus les profils sont variés, plus la note est haute. Le revenu, la pauvreté et les quartiers prioritaires ne comptent pas.",
+    valueEquipment: "{count} équipements pour 1 000 habitants.",
+    infoEquipment:
+      "Plus il y a d'équipements par habitant, plus la note est haute : une grande ville n'est pas avantagée par sa taille.",
+    valueSafety: "{rate} faits enregistrés pour 1 000 habitants sur un an.",
+    infoSafety:
+      "Moins il y a de délinquance enregistrée, plus la note est haute. Les communes très touristiques sont pénalisées : le taux est rapporté aux seuls habitants.",
+  },
+  weights: {
+    intro:
+      "Déplacez un curseur pour donner plus ou moins d'importance à un critère. À 0, il ne compte plus. Le total fait toujours 100 %.",
+    price: "Prix",
+    priceHelp: "Plus haut : les communes les moins chères montent.",
+    social: "Mixité sociale",
+    socialHelp: "Plus haut : les communes aux profils socioprofessionnels variés montent.",
+    equipment: "Équipements par habitant",
+    equipmentHelp: "Plus haut : les communes bien équipées montent.",
+    safety: "Sécurité",
+    safetyHelp: "Plus haut : les communes avec moins de délinquance enregistrée montent.",
+    allZero: "Tous les curseurs sont à 0 : les réglages conseillés s'appliquent.",
+    reset: "Revenir aux réglages conseillés",
+  },
+  settings: {
+    title: "Réglages du classement",
+    budgetTitle: "Votre budget",
+    weightsTitle: "Vos priorités",
+    noIncome:
+      "Indiquez votre revenu dans « Mes préférences de recherche » pour n'afficher que les communes dans votre budget.",
+    withinBudget: "Afficher seulement les communes dans mon budget",
+    surface: "Surface voulue (m²)",
+    budgetExplained:
+      "Budget de {budget} pour {surface} m², soit {price} au m² maximum. Hors frais de notaire.",
+    surfaceTooSmall: "Indiquez une surface d'au moins {min} m² pour appliquer le budget.",
+    save: "Enregistrer ces réglages",
+  },
+  missing: {
+    title: "Pas d'informations suffisantes pour classer cette commune",
+    splitTitle: "Cette ville est classée par arrondissement",
+    splitByArrondissement:
+      "Choisissez un arrondissement : les prix y sont trop différents pour une seule note.",
+    priceNotPublished:
+      "Prix de vente non disponibles : l'Alsace, la Moselle et Mayotte ne figurent pas dans les données publiques de ventes.",
+    noSales: "Aucune vente de logement enregistrée sur les 12 derniers mois.",
+    tooFewSales: "Moins de 5 ventes sur les 12 derniers mois : le prix médian ne serait pas fiable.",
+    income: "Revenus non publiés à l'échelle de la commune.",
+    socialMix: "Catégories socioprofessionnelles non publiées.",
+    equipment: "Nombre d'équipements par habitant non disponible.",
+    safety: "Délinquance enregistrée non disponible.",
   },
   chart: {
     empty:
@@ -270,11 +314,10 @@ export const fr: Messages = {
     description:
       "Comparez les communes sur les principaux indicateurs sociaux et immobiliers.",
     medianIncomeTitle: "Revenu médian",
-    medianIncomeDescription:
-      "Communes classées par revenu médian disponible des ménages (€ par an).",
-    sourceName: "INSEE Filosofi",
+    medianIncomeDescription: "Communes classées par revenu médian disponible (€ par an). À titre d'information : le revenu ne compte pas dans le score.",
+    sourceName: "Données publiques",
     sourceAbout:
-      "Indicateurs de revenus au niveau communal, publiés par l'INSEE.",
+      "Ventes DVF (DGFiP), revenus, recensement et équipements (INSEE), délinquance enregistrée (SSMSI).",
     rank: "Rang",
     commune: "Commune",
     code: "Code",
@@ -285,29 +328,28 @@ export const fr: Messages = {
     rankBySrOnly: "Critère de classement",
     metricPersonalized: "Mes priorités",
     titlePersonalized: "Classé selon vos priorités",
-    descPersonalized:
-      "Communes classées par un score composite pondéré avec vos propres priorités prix / mixité / qualité de vie issues de votre profil.",
+    descPersonalized: "Communes classées selon vos réglages : prix, mixité sociale, équipements et sécurité.",
     columnPersonalized: "Mon score",
     metricMedianIncome: "Revenu médian",
-    metricComposite: "Opportunité globale",
+    metricComposite: "Réglages conseillés",
     metricSocialMix: "Mixité sociale",
     metricAmenities: "Équipements",
     metricPricePerSqm: "Prix médian au m²",
-    titleComposite: "Opportunité globale",
+    titleComposite: "Réglages conseillés",
     titleSocialMix: "Mixité sociale",
     titleAmenities: "Équipements",
     titlePricePerSqm: "Prix médian au m²",
-    descComposite:
-      "Communes classées par score d'opportunité global (0-100). Plus c'est élevé, mieux c'est.",
-    descSocialMix:
-      "Communes classées par score de mixité sociale (revenus et pauvreté). Plus c'est élevé, mieux c'est.",
-    descAmenities:
-      "Communes classées par score d'équipements de proximité. Plus c'est élevé, mieux c'est.",
-    descPricePerSqm:
-      "Communes classées par prix médian de vente au m² (maisons et appartements). Chaque vente utilise le prix total divisé par la surface bâtie totale (10 m² min). Communes avec moins de 5 ventes sur le mois exclues.",
+    descComposite: "Communes classées avec les réglages conseillés : prix 50 %, mixité sociale 25 %, équipements 15 %, sécurité 10 %.",
+    descSocialMix: "Communes classées par diversité des catégories socioprofessionnelles, sans tenir compte du revenu.",
+    descAmenities: "Communes classées par nombre d'équipements pour 1 000 habitants.",
+    descPricePerSqm: "Communes classées par prix médian au m² (maisons et appartements) sur les 12 derniers mois. Communes avec moins de 5 ventes exclues.",
     columnComposite: "Score global",
     columnSocialMix: "Score mixité",
     columnAmenities: "Score équipements",
+    metricSafety: "Sécurité",
+    titleSafety: "Sécurité",
+    descSafety: "Communes classées de la moins à la plus touchée par la délinquance enregistrée.",
+    columnSafety: "Score sécurité",
     columnPricePerSqm: "Médiane €/m²",
     perPage: "Par page",
     perPageSrOnly: "Lignes par page",
@@ -340,10 +382,8 @@ export const fr: Messages = {
     termLabel: "Durée du prêt (années)",
     propertyTypeLabel: "Type de bien préféré",
     propertyAny: "Indifférent",
+    surfaceLabel: "Surface voulue (m²)",
     weightsLabel: "Qu'est-ce qui compte le plus pour vous ?",
-    weightPrice: "Accessibilité",
-    weightSocial: "Mixité sociale",
-    weightQuality: "Qualité de vie",
     skip: "Plus tard",
     save: "Enregistrer mes préférences",
     saving: "Enregistrement…",
@@ -363,7 +403,7 @@ export const fr: Messages = {
     mountain: "Montagne",
     metropolis: "Grandes métropoles",
     student: "Villes étudiantes",
-    overseas: "Outre-mer (DROM-COM)",
+    overseas: "Outre-mer",
   },
   tour: {
     start: "Visite guidée",
@@ -386,7 +426,7 @@ export const fr: Messages = {
     mapBody: "Cliquez un département, puis une commune sur la carte pour l'explorer.",
     rankingTitle: "Classement",
     rankingBody:
-      "Comparez les communes entre elles et triez-les par score d'opportunité.",
+      "Indiquez votre budget, réglez vos priorités et comparez les communes.",
   },
   propertyType: {
     Appartement: "Appartement",

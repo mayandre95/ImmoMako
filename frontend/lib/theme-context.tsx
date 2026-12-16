@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { THEME_STORAGE_KEY } from "@/lib/storage-keys";
 
 export type Theme = "light" | "dark";
 
@@ -18,7 +19,6 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-export const THEME_STORAGE_KEY = "immomako_theme";
 
 function readStoredTheme(): Theme {
   if (typeof window === "undefined") return "light";

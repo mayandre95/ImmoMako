@@ -44,10 +44,12 @@ const preferencesSchema = z.object({
   maxDti: z.number().min(0.05).max(0.6),
   termYears: z.number().int().min(5).max(35),
   propertyType: z.enum(['', 'Appartement', 'Maison']),
+  surfaceM2: z.number().min(9).max(1000),
   weights: z.object({
     price: z.number().min(0).max(1),
     social: z.number().min(0).max(1),
-    quality: z.number().min(0).max(1),
+    equipment: z.number().min(0).max(1),
+    safety: z.number().min(0).max(1),
   }),
 });
 

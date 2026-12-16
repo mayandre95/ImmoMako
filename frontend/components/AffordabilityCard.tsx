@@ -4,7 +4,8 @@ import { DatasetCard } from "@/components/ui/DatasetCard";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { IconBuilding } from "@/components/ui/icons";
 import type { OpportunityScoreRow, SearchPreferences } from "@/api";
-import { formatEuro, formatPercent, parseNumeric } from "@/lib/format";
+import { parseNumeric } from "@/lib/format";
+import { useFormat } from "@/lib/locale-context";
 import { personalBorrowingCapacity } from "@/lib/preferences";
 
 type Props = {
@@ -21,6 +22,7 @@ type Props = {
  * ECB/BdF monthly rate); otherwise it falls back to the local-median estimate.
  */
 export function AffordabilityCard({ row, loading, preferences }: Props) {
+  const fmt = useFormat();
   const rate = parseNumeric(row?.assumed_interest_rate); // fraction, e.g. 0.031
   const medianSale = parseNumeric(row?.median_valeur_fonciere);
 
@@ -33,9 +35,13 @@ export function AffordabilityCard({ row, loading, preferences }: Props) {
   const capacity = personal
     ? personalCapacity
     : parseNumeric(row?.borrowing_capacity_eur);
+  // Compare with the surface the user wants, not with the median home sold here.
+  const pricePerSqm = parseNumeric(row?.price_median_per_sqm);
+  const targetPrice =
+    preferences && pricePerSqm != null ? pricePerSqm * preferences.surfaceM2 : null;
   const ratio = personal
-    ? medianSale != null && (personalCapacity as number) > 0
-      ? medianSale / (personalCapacity as number)
+    ? targetPrice != null && (personalCapacity as number) > 0
+      ? targetPrice / (personalCapacity as number)
       : null
     : parseNumeric(row?.price_to_capacity_ratio);
 
@@ -48,13 +54,13 @@ export function AffordabilityCard({ row, loading, preferences }: Props) {
     ? (preferences as SearchPreferences).maxDti
     : parseNumeric(row?.assumed_max_dti);
 
-  const verdict = ratioVerdict(ratio, personal);
+  const verdict = ratioVerdict(ratio, personal, fmt.formatScore);
 
   const rateHint =
     rate != null
-      ? `${personal ? "Votre profil" : "Taux réel"} · ${formatPercent(rate * 100, 2)}` +
+      ? `${personal ? "Votre profil" : "Taux réel"} · ${fmt.formatPercent(rate * 100, 2)}` +
         (termYears != null ? ` · ${termYears} ans` : "") +
-        (dti != null ? ` · ${formatPercent(dti * 100, 0)} d'endettement` : "")
+        (dti != null ? ` · ${fmt.formatPercent(dti * 100, 0)} d'endettement` : "")
       : personal
         ? "Selon votre profil d'emprunt"
         : "Capacité au revenu médian local";
@@ -65,24 +71,24 @@ export function AffordabilityCard({ row, loading, preferences }: Props) {
       value: loading
         ? "…"
         : ratio != null
-          ? `${ratio.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}×`
+          ? `${fmt.formatScore(ratio)}×`
           : "—",
       hint: verdict.label,
       highlight: true,
     },
     {
       label: personal ? "Votre capacité d'emprunt" : "Capacité d'emprunt",
-      value: loading ? "…" : formatEuro(capacity),
+      value: loading ? "…" : fmt.formatEuro(capacity),
       hint: rateHint,
     },
     {
-      label: "Prix médian de vente",
-      value: loading ? "…" : formatEuro(medianSale),
-      hint: "Bien médian vendu (DVF)",
+      label: personal ? `Prix estimé pour ${preferences?.surfaceM2} m²` : "Prix médian de vente",
+      value: loading ? "…" : fmt.formatEuro(personal ? targetPrice : medianSale),
+      hint: personal ? "Surface voulue × prix médian au m² (DVF)" : "Bien médian vendu (DVF)",
     },
     {
       label: "Taxe foncière",
-      value: loading ? "…" : formatPercent(parseNumeric(row?.property_tax_rate_pct), 2),
+      value: loading ? "…" : fmt.formatPercent(parseNumeric(row?.property_tax_rate_pct), 2),
       hint: "Taux global bâti (DGFiP) — charge annuelle récurrente",
     },
   ];
@@ -116,6 +122,7 @@ export function AffordabilityCard({ row, loading, preferences }: Props) {
 function ratioVerdict(
   ratio: number | null,
   personal: boolean,
+  format: (n: number) => string,
 ): { label: string; badge?: string } {
   const ref = personal ? "votre capacité" : "la capacité locale";
   if (ratio == null) return { label: "Données insuffisantes" };
@@ -126,7 +133,7 @@ function ratioVerdict(
         : "Accessible sur le revenu médian local",
       badge: "Accessible",
     };
-  const x = ratio.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+  const x = format(ratio);
   if (ratio <= 1.5) return { label: `Tendu — ${x}× ${ref}`, badge: "Tendu" };
   return { label: `Peu accessible — ${x}× ${ref}`, badge: "Peu accessible" };
 }

@@ -4,7 +4,8 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LocaleProvider } from "./locale-context";
-import { ThemeProvider, THEME_STORAGE_KEY, useTheme } from "./theme-context";
+import { THEME_STORAGE_KEY } from "./storage-keys";
+import { ThemeProvider, useTheme } from "./theme-context";
 
 function ThemeProbe() {
   const { theme, toggleTheme, setTheme } = useTheme();

@@ -55,11 +55,19 @@ immomako_use_test_db() {
   export DBT_TARGET=test
 }
 
-# Load every tests/fixtures sample into the active database (dev or test).
+# Load the demo sample of every source into the active database (dev or test).
 immomako_load_samples() {
-  local source
-  for source in dvf cog bpe filosofi rates taxe_fonciere qpv rp_csp delinquance codes_postaux; do
-    "$DATA_PLATFORM_ROOT/scripts/load_${source}.sh" sample
+  # data/sample holds real rows for a few communes, see scripts/build_demo_sample.py.
+  local scripts="$DATA_PLATFORM_ROOT/scripts" data="$DATA_PLATFORM_ROOT/data/sample" source
+  "$scripts/load_dvf.sh" file "$data/dvf.csv.gz" --truncate
+  for source in commune departement region; do
+    "$scripts/load_cog.sh" file "$data/cog_${source}.csv" --truncate
+  done
+  "$scripts/load_bpe.sh" file "$data/bpe.csv.gz" --truncate --millesime 2025
+  "$scripts/load_filosofi.sh" file "$data/filosofi_commune.csv" --format v2 --truncate
+  "$scripts/load_filosofi.sh" file "$data/filosofi_iris.csv" --format wide --truncate
+  for source in rates taxe_fonciere qpv rp_csp delinquance codes_postaux; do
+    "$scripts/load_${source}.sh" file "$data/${source}.csv" --truncate
   done
 }
 

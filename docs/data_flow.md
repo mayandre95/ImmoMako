@@ -37,12 +37,12 @@ Récapitulatif des tables par source (au-delà de DVF détaillé ci-dessus) :
 | FiLoSoFi (INSEE) | `raw_filosofi` | `stg_filosofi__indicator` | `normalized_filosofi_commune/iris` | `app_city_social_summary`, `app_iris_social_summary` |
 | **Taux crédit (BCE)** | `raw_interest_rate` | `stg_rates__interest_rate` | `normalized_interest_rate_monthly` | `app_opportunity_score` (capacité d'emprunt) |
 | **Taxe foncière (DGFiP)** | `raw_taxe_fonciere` | `stg_taxe_fonciere` | `normalized_taxe_fonciere_commune` | `app_opportunity_score` (charges) |
-| **QPV (ANCT)** | `raw_qpv` | `stg_qpv` | `normalized_qpv_commune` | `app_opportunity_score` (mixité) |
+| **QPV (ANCT)** | `raw_qpv` | `stg_qpv` | `normalized_qpv_commune` | `app_opportunity_score` (affiché, hors score) |
 | **RP-CSP (INSEE)** | `raw_rp_csp` | `stg_rp__csp` | `normalized_rp_csp_commune` | `app_opportunity_score` (diversité CSP) |
 | **Délinquance (SSMSI)** | `raw_delinquance` | `stg_delinquance` | `normalized_delinquance_commune` | `app_opportunity_score` (sécurité) |
 | **Codes postaux (La Poste)** | `raw_code_postal` | `stg_codes_postaux` | `dim_commune_postal` | recherche par code postal |
 
-> Le mart transversal `app_opportunity_score` (grain commune × mois) **combine** DVF, FiLoSoFi,
+> Le mart transversal `app_opportunity_score` (une ligne par commune) **combine** DVF, FiLoSoFi,
 > BPE, taux BCE, taxe foncière, QPV, RP-CSP et délinquance en un score composite pondérable.
 > Détail du calcul : [`scores_explain_fr.md`](scores_explain_fr.md).
 

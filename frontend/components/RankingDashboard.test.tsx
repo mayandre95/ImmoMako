@@ -1,7 +1,10 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RankingDashboard } from "./RankingDashboard";
-import { renderWithAuth } from "@/test/test-utils";
+import * as api from "@/api";
+import { fixtureOpportunityScore } from "@/test/fixtures/api";
+import { DEFAULT_PREFERENCES } from "@/lib/preferences";
+import { renderWithAuth, toAuthUser } from "@/test/test-utils";
 
 const useCommuneRankingMock = vi.fn((_params: unknown) => ({
   rows: [
@@ -56,15 +59,65 @@ vi.mock("./FranceMap", () => ({
 }));
 
 describe("RankingDashboard", () => {
+  beforeEach(() => {
+    vi.spyOn(api, "fetchOpportunityScore").mockResolvedValue([fixtureOpportunityScore]);
+    useCommuneRankingMock.mockClear();
+  });
+
+  it("updates the ranking when a slider moves, and can go back to the defaults", async () => {
+    renderWithAuth(<RankingDashboard />);
+    fireEvent.change(screen.getByRole("slider", { name: "Social mix" }), {
+      target: { value: "0" },
+    });
+    await waitFor(() =>
+      expect(useCommuneRankingMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({ weights: expect.objectContaining({ social: 0 }) }),
+      ),
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to recommended settings" }));
+    await waitFor(() =>
+      expect(useCommuneRankingMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({ weights: DEFAULT_PREFERENCES.weights }),
+      ),
+    );
+  });
+
+  it("filters by budget once the income is known, unless the user turns it off", async () => {
+    const initialUser = {
+      ...toAuthUser({ email: "a@b.fr", displayName: "A" }),
+      preferences: { ...DEFAULT_PREFERENCES, incomeMonthlyEur: 1700, surfaceM2: 40 },
+    };
+    renderWithAuth(<RankingDashboard />, { initialUser });
+    await waitFor(() =>
+      expect(useCommuneRankingMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({ budget: { maxPrice: 102593, surface: 40 } }),
+      ),
+    );
+
+    fireEvent.click(screen.getByRole("checkbox"));
+    await waitFor(() =>
+      expect(useCommuneRankingMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({ budget: undefined }),
+      ),
+    );
+  });
+
+  it("asks for the income when it is unknown", () => {
+    renderWithAuth(<RankingDashboard />);
+    expect(screen.getByText(/Add your income/)).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+  });
+
   it("renders ranking with metric selector", async () => {
     renderWithAuth(<RankingDashboard />);
     await waitFor(() => {
       expect(screen.getByText("Commune rankings")).toBeInTheDocument();
     });
     expect(
-      screen.getByText(/median household disposable income/i),
+      screen.getByText(/Communes ranked with your settings/i),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Median income" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Ranked by your priorities" })).not.toBeInTheDocument();
     expect(screen.getByLabelText("Ranking metric")).toBeInTheDocument();
     expect(screen.queryByText("Rank by")).not.toBeInTheDocument();
     expect(screen.getByText("Paris 1er")).toBeInTheDocument();
@@ -85,9 +138,9 @@ describe("RankingDashboard", () => {
       );
     });
     expect(
-      screen.getByText(/Communes ranked by overall opportunity score/i),
+      screen.getByText(/Communes ranked with the recommended settings/i),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Overall opportunity" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Recommended settings" })).not.toBeInTheDocument();
   });
 
   it("shows commune stats panel after row selection", async () => {

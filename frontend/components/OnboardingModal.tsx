@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { useLocale } from "@/lib/locale-context";
+import { ScoreWeightSliders } from "@/components/ScoreWeightSliders";
 import { DEFAULT_PREFERENCES, normaliseWeights } from "@/lib/preferences";
 import type { SearchPreferences } from "@/api";
 
@@ -38,11 +39,22 @@ export function OnboardingModal() {
   const [propertyType, setPropertyType] = useState<SearchPreferences["propertyType"]>(
     initial.propertyType,
   );
-  const [wPrice, setWPrice] = useState(Math.round(initial.weights.price * 100));
-  const [wSocial, setWSocial] = useState(Math.round(initial.weights.social * 100));
-  const [wQuality, setWQuality] = useState(Math.round(initial.weights.quality * 100));
+  const [surface, setSurface] = useState(String(initial.surfaceM2));
+  const [weights, setWeights] = useState(initial.weights);
 
   if (!user) return null;
+
+  const openWithSavedValues = () => {
+    const saved = user.preferences ?? DEFAULT_PREFERENCES;
+    setIncome(saved.incomeMonthlyEur != null ? String(saved.incomeMonthlyEur) : "");
+    setDownPayment(saved.downPaymentEur != null ? String(saved.downPaymentEur) : "");
+    setMaxDti(saved.maxDti);
+    setTermYears(saved.termYears);
+    setPropertyType(saved.propertyType);
+    setSurface(String(saved.surfaceM2));
+    setWeights(saved.weights);
+    setManualOpen(true);
+  };
 
   const open = manualOpen || (!user.onboarded && !dismissed);
 
@@ -54,7 +66,8 @@ export function OnboardingModal() {
       maxDti,
       termYears,
       propertyType,
-      weights: normaliseWeights({ price: wPrice, social: wSocial, quality: wQuality }),
+      surfaceM2: Math.min(1000, Math.max(9, toNum(surface) ?? DEFAULT_PREFERENCES.surfaceM2)),
+      weights: normaliseWeights(weights),
     };
     await savePreferences(prefs);
     setSaving(false);
@@ -65,7 +78,7 @@ export function OnboardingModal() {
     return (
       <button
         type="button"
-        onClick={() => setManualOpen(true)}
+        onClick={openWithSavedValues}
         className="fixed bottom-5 left-5 z-40 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-elevated ring-1 ring-brand-500/25 transition hover:bg-brand-50 dark:bg-ink-900 dark:text-brand-300 dark:ring-brand-400/30 dark:hover:bg-ink-800"
       >
         ⚙︎ {t("onboarding.editButton")}
@@ -124,6 +137,14 @@ export function OnboardingModal() {
               ))}
             </select>
           </Field>
+          <Field label={t("onboarding.surfaceLabel")}>
+            <input
+              inputMode="numeric"
+              value={surface}
+              onChange={(e) => setSurface(e.target.value)}
+              className={inputCls}
+            />
+          </Field>
           <Field label={t("onboarding.propertyTypeLabel")}>
             <select
               value={propertyType}
@@ -140,10 +161,8 @@ export function OnboardingModal() {
         <p className="mt-5 text-sm font-semibold text-ink-700 dark:text-ink-200">
           {t("onboarding.weightsLabel")}
         </p>
-        <div className="mt-2 space-y-2">
-          <Weight label={t("onboarding.weightPrice")} value={wPrice} onChange={setWPrice} />
-          <Weight label={t("onboarding.weightSocial")} value={wSocial} onChange={setWSocial} />
-          <Weight label={t("onboarding.weightQuality")} value={wQuality} onChange={setWQuality} />
+        <div className="mt-2">
+          <ScoreWeightSliders value={weights} onChange={setWeights} />
         </div>
 
         <div className="mt-6 flex items-center justify-end gap-2">
@@ -176,31 +195,6 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     <label className="flex flex-col gap-1 text-sm">
       <span className="font-medium text-ink-600 dark:text-ink-300">{label}</span>
       {children}
-    </label>
-  );
-}
-
-function Weight({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <label className="flex items-center gap-3 text-sm">
-      <span className="w-28 shrink-0 text-ink-600 dark:text-ink-300">{label}</span>
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-brand-600"
-      />
-      <span className="w-9 shrink-0 text-right tabular-nums text-ink-500">{value}</span>
     </label>
   );
 }

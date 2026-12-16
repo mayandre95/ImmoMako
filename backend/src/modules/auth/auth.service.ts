@@ -34,8 +34,23 @@ export type SearchPreferences = {
   maxDti: number;
   termYears: number;
   propertyType: '' | 'Appartement' | 'Maison';
-  weights: { price: number; social: number; quality: number };
+  surfaceM2: number;
+  weights: { price: number; social: number; equipment: number; safety: number };
 };
+
+/** Profiles saved before the four-criteria score had one "quality" weight and no surface. */
+export function upgradePreferences(stored: any): SearchPreferences | null {
+  if (!stored) return null;
+  const { quality, ...weights } = stored.weights;
+  return {
+    ...stored,
+    surfaceM2: stored.surfaceM2 ?? 50,
+    weights:
+      quality === undefined
+        ? weights
+        : { ...weights, equipment: quality * 0.6, safety: quality * 0.4 },
+  };
+}
 
 const USER_COLUMNS =
   'id, email, display_name, locale, theme, preferences, onboarded';
@@ -69,7 +84,7 @@ function toPublicUser(row: AppUserRow): PublicUser {
     displayName: row.display_name,
     locale: row.locale,
     theme: row.theme,
-    preferences: row.preferences ?? null,
+    preferences: upgradePreferences(row.preferences),
     onboarded: row.onboarded ?? false,
   };
 }

@@ -2,7 +2,7 @@
 # Load La Poste postal codes into raw_code_postal (wraps ingestion/laposte/load_raw_codes_postaux.py).
 #
 # Usage:
-#   load_codes_postaux.sh url --url 'https://datanova.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw' --truncate
+#   load_codes_postaux.sh url --url 'https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw' --truncate
 #   load_codes_postaux.sh file path/to.csv --truncate
 #   load_codes_postaux.sh sample
 #   load_codes_postaux.sh --help

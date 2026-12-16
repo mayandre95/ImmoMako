@@ -102,7 +102,7 @@ export function useDashboardData(filters: DashboardFilters) {
         fetchCityEquipmentSummary({ code_commune: filters.codeCommune, limit: 1 }),
         fetchCitySocialSummary({ code_commune: filters.codeCommune, limit: 1 }),
         fetchIrisSocialSummary({ code_commune: filters.codeCommune, limit: 50 }),
-        fetchOpportunityScore({ ...query, limit: 1 }),
+        fetchOpportunityScore({ code_commune: filters.codeCommune, limit: 1 }),
       ]);
 
       if (communeQueryKey(filters) !== key) return;

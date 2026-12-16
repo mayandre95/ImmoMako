@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchCommuneRanking, fetchCommuneRankingCount } from "@/api";
-import type { CommuneRankingRow } from "@/api";
+import type { CommuneRankingRow, ScoreWeights } from "@/api";
 import type { PageSize, RankingMetric } from "@/lib/ranking";
 import type { MessageKey } from "@/lib/i18n";
 
@@ -13,7 +13,9 @@ type UseCommuneRankingParams = {
   pageSize: PageSize;
   metric: RankingMetric;
   /** Weights applied when metric === "personalized". */
-  weights?: { price: number; social: number; quality: number };
+  weights?: ScoreWeights;
+  /** Keep only communes where a home of `surface` m² costs at most `maxPrice`. */
+  budget?: { maxPrice: number; surface: number };
 };
 
 export function useCommuneRanking({
@@ -21,15 +23,15 @@ export function useCommuneRanking({
   pageSize,
   metric,
   weights,
+  budget,
 }: UseCommuneRankingParams) {
   const [rows, setRows] = useState<CommuneRankingRow[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<MessageKey | null>(null);
 
-  const wKey = weights
-    ? `${weights.price}|${weights.social}|${weights.quality}`
-    : "";
+  // Objects are compared by content: callers may rebuild them on each render.
+  const queryKey = JSON.stringify([weights, budget]);
 
   useEffect(() => {
     let cancelled = false;
@@ -37,12 +39,16 @@ export function useCommuneRanking({
     setError(null);
 
     const offset = (page - 1) * pageSize;
-    const personalWeights =
+    const budgetParams = budget
+      ? { max_price: budget.maxPrice, surface: budget.surface }
+      : {};
+    const weightParams =
       metric === "personalized" && weights
         ? {
             w_price: weights.price,
             w_social: weights.social,
-            w_quality: weights.quality,
+            w_equipment: weights.equipment,
+            w_safety: weights.safety,
           }
         : {};
 
@@ -52,9 +58,10 @@ export function useCommuneRanking({
         order: "desc",
         limit: pageSize,
         offset,
-        ...personalWeights,
+        ...weightParams,
+        ...budgetParams,
       }),
-      fetchCommuneRankingCount({ metric }),
+      fetchCommuneRankingCount({ metric, ...budgetParams }),
     ])
       .then(([data, { count }]) => {
         if (cancelled) return;
@@ -75,7 +82,7 @@ export function useCommuneRanking({
     return () => {
       cancelled = true;
     };
-  }, [page, pageSize, metric, wKey]);
+  }, [page, pageSize, metric, queryKey]);
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const offset = (page - 1) * pageSize;

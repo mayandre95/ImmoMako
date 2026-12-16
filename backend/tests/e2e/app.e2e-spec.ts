@@ -138,37 +138,12 @@ class MockDbService {
       };
     }
 
-    if (text.includes('median_income_eur::text AS value')) {
-      return {
-        rows: [{ code_commune: '75056', nom_commune: 'Paris', value: '35000' }],
-      };
+    if (text.includes('AS value') && text.includes('FROM app_opportunity_score')) {
+      const value = text.includes('median_income_eur::text') ? '35000' : '55';
+      return { rows: [{ code_commune: '75101', nom_commune: 'Paris 1er', value }] };
     }
 
-    if (text.includes('median_price_per_sqm_built::text AS value')) {
-      return {
-        rows: [{ code_commune: '75056', nom_commune: 'Paris', value: '10000' }],
-      };
-    }
-
-    if (
-      text.includes('::text AS value')
-      && text.includes('FROM latest')
-      && text.includes('composite_score')
-    ) {
-      return {
-        rows: [{ code_commune: '75056', nom_commune: 'Paris', value: '55' }],
-      };
-    }
-
-    if (text.includes('SELECT COUNT(*)::int AS count') && text.includes('FROM latest')) {
-      return { rows: [{ count: 12000 }] };
-    }
-
-    if (
-      text.includes('SELECT COUNT(*)::int AS count')
-      && text.includes('FROM app_city_social_summary')
-      && text.includes('median_income_eur IS NOT NULL')
-    ) {
+    if (text.includes('SELECT COUNT(*)::int AS count')) {
       return { rows: [{ count: 34875 }] };
     }
 
@@ -248,16 +223,15 @@ class MockDbService {
           {
             code_commune: '75056',
             nom_commune: 'Paris',
-            period_month: '2024-01-01',
-            sale_line_count: '1',
+            sale_count: '1',
             median_valeur_fonciere: '450000',
             price_median_per_sqm: '10000',
             median_income_eur: '35000',
             poverty_rate: '12.5',
-            qpv_share: null,
-            equipment_density: '0.8',
-            transit_accessibility: null,
-            safety_index: null,
+            qpv_count: null,
+            equipment_per_1000: '8.1',
+            is_ranked: true,
+            missing_data: [],
             assumed_interest_rate: '0.035',
             assumed_term_months: 240,
             assumed_max_dti: '0.35',
@@ -265,7 +239,8 @@ class MockDbService {
             price_to_capacity_ratio: null,
             price_score: '40',
             social_mix_score: '70',
-            quality_of_life_score: '60',
+            equipment_score: '60',
+            safety_score: '50',
             composite_score: '55',
           },
         ],
@@ -465,15 +440,15 @@ describe('API e2e', () => {
     expect(res.body[0].nom_iris).toBe('Quartier 1');
   });
 
-  it('GET /stats/opportunity-score validates date format', async () => {
+  it('GET /stats/commune-ranking rejects a budget without a surface', async () => {
     await request(app.getHttpServer())
-      .get('/stats/opportunity-score?from=not-a-date')
+      .get('/stats/commune-ranking?metric=personalized&max_price=150000')
       .expect(400);
   });
 
   it('GET /stats/opportunity-score returns rows', async () => {
     const res = await request(app.getHttpServer())
-      .get('/stats/opportunity-score?code_commune=75056&from=2020-01-01&to=2025-01-01&limit=5')
+      .get('/stats/opportunity-score?code_commune=75056&limit=5')
       .expect(200);
     expect(res.body[0].composite_score).toBe('55');
     expect(res.body[0].price_score).toBe('40');
@@ -520,7 +495,7 @@ describe('API e2e', () => {
     const res = await request(app.getHttpServer())
       .get('/stats/commune-ranking?metric=median_income_eur&limit=10&offset=0')
       .expect(200);
-    expect(res.body[0].code_commune).toBe('75056');
+    expect(res.body[0].code_commune).toBe('75101');
     expect(res.body[0].value).toBe('35000');
   });
 

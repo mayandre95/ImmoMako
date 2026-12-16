@@ -15,9 +15,7 @@ import {
   type TransactionRow,
 } from "@/api";
 import {
-  DEPARTMENTS_METRO_GEOJSON_URL,
   boundsFromGeometry,
-  boundsFromFeatureCollection,
   communeCodeFromFeature,
   departmentCodeFromFeature,
   enrichDepartmentsGeoJson,
@@ -25,6 +23,10 @@ import {
   findCommuneBounds,
   findDepartmentBounds,
   loadCommunesGeoJson,
+  loadDepartmentsGeoJson,
+  mainlandBounds,
+  OVERSEAS_DEPARTMENTS,
+  UNRANKED_COLOR,
   type GeoJSONFeatureCollection,
   type LngLatBounds,
 } from "@/lib/map-geo";
@@ -105,6 +107,24 @@ function pointsToGeoJson(
   };
 }
 
+function TerritoryButton({
+  onClick,
+  children,
+}: {
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="rounded-md bg-white/90 px-2 py-1 text-xs font-medium text-ink-800 shadow-sm transition hover:bg-white dark:bg-ink-900/90 dark:text-ink-100 dark:hover:bg-ink-800"
+    >
+      {children}
+    </button>
+  );
+}
+
 export function FranceMap({
   from,
   to,
@@ -126,6 +146,7 @@ export function FranceMap({
     null,
   );
   const [loadingCommunesGeo, setLoadingCommunesGeo] = useState(false);
+  const [communesGeoFailed, setCommunesGeoFailed] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
   const [points, setPoints] = useState<MapTransactionPoint[]>([]);
   const [txError, setTxError] = useState<string | null>(null);
@@ -149,9 +170,7 @@ export function FranceMap({
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(DEPARTMENTS_METRO_GEOJSON_URL);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = (await res.json()) as GeoJSONFeatureCollection;
+        const data = await loadDepartmentsGeoJson();
         if (!cancelled) setDeptGeo(data);
       } catch (e) {
         if (!cancelled) {
@@ -167,23 +186,32 @@ export function FranceMap({
   }, [t]);
 
   useEffect(() => {
-    if (departmentCommunes.length === 0) {
+    const codeDepartement = departmentCommunes[0]?.code_departement;
+    if (!codeDepartement) {
       setCommuneGeo(null);
+      setLoadingCommunesGeo(false);
+      setCommunesGeoFailed(false);
       return;
     }
 
     let cancelled = false;
     setLoadingCommunesGeo(true);
+    setCommunesGeoFailed(false);
     const codes = new Set(departmentCommunes.map((c) => c.code_commune));
+    const unranked = new Set(
+      departmentCommunes.filter((c) => c.is_ranked === false).map((c) => c.code_commune),
+    );
 
-    void loadCommunesGeoJson()
+    void loadCommunesGeoJson(codeDepartement)
       .then((data) => {
         if (cancelled) return;
         setCommunesGeoFull(data);
-        setCommuneGeo(filterCommunesGeoJson(data, codes, selectedCommune, theme));
+        setCommuneGeo(filterCommunesGeoJson(data, codes, selectedCommune, theme, unranked));
       })
       .catch(() => {
-        if (!cancelled) setCommuneGeo(null);
+        if (cancelled) return;
+        setCommuneGeo(null);
+        setCommunesGeoFailed(true);
       })
       .finally(() => {
         if (!cancelled) setLoadingCommunesGeo(false);
@@ -255,7 +283,7 @@ export function FranceMap({
   const resetToFranceView = useCallback(() => {
     const map = mapRef.current?.getMap();
     if (!map) return;
-    const bounds = deptGeo ? boundsFromFeatureCollection(deptGeo) : null;
+    const bounds = deptGeo ? mainlandBounds(deptGeo) : null;
     if (bounds) {
       fitToBounds(bounds, 6);
       return;
@@ -278,15 +306,18 @@ export function FranceMap({
 
   useEffect(() => {
     if (!deptGeo || selectedCommune || focusedDepartment) return;
-    const bounds = boundsFromFeatureCollection(deptGeo);
+    const bounds = mainlandBounds(deptGeo);
     if (bounds) fitToBounds(bounds, 6);
   }, [deptGeo, selectedCommune, focusedDepartment, fitToBounds]);
 
+  // Commune outlines can take several seconds to download: show the department meanwhile.
+  const loadedDepartment = departmentCommunes[0]?.code_departement;
   useEffect(() => {
-    if (!selectedCommune || !communesGeoFull) return;
-    const bounds = findCommuneBounds(communesGeoFull, selectedCommune);
+    if (!selectedCommune) return;
+    const bounds = communesGeoFull && findCommuneBounds(communesGeoFull, selectedCommune);
     if (bounds) fitToBounds(bounds, 12);
-  }, [selectedCommune, communesGeoFull, fitToBounds]);
+    else if (loadedDepartment) fitToDepartment(loadedDepartment);
+  }, [selectedCommune, communesGeoFull, loadedDepartment, fitToBounds, fitToDepartment]);
 
   useEffect(() => {
     if (prevSelectedCommune.current && !selectedCommune) {
@@ -563,6 +594,31 @@ export function FranceMap({
             </Source>
           ) : null}
         </Map>
+        {!readOnly ? (
+          <nav
+            aria-label={t("map.territories")}
+            className="absolute left-2 right-12 top-2 flex flex-wrap gap-1"
+          >
+            <TerritoryButton onClick={resetToFranceView}>{t("map.mainland")}</TerritoryButton>
+            {OVERSEAS_DEPARTMENTS.map((territory) => (
+              <TerritoryButton key={territory.code} onClick={() => focusDepartment(territory.code)}>
+                {territory.name}
+              </TerritoryButton>
+            ))}
+          </nav>
+        ) : null}
+        {communeGeo?.features.some(
+          (f) => f.properties.hp_fill_color === UNRANKED_COLOR[theme],
+        ) ? (
+          <p className="absolute bottom-8 right-2 flex items-center gap-1.5 rounded-md bg-white/90 px-2 py-1 text-xs text-ink-700 shadow-sm dark:bg-ink-900/90 dark:text-ink-200">
+            <span
+              aria-hidden
+              className="h-3 w-3 rounded-sm"
+              style={{ backgroundColor: UNRANKED_COLOR[theme] }}
+            />
+            {t("map.unrankedLegend")}
+          </p>
+        ) : null}
         <div className="hp-map-overlay">
           {geoError ? (
             <span className="text-amber-800 dark:text-amber-300">
@@ -582,6 +638,11 @@ export function FranceMap({
               : readOnly
                 ? t("ranking.mapHint")
                 : t("map.selectCommune")}
+          {loadingCommunesGeo || communesGeoFailed ? (
+            <span className="mt-1 block text-ink-600 dark:text-ink-300">
+              {t(loadingCommunesGeo ? "map.loadingCommunes" : "map.communesUnavailable")}
+            </span>
+          ) : null}
           {txError ? (
             <span className="mt-1 block text-amber-800 dark:text-amber-300">{txError}</span>
           ) : null}

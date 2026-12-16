@@ -279,3 +279,17 @@ class TestFilosofiUnit:
         assert paris_adj[16] == "32000" # d9
         assert paris_adj[17] == "3.2"   # rd
         assert paris_adj[18] == "68.0"  # pact
+
+    def test_v2_keeps_arrondissements(self, filosofi_loader):
+        rows = [
+            {
+                "FILOSOFI_MEASURE": "MED_SL",
+                "GEO": "75112",
+                "GEO_OBJECT": "ARM",
+                "TIME_PERIOD": "2023",
+                "OBS_VALUE": "33680",
+            }
+        ]
+        tuples = filosofi_loader._v2_rows_to_tuples("filosofi.csv", rows, None)
+        assert len(tuples) == 1
+        assert "75112" in tuples[0]

@@ -54,9 +54,9 @@ Returns rows from `app_city_housing_summary` (commune × month).
 
 ### Opportunity score
 
-`GET /stats/opportunity-score?code_commune=75056&from=2020-01-01&to=2024-12-31`
+`GET /stats/opportunity-score?code_commune=75112&w_price=50&w_social=25&w_equipment=15&w_safety=10`
 
-Composite score combining DVF price, FiLoSoFi social mix, and BPE quality-of-life dimensions.
+One row per commune: four 0-100 scores (price, social mix, facilities per inhabitant, safety) and their weighted average. `is_ranked` is false when data is missing, with the reasons in `missing_data`.
 
 ### Transaction lines
 
@@ -80,7 +80,6 @@ export async function fetchCitySocialSummary(codeCommune: string) {
 export async function fetchOpportunityScore(codeCommune: string) {
   const url = new URL('/stats/opportunity-score', API_URL);
   url.searchParams.set('code_commune', codeCommune);
-  url.searchParams.set('limit', '24');
   const res = await fetch(url);
   if (!res.ok) throw new Error(`API error: ${res.status}`);
   return res.json();

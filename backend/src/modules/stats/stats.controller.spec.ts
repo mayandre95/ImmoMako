@@ -131,16 +131,12 @@ describe('StatsController', () => {
 
     const res = await ctrl.opportunityScore({
       code_commune: '75056',
-      from: '2020-01-01',
-      to: '2024-12-31',
       limit: '12',
       offset: '0',
     } as any);
 
     expect(svc.opportunityScore).toHaveBeenCalledWith({
       codeCommune: '75056',
-      from: '2020-01-01',
-      to: '2024-12-31',
       limit: 12,
       offset: 0,
     });
@@ -168,8 +164,45 @@ describe('StatsController', () => {
       order: 'desc',
       limit: 50,
       offset: 100,
+      weights: { price: 0.5, social: 0.25, equipment: 0.15, safety: 0.1 },
+      budget: undefined,
     });
     expect(res[0].value).toBe('45000');
+  });
+
+  it('passes weights and budget, and falls back to the defaults when all weights are zero', async () => {
+    const moduleRef = await makeModule({ communeRanking: jest.fn(async () => []) });
+    const ctrl = moduleRef.get(StatsController);
+    const svc = moduleRef.get(StatsService) as any;
+
+    await ctrl.communeRanking({
+      metric: 'personalized',
+      w_price: '1',
+      w_social: '0',
+      max_price: '150000',
+      surface: '50',
+    });
+    expect(svc.communeRanking).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        weights: { price: 1, social: 0, equipment: 0, safety: 0 },
+        budget: { maxPrice: 150000, surface: 50 },
+      }),
+    );
+
+    await ctrl.communeRanking({ metric: 'personalized', w_price: '0', w_social: '0' });
+    expect(svc.communeRanking).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        weights: { price: 0.5, social: 0.25, equipment: 0.15, safety: 0.1 },
+      }),
+    );
+  });
+
+  it('rejects a budget without a surface', async () => {
+    const moduleRef = await makeModule({ communeRanking: jest.fn(async () => []) });
+    const ctrl = moduleRef.get(StatsController);
+    await expect(
+      ctrl.communeRanking({ metric: 'personalized', max_price: '150000' }),
+    ).rejects.toThrow();
   });
 
   it('parses commune ranking count query params', async () => {

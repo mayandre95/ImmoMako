@@ -2,11 +2,17 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import type { CommuneRankingRow } from "@/api";
-import { fetchLocation } from "@/api";
+import type { CommuneRankingRow, SearchPreferences } from "@/api";
+import { fetchLocation, fetchOpportunityScore } from "@/api";
 import { CommuneRankingTable } from "@/components/CommuneRankingTable";
 import { AppViewNav } from "@/components/AppViewNav";
 import { RankingCommuneStatsCard } from "@/components/RankingCommuneStatsCard";
+import {
+  MAX_SURFACE,
+  MIN_SURFACE,
+  RankingSettings,
+  type RankingSettingsValue,
+} from "@/components/RankingSettings";
 import { RankingPagination } from "@/components/RankingPagination";
 import { DatasetCard } from "@/components/ui/DatasetCard";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -17,6 +23,7 @@ import { useDvfSummary } from "@/hooks/use-dvf-summary";
 import { useDepartmentCommunes } from "@/hooks/use-department-communes";
 import { useCommuneRanking } from "@/hooks/use-commune-ranking";
 import { EMPTY_FILTERS, type DashboardFilters } from "@/lib/filters";
+import { parseNumeric } from "@/lib/format";
 import { APP_PAGE_SHELL_CLASS } from "@/lib/page-layout";
 import { MAP_PANEL_HEIGHT_CLASS } from "@/lib/map-layout";
 import {
@@ -30,6 +37,11 @@ import {
 } from "@/lib/ranking";
 import { useLocale } from "@/lib/locale-context";
 import { useAuth } from "@/lib/auth-context";
+import {
+  DEFAULT_PREFERENCES,
+  normaliseWeights,
+  personalBorrowingCapacity,
+} from "@/lib/preferences";
 
 const FranceMap = dynamic(() => import("./FranceMap").then((m) => m.FranceMap), {
   ssr: false,
@@ -40,14 +52,27 @@ const FranceMap = dynamic(() => import("./FranceMap").then((m) => m.FranceMap), 
   ),
 });
 
+const UPDATE_DELAY_MS = 300;
+
+function settingsFrom(preferences: SearchPreferences): RankingSettingsValue {
+  return {
+    weights: preferences.weights,
+    surfaceM2: preferences.surfaceM2,
+    withinBudget: true,
+  };
+}
+
 export function RankingDashboard() {
   const { t } = useLocale();
-  const { user } = useAuth();
-  const weights = user?.preferences?.weights;
+  const { user, savePreferences } = useAuth();
+  const preferences = user?.preferences ?? DEFAULT_PREFERENCES;
+  const [settings, setSettings] = useState(() => settingsFrom(preferences));
+  const [applied, setApplied] = useState(settings);
+  const [saving, setSaving] = useState(false);
+  const [rate, setRate] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(50);
   const [metric, setMetric] = useState<RankingMetric>(DEFAULT_RANKING_METRIC);
-  const [autoPicked, setAutoPicked] = useState(false);
   const [selectedRow, setSelectedRow] = useState<CommuneRankingRow | null>(
     null,
   );
@@ -55,19 +80,60 @@ export function RankingDashboard() {
     string | undefined
   >();
 
-  // Once the profile's weights are known, default to the personalized ranking.
+  // The profile loads after the first render and can change from the preferences window.
   useEffect(() => {
-    if (!autoPicked && weights) {
-      setMetric("personalized");
-      setAutoPicked(true);
-    }
-  }, [autoPicked, weights]);
+    if (!user?.preferences) return;
+    const saved = settingsFrom(user.preferences);
+    setSettings((current) => ({ ...saved, withinBudget: current.withinBudget }));
+  }, [user?.preferences]);
+
+  // Wait for the sliders to settle before asking the API for a new ranking.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setApplied(settings);
+      setPage(1);
+    }, UPDATE_DELAY_MS);
+    return () => window.clearTimeout(id);
+  }, [settings]);
+
+  // The loan rate is national: any commune gives it.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchOpportunityScore({ limit: 1 })
+      .then((scores) => {
+        if (!cancelled) setRate(parseNumeric(scores[0]?.assumed_interest_rate));
+      })
+      .catch(() => {
+        if (!cancelled) setRate(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const capacity = rate != null ? personalBorrowingCapacity(preferences, rate) : null;
+  const validSurface = applied.surfaceM2 >= MIN_SURFACE && applied.surfaceM2 <= MAX_SURFACE;
+  const budget =
+    applied.withinBudget && capacity != null && validSurface
+      ? { maxPrice: Math.round(capacity), surface: applied.surfaceM2 }
+      : undefined;
+
+  const onSaveSettings = async () => {
+    setSaving(true);
+    await savePreferences({
+      ...preferences,
+      weights: normaliseWeights(settings.weights),
+      surfaceM2: Math.min(MAX_SURFACE, Math.max(MIN_SURFACE, settings.surfaceM2)),
+    });
+    setSaving(false);
+  };
 
   const { rows, total, totalPages, offset, loading, error } = useCommuneRanking({
     page,
     pageSize,
     metric,
-    weights,
+    weights: applied.weights,
+    budget,
   });
 
   useEffect(() => {
@@ -162,6 +228,15 @@ export function RankingDashboard() {
         </label>
       </header>
 
+      <RankingSettings
+        value={settings}
+        onChange={setSettings}
+        capacity={capacity}
+        showWeights={metric === "personalized"}
+        onSave={onSaveSettings}
+        saving={saving}
+      />
+
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         <DatasetCard
           description={t(RANKING_METRIC_DESCRIPTION_KEYS[metric])}
@@ -214,6 +289,7 @@ export function RankingDashboard() {
               dvf={dvf.summary}
               opportunity={data.opportunityScore}
               loading={state.loading || dvf.loading}
+              weights={metric === "personalized" ? applied.weights : undefined}
             />
           ) : (
             <EmptyState icon={<IconMapPin />}>

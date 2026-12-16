@@ -38,6 +38,6 @@ describe("RankingCommuneStatsCard", () => {
 
     expect(screen.getByText("450,000 €")).toBeInTheDocument();
     expect(screen.getByText("10,000 €")).toBeInTheDocument();
-    expect(screen.getByText("58.5 / 100")).toBeInTheDocument();
+    expect(screen.getByText("49 / 100")).toBeInTheDocument();
   });
 });

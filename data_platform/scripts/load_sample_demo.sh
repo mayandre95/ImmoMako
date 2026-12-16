@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local dev refresh: load tests/fixtures CSVs into raw, then dbt deps / build.
+# Local dev refresh: load data/sample (real data, a few communes) into raw, then dbt deps / build.
 # Production data: ./scripts/load_all_default.sh (see data_platform/README.md).
 # Assumes Postgres is already up (see scripts/postgres_up.sh).
 set -euo pipefail

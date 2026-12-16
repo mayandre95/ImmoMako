@@ -21,8 +21,7 @@ import {
   formatPropertyType,
   formatScore,
 } from "@/lib/format";
-
-export const LOCALE_STORAGE_KEY = "immomako_locale";
+import { LOCALE_STORAGE_KEY } from "@/lib/storage-keys";
 
 type LocaleContextValue = {
   locale: Locale;

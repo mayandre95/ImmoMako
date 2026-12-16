@@ -85,6 +85,7 @@ _V2_MEASURE_TO_COL = {
 
 _V2_GEO_TO_KIND = {
     "COM": "commune",
+    "ARM": "commune",  # arrondissements of Paris, Lyon and Marseille
     "IRIS": "iris",
 }
 

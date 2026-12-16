@@ -3,6 +3,14 @@ export type HealthResponse = {
   postgres: "up" | "down";
 };
 
+/** Importance of each score criterion, 0-1. */
+export type ScoreWeights = {
+  price: number;
+  social: number;
+  equipment: number;
+  safety: number;
+};
+
 /** Housing-search preferences captured at onboarding, kept in the user profile. */
 export type SearchPreferences = {
   incomeMonthlyEur: number | null;
@@ -10,7 +18,9 @@ export type SearchPreferences = {
   maxDti: number;
   termYears: number;
   propertyType: "" | "Appartement" | "Maison";
-  weights: { price: number; social: number; quality: number };
+  /** Wanted living area, used to compare prices with the budget. */
+  surfaceM2: number;
+  weights: ScoreWeights;
 };
 
 export type AuthUser = {
@@ -33,6 +43,8 @@ export type LocationRow = {
   code_commune_parent?: string | null;
   cog_millesime?: number | null;
   code_postal?: string | null;
+  /** Only returned when listing the communes of a department. */
+  is_ranked?: boolean;
 };
 
 export type DepartmentRow = {
@@ -112,29 +124,45 @@ export type IrisSocialSummaryRow = {
   caf_beneficiary_share: string | null;
 };
 
+/** Why a commune is not ranked. */
+export type MissingData =
+  | "split_by_arrondissement"
+  | "price_not_published"
+  | "no_sales"
+  | "too_few_sales"
+  | "income"
+  | "social_mix"
+  | "equipment"
+  | "safety";
+
 export type OpportunityScoreRow = {
   code_commune: string;
   nom_commune: string | null;
-  period_month: string;
-  sale_line_count: string;
+  period_start: string | null;
+  period_end: string | null;
+  sale_count: string;
   median_valeur_fonciere: string | null;
   price_median_per_sqm: string | null;
   median_income_eur: string | null;
   poverty_rate: string | null;
   csp_diversity_index: string | null;
-  qpv_share: string | null;
-  equipment_density: string | null;
-  transit_accessibility: string | null;
-  safety_index: string | null;
+  qpv_count: string | null;
+  population: string | null;
+  equipment_count: string | null;
+  equipment_per_1000: string | null;
+  crime_rate_per_1000: string | null;
   property_tax_rate_pct: string | null;
   assumed_interest_rate: string | null;
   assumed_term_months: number | null;
   assumed_max_dti: string | null;
   borrowing_capacity_eur: string | null;
   price_to_capacity_ratio: string | null;
+  is_ranked: boolean;
+  missing_data: MissingData[];
   price_score: string | null;
   social_mix_score: string | null;
-  quality_of_life_score: string | null;
+  equipment_score: string | null;
+  safety_score: string | null;
   composite_score: string | null;
 };
 

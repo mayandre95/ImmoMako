@@ -2,7 +2,29 @@ import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
-import { StatsService } from './stats.service';
+import {
+  DEFAULT_WEIGHTS,
+  RANKING_METRICS,
+  StatsService,
+  type BudgetFilter,
+} from './stats.service';
+
+const weight = z.coerce.number().min(0).max(1).optional();
+
+const budgetFields = {
+  max_price: z.coerce.number().positive().optional(),
+  surface: z.coerce.number().min(9).max(1000).optional(),
+};
+
+function toBudget(q: { max_price?: number; surface?: number }): BudgetFilter | undefined {
+  return q.max_price !== undefined && q.surface !== undefined
+    ? { maxPrice: q.max_price, surface: q.surface }
+    : undefined;
+}
+
+const bothOrNeither = (q: { max_price?: number; surface?: number }) =>
+  (q.max_price === undefined) === (q.surface === undefined);
+const BUDGET_MESSAGE = { message: 'max_price and surface must be given together' };
 
 @ApiTags('stats')
 @Controller('stats')
@@ -258,8 +280,6 @@ export class StatsController {
 
   @Get('opportunity-score')
   @ApiQuery({ name: 'code_commune', required: false })
-  @ApiQuery({ name: 'from', required: false, description: 'YYYY-MM-DD (inclusive)' })
-  @ApiQuery({ name: 'to', required: false, description: 'YYYY-MM-DD (inclusive)' })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
   @ApiOkResponse({
@@ -270,29 +290,38 @@ export class StatsController {
         properties: {
           code_commune: { type: 'string' },
           nom_commune: { type: 'string', nullable: true },
-          period_month: { type: 'string', format: 'date-time' },
-          sale_line_count: { type: 'string' },
+          period_start: { type: 'string', nullable: true, format: 'date' },
+          period_end: { type: 'string', nullable: true, format: 'date' },
+          sale_count: { type: 'string' },
           median_valeur_fonciere: { nullable: true },
           price_median_per_sqm: { nullable: true },
           median_income_eur: { nullable: true },
           poverty_rate: { nullable: true },
           csp_diversity_index: { nullable: true },
-          qpv_share: { nullable: true },
-          equipment_density: { nullable: true },
-          transit_accessibility: { nullable: true },
-          safety_index: { nullable: true },
+          qpv_count: { nullable: true },
+          population: { nullable: true },
+          equipment_count: { nullable: true },
+          equipment_per_1000: { nullable: true },
+          crime_rate_per_1000: { nullable: true },
           property_tax_rate_pct: { nullable: true },
           assumed_interest_rate: { nullable: true },
           assumed_term_months: { type: 'integer', nullable: true },
           assumed_max_dti: { nullable: true },
           borrowing_capacity_eur: { nullable: true },
           price_to_capacity_ratio: { nullable: true },
+          is_ranked: { type: 'boolean' },
+          missing_data: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'Why the commune is not ranked. Empty when it is.',
+          },
           price_score: { nullable: true },
           social_mix_score: { nullable: true },
-          quality_of_life_score: { nullable: true },
+          equipment_score: { nullable: true },
+          safety_score: { nullable: true },
           composite_score: { nullable: true },
         },
-        required: ['code_commune', 'period_month', 'sale_line_count'],
+        required: ['code_commune', 'sale_count', 'is_ranked', 'missing_data'],
       },
     },
   })
@@ -300,8 +329,6 @@ export class StatsController {
     const q = parseQuery(
       z.object({
         code_commune: z.string().trim().min(1).optional(),
-        from: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-        to: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
         limit: z.coerce.number().int().min(1).max(2000).default(500),
         offset: z.coerce.number().int().min(0).default(0),
       }),
@@ -310,25 +337,15 @@ export class StatsController {
 
     return this.stats.opportunityScore({
       codeCommune: q.code_commune,
-      from: q.from,
-      to: q.to,
       limit: q.limit,
       offset: q.offset,
     });
   }
 
   @Get('commune-ranking/count')
-  @ApiQuery({
-    name: 'metric',
-    required: true,
-    enum: [
-      'median_income_eur',
-      'composite_score',
-      'social_mix_score',
-      'quality_of_life_score',
-      'price_median_per_sqm',
-    ],
-  })
+  @ApiQuery({ name: 'metric', required: true, enum: RANKING_METRICS })
+  @ApiQuery({ name: 'max_price', required: false, description: 'Budget in euros, with surface' })
+  @ApiQuery({ name: 'surface', required: false, description: 'Wanted surface in m², with max_price' })
   @ApiOkResponse({
     schema: {
       type: 'object',
@@ -338,38 +355,27 @@ export class StatsController {
   })
   async communeRankingCount(@Query() query: unknown) {
     const q = parseQuery(
-      z.object({
-        metric: z.enum([
-          'median_income_eur',
-          'composite_score',
-          'social_mix_score',
-          'quality_of_life_score',
-          'price_median_per_sqm',
-          'personalized',
-        ]),
-      }),
+      z
+        .object({ metric: z.enum(RANKING_METRICS), ...budgetFields })
+        .refine(bothOrNeither, BUDGET_MESSAGE),
       query,
     );
 
-    const count = await this.stats.communeRankingCount({ metric: q.metric });
+    const count = await this.stats.communeRankingCount({ metric: q.metric, budget: toBudget(q) });
     return { count };
   }
 
   @Get('commune-ranking')
-  @ApiQuery({
-    name: 'metric',
-    required: true,
-    enum: [
-      'median_income_eur',
-      'composite_score',
-      'social_mix_score',
-      'quality_of_life_score',
-      'price_median_per_sqm',
-    ],
-  })
+  @ApiQuery({ name: 'metric', required: true, enum: RANKING_METRICS })
   @ApiQuery({ name: 'order', required: false, enum: ['asc', 'desc'] })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
+  @ApiQuery({ name: 'w_price', required: false, description: 'Weight 0-1, metric=personalized only' })
+  @ApiQuery({ name: 'w_social', required: false, description: 'Weight 0-1, metric=personalized only' })
+  @ApiQuery({ name: 'w_equipment', required: false, description: 'Weight 0-1, metric=personalized only' })
+  @ApiQuery({ name: 'w_safety', required: false, description: 'Weight 0-1, metric=personalized only' })
+  @ApiQuery({ name: 'max_price', required: false, description: 'Budget in euros, with surface' })
+  @ApiQuery({ name: 'surface', required: false, description: 'Wanted surface in m², with max_price' })
   @ApiOkResponse({
     schema: {
       type: 'array',
@@ -386,41 +392,38 @@ export class StatsController {
   })
   async communeRanking(@Query() query: unknown) {
     const q = parseQuery(
-      z.object({
-        metric: z.enum([
-          'median_income_eur',
-          'composite_score',
-          'social_mix_score',
-          'quality_of_life_score',
-          'price_median_per_sqm',
-          'personalized',
-        ]),
-        order: z.enum(['asc', 'desc']).default('desc'),
-        limit: z.coerce.number().int().min(1).max(2000).default(500),
-        offset: z.coerce.number().int().min(0).default(0),
-        w_price: z.coerce.number().min(0).max(1).optional(),
-        w_social: z.coerce.number().min(0).max(1).optional(),
-        w_quality: z.coerce.number().min(0).max(1).optional(),
-      }),
+      z
+        .object({
+          metric: z.enum(RANKING_METRICS),
+          order: z.enum(['asc', 'desc']).default('desc'),
+          limit: z.coerce.number().int().min(1).max(2000).default(500),
+          offset: z.coerce.number().int().min(0).default(0),
+          w_price: weight,
+          w_social: weight,
+          w_equipment: weight,
+          w_safety: weight,
+          ...budgetFields,
+        })
+        .refine(bothOrNeither, BUDGET_MESSAGE),
       query,
     );
+
+    const weights = {
+      price: q.w_price ?? 0,
+      social: q.w_social ?? 0,
+      equipment: q.w_equipment ?? 0,
+      safety: q.w_safety ?? 0,
+    };
+    const hasWeights = Object.values(weights).some((w) => w > 0);
 
     return this.stats.communeRanking({
       metric: q.metric,
       order: q.order,
       limit: q.limit,
       offset: q.offset,
-      weights:
-        q.w_price !== undefined ||
-        q.w_social !== undefined ||
-        q.w_quality !== undefined
-          ? {
-              price: q.w_price ?? 0.5,
-              social: q.w_social ?? 0.25,
-              quality: q.w_quality ?? 0.25,
-            }
-          : undefined,
+      // No weight, or all at zero, means no preference: use the defaults.
+      weights: hasWeights ? weights : DEFAULT_WEIGHTS,
+      budget: toBudget(q),
     });
   }
 }
-

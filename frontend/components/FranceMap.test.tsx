@@ -33,6 +33,21 @@ const miniDeptGeo = {
         ],
       },
     },
+    {
+      type: "Feature",
+      properties: { code: "974", nom: "La Réunion" },
+      geometry: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [55, -22],
+            [56, -22],
+            [56, -21],
+            [55, -22],
+          ],
+        ],
+      },
+    },
   ],
 };
 
@@ -117,7 +132,7 @@ describe("FranceMap", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn((url: string) => {
-        if (url.includes("departements-version-simplifiee")) {
+        if (url.includes("/geo/departements.json")) {
           return Promise.resolve({
             ok: true,
             json: () => Promise.resolve(miniDeptGeo),
@@ -193,7 +208,7 @@ describe("FranceMap", () => {
       });
     });
     expect(screen.getByTestId("map-source-dvf-points")).toBeInTheDocument();
-    expect(screen.getByText(/1 sale in commune/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 property sold in commune/i)).toBeInTheDocument();
   });
 
   it("shows transaction fetch error when commune sales fail to load", async () => {
@@ -235,6 +250,25 @@ describe("FranceMap", () => {
         [3, 49],
       ],
       expect.objectContaining({ maxZoom: 6 }),
+    );
+  });
+
+  it("jumps to an overseas department", async () => {
+    const onDepartmentFocus = vi.fn();
+    render(<FranceMap onDepartmentFocus={onDepartmentFocus} />);
+    await waitFor(() => {
+      expect(screen.getByTestId("map-source-fr-depts")).toBeInTheDocument();
+    });
+
+    screen.getByRole("button", { name: "La Réunion" }).click();
+
+    expect(onDepartmentFocus).toHaveBeenCalledWith("974");
+    expect(mockFitBounds).toHaveBeenLastCalledWith(
+      [
+        [55, -22],
+        [56, -21],
+      ],
+      expect.anything(),
     );
   });
 
@@ -319,8 +353,27 @@ describe("FranceMap", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/0 sales in commune/i)).toBeInTheDocument();
+      expect(screen.getByText(/0 properties sold in commune/i)).toBeInTheDocument();
     });
+  });
+
+  it("says so when commune outlines cannot be downloaded", async () => {
+    const communes = [
+      {
+        location_id: "l1",
+        code_commune: "64122",
+        nom_commune: "Biarritz",
+        code_departement: "64",
+        code_region: "75",
+        type_commune: "COM",
+        code_commune_parent: null,
+        cog_millesime: 2026,
+        code_postal: "64200",
+      },
+    ];
+    render(<FranceMap selectedCommune="64122" departmentCommunes={communes} />);
+    expect(screen.getByText(/loading commune outlines/i)).toBeInTheDocument();
+    expect(await screen.findByText(/commune outlines are unavailable/i)).toBeInTheDocument();
   });
 
   it("shows ranking hint and disables picking when readOnly", async () => {

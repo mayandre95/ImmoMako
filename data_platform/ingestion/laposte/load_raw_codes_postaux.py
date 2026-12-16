@@ -3,7 +3,7 @@
 Load La Poste "Base officielle des codes postaux" into raw_code_postal.
 
 Default source (data.gouv / La Poste datanova):
-  https://datanova.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw
+  https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw
 
 CSV is ';'-delimited, latin-1, with a header whose first column is prefixed by '#'
 (#Code_commune_INSEE;Nom_de_la_commune;Code_postal;Libelle_d_acheminement;Ligne_5).

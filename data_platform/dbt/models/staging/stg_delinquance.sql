@@ -21,5 +21,7 @@ SELECT
     NULLIF(TRIM(unite_de_compte), '') AS unite_de_compte,
     {{ parse_decimal('nombre') }}          AS nombre,
     {{ parse_decimal('taux_pour_mille') }} AS taux_pour_mille,
-    NULLIF(TRIM(est_diffuse), '')     AS est_diffuse
+    NULLIF(TRIM(est_diffuse), '')     AS est_diffuse,
+    {{ parse_decimal('insee_pop') }}            AS population,
+    {{ parse_decimal('complement_info_taux') }} AS taux_estime_pour_mille
 FROM {{ source('raw', 'raw_delinquance') }}

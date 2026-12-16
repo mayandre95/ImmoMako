@@ -3,8 +3,9 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
 import { UserSettingsSync } from "@/components/UserSettingsSync";
 import { AuthProvider } from "@/lib/auth-context";
-import { THEME_STORAGE_KEY, ThemeProvider } from "@/lib/theme-context";
-import { LOCALE_STORAGE_KEY, LocaleProvider } from "@/lib/locale-context";
+import { LocaleProvider } from "@/lib/locale-context";
+import { LOCALE_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/storage-keys";
+import { ThemeProvider } from "@/lib/theme-context";
 import "./globals.css";
 
 const inter = Inter({

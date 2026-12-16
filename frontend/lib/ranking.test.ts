@@ -27,8 +27,11 @@ describe("formatRankingValue", () => {
       formatRankingValue("social_mix_score", "68", fmt, scoreOutOf, emDash),
     ).toBe("68 / 100");
     expect(
-      formatRankingValue("quality_of_life_score", "55", fmt, scoreOutOf, emDash),
+      formatRankingValue("equipment_score", "55", fmt, scoreOutOf, emDash),
     ).toBe("55 / 100");
+    expect(
+      formatRankingValue("safety_score", "20", fmt, scoreOutOf, emDash),
+    ).toBe("20 / 100");
   });
 
   it("returns em dash for missing values", () => {

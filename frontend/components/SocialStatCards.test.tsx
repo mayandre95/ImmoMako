@@ -29,13 +29,23 @@ describe("SocialStatCards", () => {
     expect(screen.queryByText(/neighbourhood/i)).not.toBeInTheDocument();
   });
 
+  it("hides the indicators INSEE no longer publishes per commune", () => {
+    render(
+      <SocialStatCards
+        row={{ ...fixtureSocialSummary, inequality_ratio: null, caf_beneficiary_share: null }}
+      />,
+    );
+    expect(screen.queryByText("Inequality")).not.toBeInTheDocument();
+    expect(screen.queryByText("CAF beneficiaries")).not.toBeInTheDocument();
+  });
+
   it("shows dashes when row is missing", () => {
     render(<SocialStatCards row={null} />);
-    expect(screen.getAllByText("-")).toHaveLength(4);
+    expect(screen.getAllByText("-")).toHaveLength(2);
   });
 
   it("shows ellipsis while loading", () => {
     render(<SocialStatCards row={null} loading />);
-    expect(screen.getAllByText("…")).toHaveLength(4);
+    expect(screen.getAllByText("…")).toHaveLength(2);
   });
 });

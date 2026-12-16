@@ -3,7 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { LocaleProvider, LOCALE_STORAGE_KEY, useLocale } from "./locale-context";
+import { LocaleProvider, useLocale } from "./locale-context";
+import { LOCALE_STORAGE_KEY } from "./storage-keys";
 
 function LocaleProbe() {
   const { locale, setLocale, t } = useLocale();

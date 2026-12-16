@@ -56,6 +56,39 @@ describe("useCommuneRanking", () => {
     });
   });
 
+  it("sends weights to the list, and the budget to both the list and the count", async () => {
+    const api = await import("@/api");
+    const { result } = renderHook(() =>
+      useCommuneRanking({
+        page: 1,
+        pageSize: 50,
+        metric: "personalized",
+        weights: { price: 0.5, social: 0, equipment: 0.5, safety: 0 },
+        budget: { maxPrice: 150000, surface: 50 },
+      }),
+    );
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(api.fetchCommuneRanking).toHaveBeenCalledTimes(1);
+    expect(api.fetchCommuneRanking).toHaveBeenCalledWith({
+      metric: "personalized",
+      order: "desc",
+      limit: 50,
+      offset: 0,
+      w_price: 0.5,
+      w_social: 0,
+      w_equipment: 0.5,
+      w_safety: 0,
+      max_price: 150000,
+      surface: 50,
+    });
+    expect(api.fetchCommuneRankingCount).toHaveBeenCalledWith({
+      metric: "personalized",
+      max_price: 150000,
+      surface: 50,
+    });
+  });
+
   it("sets error state when fetch fails", async () => {
     const api = await import("@/api");
     vi.mocked(api.fetchCommuneRanking).mockRejectedValueOnce(new Error("network"));

@@ -1,4 +1,4 @@
-import { AuthService } from './auth.service';
+import { AuthService, upgradePreferences } from './auth.service';
 
 function mockDb(rows: any[] = []) {
   return {
@@ -132,5 +132,25 @@ describe('AuthService', () => {
     const svc = new AuthService(db as any, config as any);
 
     await expect(svc.findUserById('missing')).resolves.toBeNull();
+  });
+});
+
+describe('upgradePreferences', () => {
+  it('splits the former quality weight and adds a surface', () => {
+    const old = { termYears: 20, weights: { price: 0.5, social: 0.25, quality: 0.25 } };
+    const { surfaceM2, weights } = upgradePreferences(old)!;
+    expect(surfaceM2).toBe(50);
+    expect(weights.equipment).toBeCloseTo(0.15);
+    expect(weights.safety).toBeCloseTo(0.1);
+    expect(weights).not.toHaveProperty('quality');
+  });
+
+  it('keeps current profiles unchanged', () => {
+    const current = {
+      surfaceM2: 70,
+      weights: { price: 0.4, social: 0, equipment: 0.3, safety: 0.3 },
+    };
+    expect(upgradePreferences(current)).toEqual(current);
+    expect(upgradePreferences(null)).toBeNull();
   });
 });

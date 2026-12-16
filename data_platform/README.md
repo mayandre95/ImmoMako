@@ -20,7 +20,8 @@ Ingestion loaders land public datasets into Postgres `raw_*` tables, then **dbt*
 | `tests/` | Pytest suite + CSV data. |
 | `dbt/` | Models on top of `raw_*`. |
 | `sql/init_postgres.sql` | `CREATE EXTENSION postgis` (Docker init). |
-| `tests/fixtures/` | Sample CSV files for pytest and local dev (`*_sample.csv`, 26 cities with full DVF/BPE/FiLoSoFi). |
+| `data/sample/` | Real data of 90 communes for the demo, built by `scripts/build_demo_sample.py`. |
+| `tests/fixtures/` | Made-up CSV files, for pytest only (`*_sample.csv`). |
 | `scripts/` | Helpers; they resolve paths from `data_platform/` automatically. |
 
 ## Scripts
@@ -37,7 +38,7 @@ Ingestion loaders land public datasets into Postgres `raw_*` tables, then **dbt*
 | `ingestion_test.sh` | `pytest` for loaders + `load_*.sh` (integration tests need Postgres). |
 | `dbt_test.sh` | `dbt test` on **`immomako_test`** (forwards args). |
 | `test.sh` | Ingestion tests + `dbt build` (uses **`immomako_test`** only). |
-| `load_sample_demo.sh` | Sample loads (`tests/fixtures`) + `dbt deps` + `dbt build` (**`immomako`**). |
+| `load_sample_demo.sh` | Sample loads (`data/sample`) + `dbt deps` + `dbt build` (**`immomako`**). |
 | `load_all_default.sh` | Production loads from default public URLs + dbt refresh (**`immomako`**). |
 
 Two databases on the same PostGIS instance:
@@ -81,13 +82,13 @@ Tests (isolated `immomako_test` - does not touch dev data):
 
 ## Load data
 
-All `load_*.sh` scripts use `url` / `file` for real data (`--help` on each). Use `sample` for pytest and local dev (`load_sample_demo.sh`).
+All `load_*.sh` scripts use `url` / `file` for real data (`--help` on each). Use `sample` for pytest; the demo (`load_sample_demo.sh`) loads `data/sample`.
 
 | Subcommand | Behaviour |
 |------------|-----------|
 | `url [args…]` | Remote file; pass `--url …` or set the env var below. **Production.** |
 | `file <path> [args…]` | Local CSV / CSV.gz / ZIP; relative paths are under `data_platform/`. |
-| `sample [args…]` | Load `tests/fixtures/*_sample.csv` with `--truncate`. **Tests and local dev.** |
+| `sample [args…]` | Load `tests/fixtures/*_sample.csv` with `--truncate`. **Tests only.** |
 
 Extra loader flags are forwarded as-is (`--truncate`, `--max-rows`, …). Each loader creates its `raw_*` table on first run (`ingestion/*/schema.sql`).
 
@@ -120,7 +121,7 @@ One file per level; the loader auto-detects the target table from the CSV header
 ### BPE (équipements)
 
 ```bash
-./scripts/load_bpe.sh url --url 'https://www.insee.fr/fr/statistiques/fichier/8217525/BPE24.zip' --truncate --millesime 2024
+./scripts/load_bpe.sh url --url 'https://www.insee.fr/fr/statistiques/fichier/8217525/BPE25.zip' --truncate --millesime 2025
 ./scripts/load_bpe.sh url --url 'https://…' --typequ-filter C101,C102,C201,C301,D101,D201,D501,A504,A505 --truncate
 ```
 
@@ -163,7 +164,7 @@ Default URLs (override via env):
 |----------|--------|
 | `DVF_CSV_URL` | geo-DVF national `full.csv.gz` (data.gouv, 2025 release) |
 | `COG_COMMUNE_URL` / `COG_DEPARTEMENT_URL` / `COG_REGION_URL` | INSEE COG 2026 |
-| `BPE_URL` / `BPE_MILLESIME` | INSEE BPE 2024 (`BPE24.zip`, millésime 2024) |
+| `BPE_URL` / `BPE_MILLESIME` | INSEE BPE 2025 (`BPE25.zip`, millésime 2025) |
 | `FILOSOFI_COMMUNE_URL` | FiLoSoFi 2 communes (`FILOSOFI_CC_csv.zip`, loaded via `url-v2`) |
 | `FILOSOFI_LEGACY_COMMUNE_URL` | Optional Filosofi 1 wide commune zip (`url-wide`) |
 | `FILOSOFI_IRIS_URL` | Filosofi 1 wide IRIS (`BASE_TD_FILO_IRIS_2021_DISP_CSV.zip`, `url-wide`) |
@@ -188,7 +189,7 @@ Manual equivalent:
 | BPE | `stg_bpe__equipement` → `normalized_bpe_equipement` | `fact_equipment`, `app_city_equipment_summary` |
 | FiLoSoFi | `stg_filosofi__indicator` → `normalized_filosofi_*` | `app_city_social_summary`, `app_iris_social_summary` |
 
-Composite: `app_opportunity_score` (DVF price + FiLoSoFi social + BPE quality).
+Composite: `app_opportunity_score`, one row per commune: price (DVF), socio-professional diversity (RP), facilities per inhabitant (BPE) and safety (SSMSI). See [`docs/scores_explain_fr.md`](../docs/scores_explain_fr.md).
 
 ## Orchestration (Airflow)
 

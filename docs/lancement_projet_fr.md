@@ -36,14 +36,14 @@ Tout en une commande, depuis la racine du dépôt (Docker et Python suffisent) :
 Étape par étape :
 
 De quoi avoir la stack applicative complète avec les **données d'exemple**
-(`tests/fixtures`, 26 communes) — idéal pour développer backend/frontend.
+(`data/sample`, vraies données de 90 communes) — idéal pour développer backend/frontend.
 
 ```bash
 # 1) Data platform : warehouse + données d'exemple + dbt
 cd data_platform
 ./scripts/bootstrap_venv.sh          # 1re fois seulement (.venv + requirements + dbt)
 ./scripts/postgres_up.sh             # Postgres/PostGIS (attend le "ready")
-./scripts/load_sample_demo.sh        # charge les fixtures → raw_* puis dbt deps/run/test
+./scripts/load_sample_demo.sh        # charge data/sample → raw_* puis dbt deps/run/test
 
 # 2) Backend NestJS
 cd ../backend
@@ -79,7 +79,7 @@ cd data_platform
 ### Charger les données
 
 ```bash
-# Données d'EXEMPLE (fixtures) + dbt — pour le dev local
+# Données d'EXEMPLE (`data/sample`) + dbt — pour le dev local
 ./scripts/load_sample_demo.sh
 
 # Données de PRODUCTION (URLs publiques par défaut) + dbt refresh
@@ -98,7 +98,7 @@ Chargement d'**une** source à la main (chaque loader accepte `url` / `file` / `
 ```bash
 ./scripts/load_dvf.sh      url --url 'https://…/full.csv.gz' --truncate --max-rows 100000
 ./scripts/load_cog.sh      url --url 'https://www.insee.fr/…/v_commune_2026.csv' --truncate
-./scripts/load_bpe.sh      url --url 'https://www.insee.fr/…/BPE24.zip' --truncate --millesime 2024
+./scripts/load_bpe.sh      url --url 'https://www.insee.fr/…/BPE25.zip' --truncate --millesime 2025
 ./scripts/load_filosofi.sh url-v2 --url 'https://www.insee.fr/…/FILOSOFI_CC_csv.zip' --truncate
 ```
 
@@ -123,7 +123,7 @@ sous-commandes `url` / `file` / `sample` :
 ./scripts/load_delinquance.sh    url --url 'https://static.data.gouv.fr/resources/bases-statistiques-communale-…delinquance…/….csv.gz' --truncate
 
 # Codes postaux — La Poste/Etalab → raw_code_postal
-./scripts/load_codes_postaux.sh  url --url 'https://datanova.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw' --truncate
+./scripts/load_codes_postaux.sh  url --url 'https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw' --truncate
 ```
 
 ### Faire tourner dbt

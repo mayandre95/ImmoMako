@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DbService } from '../db/db.service';
-import { buildDwellingLineWhere, buildMutationPriceWhere, DVF_MAX_PRICE_PER_SQM, DVF_MIN_PRICE_PER_SQM } from '../../lib/dvf-filters';
+import { buildMutationPriceWhere } from '../../lib/dvf-filters';
 
 export type CityHousingSummaryRow = {
   code_commune: string;
@@ -35,13 +35,36 @@ function buildCitySocialSummaryWhere(
   return where;
 }
 
-export type RankingMetric =
-  | 'median_income_eur'
-  | 'composite_score'
-  | 'social_mix_score'
-  | 'quality_of_life_score'
-  | 'price_median_per_sqm'
-  | 'personalized';
+export type ScoreWeights = { price: number; social: number; equipment: number; safety: number };
+
+/** Same defaults as the dbt model app_opportunity_score. */
+export const DEFAULT_WEIGHTS: ScoreWeights = {
+  price: 0.5,
+  social: 0.25,
+  equipment: 0.15,
+  safety: 0.1,
+};
+
+/** Only communes where a home of `surface` m² costs at most `maxPrice`. */
+export type BudgetFilter = { maxPrice: number; surface: number };
+
+/** Each ranking metric and the rows it applies to. These strings go into SQL: never user input. */
+const RANKING_SQL = {
+  personalized: { value: '', where: 'is_ranked' },
+  composite_score: { value: 'composite_score', where: 'is_ranked' },
+  social_mix_score: { value: 'social_mix_score', where: 'is_ranked' },
+  equipment_score: { value: 'equipment_score', where: 'is_ranked' },
+  safety_score: { value: 'safety_score', where: 'is_ranked' },
+  median_income_eur: { value: 'median_income_eur', where: 'median_income_eur IS NOT NULL' },
+  // 5 sales: same threshold as min_sales_for_ranking in dbt.
+  price_median_per_sqm: {
+    value: 'price_median_per_sqm',
+    where: 'price_median_per_sqm IS NOT NULL AND sale_count >= 5',
+  },
+} as const;
+
+export type RankingMetric = keyof typeof RANKING_SQL;
+export const RANKING_METRICS = Object.keys(RANKING_SQL) as [RankingMetric, ...RankingMetric[]];
 
 export type CommuneRankingRow = {
   code_commune: string;
@@ -49,24 +72,18 @@ export type CommuneRankingRow = {
   value: string | null;
 };
 
-const OPPORTUNITY_RANKING_METRICS = new Set<RankingMetric>([
-  'composite_score',
-  'social_mix_score',
-  'quality_of_life_score',
-]);
-
-/** Minimum number of sales for a commune to be ranked on price. */
-const MIN_SALES_FOR_PRICE_RANKING = 5;
-
-function rankingOrderClause(metric: RankingMetric, order: 'asc' | 'desc'): string {
-  const dir = order === 'asc' ? 'ASC' : 'DESC';
-  if (metric === 'median_income_eur') {
-    return `median_income_eur ${dir} NULLS LAST, code_commune`;
+function rankingWhere(
+  metric: RankingMetric,
+  budget: BudgetFilter | undefined,
+  add: (val: unknown) => string,
+): string {
+  const where: string[] = [RANKING_SQL[metric].where];
+  if (budget) {
+    where.push(
+      `price_median_per_sqm * ${add(budget.surface)}::numeric <= ${add(budget.maxPrice)}::numeric`,
+    );
   }
-  if (metric === 'price_median_per_sqm') {
-    return `median_price_per_sqm_built ${dir} NULLS LAST, code_commune`;
-  }
-  return `${metric} ${dir} NULLS LAST, code_commune`;
+  return where.join(' AND ');
 }
 
 export type CitySocialSummaryRow = {
@@ -97,26 +114,31 @@ export type IrisSocialSummaryRow = {
 export type OpportunityScoreRow = {
   code_commune: string;
   nom_commune: string | null;
-  period_month: string;
-  sale_line_count: string;
+  period_start: string | null;
+  period_end: string | null;
+  sale_count: string;
   median_valeur_fonciere: string | null;
   price_median_per_sqm: string | null;
   median_income_eur: string | null;
   poverty_rate: string | null;
   csp_diversity_index: string | null;
-  qpv_share: string | null;
-  equipment_density: string | null;
-  transit_accessibility: string | null;
-  safety_index: string | null;
+  qpv_count: string | null;
+  population: string | null;
+  equipment_count: string | null;
+  equipment_per_1000: string | null;
+  crime_rate_per_1000: string | null;
   property_tax_rate_pct: string | null;
   assumed_interest_rate: string | null;
   assumed_term_months: number | null;
   assumed_max_dti: string | null;
   borrowing_capacity_eur: string | null;
   price_to_capacity_ratio: string | null;
+  is_ranked: boolean;
+  missing_data: string[];
   price_score: string | null;
   social_mix_score: string | null;
-  quality_of_life_score: string | null;
+  equipment_score: string | null;
+  safety_score: string | null;
   composite_score: string | null;
 };
 
@@ -376,51 +398,47 @@ export class StatsService {
 
   async opportunityScore(params: {
     codeCommune?: string;
-    from?: string;
-    to?: string;
     limit: number;
     offset: number;
   }): Promise<OpportunityScoreRow[]> {
-    const where: string[] = [];
-    const values: any[] = [];
-    const add = (val: any) => {
-      values.push(val);
-      return `$${values.length}`;
-    };
-
-    if (params.codeCommune) where.push(`code_commune = ${add(params.codeCommune)}`);
-    if (params.from) where.push(`period_month >= ${add(params.from)}::date`);
-    if (params.to) where.push(`period_month <= ${add(params.to)}::date`);
+    const values: unknown[] = [];
+    const add = (val: unknown) => `$${values.push(val)}`;
+    const where = params.codeCommune ? `WHERE code_commune = ${add(params.codeCommune)}` : '';
 
     const res = await this.db.query<OpportunityScoreRow>(
       `
       SELECT
         code_commune,
         nom_commune,
-        period_month,
-        sale_line_count,
+        period_start::text,
+        period_end::text,
+        sale_count,
         median_valeur_fonciere,
         price_median_per_sqm,
         median_income_eur,
         poverty_rate,
         csp_diversity_index,
-        qpv_share,
-        equipment_density,
-        transit_accessibility,
-        safety_index,
+        qpv_count,
+        population,
+        equipment_count,
+        equipment_per_1000,
+        crime_rate_per_1000,
         property_tax_rate_pct,
         assumed_interest_rate,
         assumed_term_months,
         assumed_max_dti,
         borrowing_capacity_eur,
         price_to_capacity_ratio,
+        is_ranked,
+        missing_data,
         price_score,
         social_mix_score,
-        quality_of_life_score,
+        equipment_score,
+        safety_score,
         composite_score
       FROM app_opportunity_score
-      ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
-      ORDER BY period_month DESC, composite_score DESC NULLS LAST, code_commune
+      ${where}
+      ORDER BY composite_score DESC NULLS LAST, code_commune
       LIMIT ${add(params.limit)}
       OFFSET ${add(params.offset)}
       `,
@@ -434,131 +452,30 @@ export class StatsService {
     order: 'asc' | 'desc';
     limit: number;
     offset: number;
-    weights?: { price: number; social: number; quality: number };
+    weights?: ScoreWeights;
+    budget?: BudgetFilter;
   }): Promise<CommuneRankingRow[]> {
-    const values: any[] = [];
-    const add = (val: any) => {
-      values.push(val);
-      return `$${values.length}`;
-    };
+    const values: unknown[] = [];
+    const add = (val: unknown) => `$${values.push(val)}`;
 
-    // Personalized composite: weight the three sub-scores with the user's own
-    // weights and rank by the resulting 0-100 score (null dimensions excluded
-    // from the denominator, mirroring app_opportunity_score.composite_score).
+    let value: string = RANKING_SQL[params.metric].value;
     if (params.metric === 'personalized') {
-      const w = params.weights ?? { price: 0.5, social: 0.25, quality: 0.25 };
-      const wp = add(w.price);
-      const ws = add(w.social);
-      const wq = add(w.quality);
-      const dir = params.order === 'asc' ? 'ASC' : 'DESC';
-      const res = await this.db.query<CommuneRankingRow>(
-        `
-        WITH latest AS (
-          SELECT DISTINCT ON (code_commune)
-            code_commune, nom_commune,
-            price_score, social_mix_score, quality_of_life_score
-          FROM app_opportunity_score
-          ORDER BY code_commune, period_month DESC
-        ),
-        weighted AS (
-          SELECT
-            code_commune,
-            nom_commune,
-            (
-              COALESCE(price_score           * ${wp}, 0)
-            + COALESCE(social_mix_score      * ${ws}, 0)
-            + COALESCE(quality_of_life_score * ${wq}, 0)
-            ) / NULLIF(
-              CASE WHEN price_score           IS NOT NULL THEN ${wp} ELSE 0 END
-            + CASE WHEN social_mix_score      IS NOT NULL THEN ${ws} ELSE 0 END
-            + CASE WHEN quality_of_life_score IS NOT NULL THEN ${wq} ELSE 0 END
-            , 0) AS score
-          FROM latest
-        )
-        SELECT code_commune, nom_commune, score::text AS value
-        FROM weighted
-        WHERE score IS NOT NULL
-        ORDER BY score ${dir} NULLS LAST, code_commune
-        LIMIT ${add(params.limit)}
-        OFFSET ${add(params.offset)}
-        `,
-        values,
-      );
-      return res.rows;
+      const w = params.weights ?? DEFAULT_WEIGHTS;
+      const total = w.price + w.social + w.equipment + w.safety;
+      value = `(
+          price_score * ${add(w.price / total)}::numeric
+        + social_mix_score * ${add(w.social / total)}::numeric
+        + equipment_score * ${add(w.equipment / total)}::numeric
+        + safety_score * ${add(w.safety / total)}::numeric
+      )`;
     }
 
-    if (params.metric === 'median_income_eur') {
-      const res = await this.db.query<CommuneRankingRow>(
-        `
-        SELECT
-          code_commune,
-          nom_commune,
-          median_income_eur::text AS value
-        FROM app_city_social_summary
-        WHERE median_income_eur IS NOT NULL
-        ORDER BY ${rankingOrderClause(params.metric, params.order)}
-        LIMIT ${add(params.limit)}
-        OFFSET ${add(params.offset)}
-        `,
-        values,
-      );
-      return res.rows;
-    }
-
-    if (params.metric === 'price_median_per_sqm') {
-      const res = await this.db.query<CommuneRankingRow>(
-        `
-        WITH latest AS (
-          SELECT DISTINCT ON (code_commune)
-            code_commune,
-            nom_commune,
-            median_price_per_sqm_built
-          FROM app_city_housing_summary
-          WHERE median_price_per_sqm_built IS NOT NULL
-            AND median_price_per_sqm_built >= ${DVF_MIN_PRICE_PER_SQM}
-            AND median_price_per_sqm_built <= ${DVF_MAX_PRICE_PER_SQM}
-            AND sale_line_count::int >= ${MIN_SALES_FOR_PRICE_RANKING}
-          ORDER BY code_commune, period_month DESC
-        )
-        SELECT
-          code_commune,
-          nom_commune,
-          median_price_per_sqm_built::text AS value
-        FROM latest
-        ORDER BY ${rankingOrderClause(params.metric, params.order)}
-        LIMIT ${add(params.limit)}
-        OFFSET ${add(params.offset)}
-        `,
-        values,
-      );
-      return res.rows;
-    }
-
-    if (!OPPORTUNITY_RANKING_METRICS.has(params.metric)) {
-      return [];
-    }
-
-    const column = params.metric;
     const res = await this.db.query<CommuneRankingRow>(
       `
-      WITH latest AS (
-        SELECT DISTINCT ON (code_commune)
-          code_commune,
-          nom_commune,
-          composite_score,
-          social_mix_score,
-          quality_of_life_score,
-          price_median_per_sqm
-        FROM app_opportunity_score
-        ORDER BY code_commune, period_month DESC
-      )
-      SELECT
-        code_commune,
-        nom_commune,
-        ${column}::text AS value
-      FROM latest
-      WHERE ${column} IS NOT NULL
-      ORDER BY ${rankingOrderClause(params.metric, params.order)}
+      SELECT code_commune, nom_commune, ${value}::text AS value
+      FROM app_opportunity_score
+      WHERE ${rankingWhere(params.metric, params.budget, add)}
+      ORDER BY ${value} ${params.order === 'asc' ? 'ASC' : 'DESC'}, code_commune
       LIMIT ${add(params.limit)}
       OFFSET ${add(params.offset)}
       `,
@@ -567,78 +484,20 @@ export class StatsService {
     return res.rows;
   }
 
-  async communeRankingCount(params: { metric: RankingMetric }): Promise<number> {
-    if (params.metric === 'median_income_eur') {
-      const res = await this.db.query<{ count: number }>(
-        `
-        SELECT COUNT(*)::int AS count
-        FROM app_city_social_summary
-        WHERE median_income_eur IS NOT NULL
-        `,
-      );
-      return res.rows[0]?.count ?? 0;
-    }
-
-    if (params.metric === 'personalized') {
-      const res = await this.db.query<{ count: number }>(
-        `
-        WITH latest AS (
-          SELECT DISTINCT ON (code_commune)
-            code_commune, price_score, social_mix_score, quality_of_life_score
-          FROM app_opportunity_score
-          ORDER BY code_commune, period_month DESC
-        )
-        SELECT COUNT(*)::int AS count
-        FROM latest
-        WHERE price_score IS NOT NULL
-           OR social_mix_score IS NOT NULL
-           OR quality_of_life_score IS NOT NULL
-        `,
-      );
-      return res.rows[0]?.count ?? 0;
-    }
-
-    if (params.metric === 'price_median_per_sqm') {
-      const res = await this.db.query<{ count: number }>(
-        `
-        WITH latest AS (
-          SELECT DISTINCT ON (code_commune)
-            code_commune,
-            median_price_per_sqm_built
-          FROM app_city_housing_summary
-          WHERE median_price_per_sqm_built IS NOT NULL
-            AND median_price_per_sqm_built >= ${DVF_MIN_PRICE_PER_SQM}
-            AND median_price_per_sqm_built <= ${DVF_MAX_PRICE_PER_SQM}
-            AND sale_line_count::int >= ${MIN_SALES_FOR_PRICE_RANKING}
-          ORDER BY code_commune, period_month DESC
-        )
-        SELECT COUNT(*)::int AS count
-        FROM latest
-        `,
-      );
-      return res.rows[0]?.count ?? 0;
-    }
-
-    if (!OPPORTUNITY_RANKING_METRICS.has(params.metric)) {
-      return 0;
-    }
-
-    const column = params.metric;
+  async communeRankingCount(params: {
+    metric: RankingMetric;
+    budget?: BudgetFilter;
+  }): Promise<number> {
+    const values: unknown[] = [];
+    const add = (val: unknown) => `$${values.push(val)}`;
     const res = await this.db.query<{ count: number }>(
       `
-      WITH latest AS (
-        SELECT DISTINCT ON (code_commune)
-          code_commune,
-          ${column}
-        FROM app_opportunity_score
-        ORDER BY code_commune, period_month DESC
-      )
       SELECT COUNT(*)::int AS count
-      FROM latest
-      WHERE ${column} IS NOT NULL
+      FROM app_opportunity_score
+      WHERE ${rankingWhere(params.metric, params.budget, add)}
       `,
+      values,
     );
     return res.rows[0]?.count ?? 0;
   }
 }
-

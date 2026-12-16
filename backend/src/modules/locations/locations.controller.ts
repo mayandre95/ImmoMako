@@ -20,6 +20,14 @@ const locationSchema = {
   required: ['location_id', 'code_commune'],
 };
 
+const departmentCommuneSchema = {
+  ...locationSchema,
+  properties: {
+    ...locationSchema.properties,
+    is_ranked: { type: 'boolean', description: 'False when the commune lacks data to be ranked.' },
+  },
+};
+
 @ApiTags('locations')
 @Controller('locations')
 export class LocationsController {
@@ -111,7 +119,7 @@ export class LocationsController {
   @Get('departments/:codeDepartement/communes')
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
-  @ApiOkResponse({ schema: { type: 'array', items: locationSchema } })
+  @ApiOkResponse({ schema: { type: 'array', items: departmentCommuneSchema } })
   async communesByDepartement(
     @Param('codeDepartement') codeDepartement: string,
     @Query() query: unknown,

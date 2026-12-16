@@ -12,7 +12,7 @@ echo "==> test database: $POSTGRES_DB"
 echo "==> ingestion tests"
 "$SCRIPT_DIR/ingestion_test.sh"
 
-echo "==> load sample fixtures (dbt needs full raw tables after pytest)"
+echo "==> load sample data (dbt needs full raw tables after pytest)"
 immomako_load_samples
 
 echo "==> dbt build (models + tests, in dependency order)"

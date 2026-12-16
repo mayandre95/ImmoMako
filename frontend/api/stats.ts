@@ -1,3 +1,4 @@
+import type { RankingMetric } from "@/lib/ranking";
 import { apiGet } from "./client";
 import type {
   CityEquipmentSummaryRow,
@@ -61,41 +62,34 @@ export function fetchIrisSocialSummary(params: {
 
 export function fetchOpportunityScore(params: {
   code_commune?: string;
-  from?: string;
-  to?: string;
   limit?: number;
   offset?: number;
 }): Promise<OpportunityScoreRow[]> {
   return apiGet<OpportunityScoreRow[]>("/stats/opportunity-score", params);
 }
 
-export function fetchCommuneRanking(params: {
-  metric:
-    | "median_income_eur"
-    | "composite_score"
-    | "social_mix_score"
-    | "quality_of_life_score"
-    | "price_median_per_sqm"
-    | "personalized";
-  order?: "asc" | "desc";
-  limit?: number;
-  offset?: number;
-  /** Personalized metric only — user's price/social/quality weights (0-1). */
-  w_price?: number;
-  w_social?: number;
-  w_quality?: number;
-}): Promise<CommuneRankingRow[]> {
+type RankingQuery = {
+  metric: RankingMetric;
+  /** Budget in euros for a home of `surface` m². Both or neither. */
+  max_price?: number;
+  surface?: number;
+};
+
+export function fetchCommuneRanking(
+  params: RankingQuery & {
+    order?: "asc" | "desc";
+    limit?: number;
+    offset?: number;
+    /** Weights 0-1, used by the "personalized" metric only. */
+    w_price?: number;
+    w_social?: number;
+    w_equipment?: number;
+    w_safety?: number;
+  },
+): Promise<CommuneRankingRow[]> {
   return apiGet<CommuneRankingRow[]>("/stats/commune-ranking", params);
 }
 
-export function fetchCommuneRankingCount(params: {
-  metric:
-    | "median_income_eur"
-    | "composite_score"
-    | "social_mix_score"
-    | "quality_of_life_score"
-    | "price_median_per_sqm"
-    | "personalized";
-}): Promise<{ count: number }> {
+export function fetchCommuneRankingCount(params: RankingQuery): Promise<{ count: number }> {
   return apiGet<{ count: number }>("/stats/commune-ranking/count", params);
 }

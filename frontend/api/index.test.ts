@@ -376,16 +376,13 @@ describe("api client", () => {
     expect(url).toContain("limit=10");
   });
 
-  it("fetchOpportunityScore forwards date filters", async () => {
+  it("fetchOpportunityScore forwards the commune", async () => {
     await fetchOpportunityScore({
       code_commune: "75101",
-      from: "2020-01-01",
-      to: "2024-12-31",
       limit: 1,
     });
     const url = String(vi.mocked(fetch).mock.calls.at(-1)?.[0]);
-    expect(url).toContain("from=2020-01-01");
-    expect(url).toContain("to=2024-12-31");
+    expect(url).toContain("/stats/opportunity-score?code_commune=75101&limit=1");
   });
 
   it("fetchCommuneRanking forwards metric and pagination", async () => {

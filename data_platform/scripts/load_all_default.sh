@@ -20,9 +20,9 @@ immomako_activate_venv
 : "${COG_COMMUNE_URL:=https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv}"
 : "${COG_DEPARTEMENT_URL:=https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv}"
 : "${COG_REGION_URL:=https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv}"
-# BPE: équipements géolocalisés millésime 2024 (réf. géo 01/01/2024).
-: "${BPE_URL:=https://www.insee.fr/fr/statistiques/fichier/8217525/BPE24.zip}"
-: "${BPE_MILLESIME:=2024}"
+# BPE: équipements géolocalisés, millésime 2025.
+: "${BPE_URL:=https://www.insee.fr/fr/statistiques/fichier/8217525/BPE25.zip}"
+: "${BPE_MILLESIME:=2025}"
 # FiLoSoFi 2 communes (revenus 2023, tidy CSV). Loaded with url-v2.
 : "${FILOSOFI_COMMUNE_URL:=https://www.insee.fr/fr/statistiques/fichier/8984752/FILOSOFI_CC_csv.zip}"
 # Optional legacy wide commune file (Filosofi 1, e.g. cc_filosofi_*_COM.zip). Empty = skip.
@@ -40,7 +40,7 @@ immomako_activate_venv
 # SSMSI recorded-crime communal base (compressed CSV).
 : "${DELINQUANCE_URL:=https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260326-124144/donnee-data.gouv-2025-geographie2025-produit-le2026-02-03.csv.gz}"
 # La Poste base officielle des codes postaux (commune INSEE <-> code postal).
-: "${CODE_POSTAL_URL:=https://datanova.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw}"
+: "${CODE_POSTAL_URL:=https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw}"
 
 # Optional: limit DVF rows during trials (unset = full file)
 # ${arr[@]+...} below: macOS ships Bash 3.2, where expanding an empty array fails under set -u.

@@ -1,4 +1,4 @@
-import { StatsService } from './stats.service';
+import { DEFAULT_WEIGHTS, StatsService } from './stats.service';
 
 function mockDb(rows: any[] = []) {
   return {
@@ -166,102 +166,81 @@ describe('StatsService', () => {
     expect(count).toBe(34875);
   });
 
-  it('builds commune ranking by composite score from latest opportunity rows', async () => {
+  it('ranks communes by default score among ranked communes only', async () => {
     const db = mockDb([{ code_commune: '75101', nom_commune: 'Paris', value: '72' }]);
     const svc = new StatsService(db as any);
     const rows = await svc.communeRanking({
       metric: 'composite_score',
       order: 'desc',
       limit: 50,
-      offset: 0,
-    });
-
-    const [sql] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('DISTINCT ON (code_commune)');
-    expect(sql).toContain('composite_score::text AS value');
-    expect(rows[0].value).toBe('72');
-  });
-
-  it('builds commune ranking by median income from social summary', async () => {
-    const db = mockDb([{ code_commune: '69123', nom_commune: 'Lyon', value: '28000' }]);
-    const svc = new StatsService(db as any);
-    const rows = await svc.communeRanking({
-      metric: 'median_income_eur',
-      order: 'desc',
-      limit: 50,
       offset: 100,
     });
 
     const [sql, params] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('FROM app_city_social_summary');
-    expect(sql).toContain('median_income_eur::text AS value');
+    expect(sql).toContain('composite_score::text AS value');
+    expect(sql).toContain('WHERE is_ranked');
+    expect(sql).toContain('ORDER BY composite_score DESC, code_commune');
     expect(params).toEqual([50, 100]);
-    expect(rows[0].value).toBe('28000');
+    expect(rows[0].value).toBe('72');
   });
 
-  it('builds commune ranking by social mix score', async () => {
-    const db = mockDb([{ code_commune: '75056', nom_commune: 'Paris', value: '68' }]);
+  it('normalises personal weights so that they sum to 1', async () => {
+    const db = mockDb([]);
     const svc = new StatsService(db as any);
+    await svc.communeRanking({
+      metric: 'personalized',
+      order: 'desc',
+      limit: 10,
+      offset: 0,
+      weights: { price: 1, social: 0, equipment: 1, safety: 0 },
+    });
+
+    const [sql, params] = (db.query as any).mock.calls[0];
+    expect(sql).toContain('safety_score * $4');
+    expect(params).toEqual([0.5, 0, 0.5, 0, 10, 0]);
+  });
+
+  it('uses the default weights when none are given', async () => {
+    const db = mockDb([]);
+    const svc = new StatsService(db as any);
+    await svc.communeRanking({ metric: 'personalized', order: 'desc', limit: 10, offset: 0 });
+
+    const [, params] = (db.query as any).mock.calls[0];
+    expect(params.slice(0, 4)).toEqual(Object.values(DEFAULT_WEIGHTS));
+  });
+
+  it('keeps only communes within budget, in the list and in the count', async () => {
+    const db = mockDb([{ count: 12 }]);
+    const svc = new StatsService(db as any);
+    const budget = { maxPrice: 150000, surface: 50 };
     await svc.communeRanking({
       metric: 'social_mix_score',
       order: 'asc',
       limit: 10,
       offset: 0,
+      budget,
     });
+    const count = await svc.communeRankingCount({ metric: 'social_mix_score', budget });
 
-    const [sql] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('social_mix_score::text AS value');
-    expect(sql).toContain('ORDER BY social_mix_score ASC NULLS LAST, code_commune');
+    const [[listSql, listParams], [countSql, countParams]] = (db.query as any).mock.calls;
+    for (const sql of [listSql, countSql]) {
+      expect(sql).toContain('price_median_per_sqm * $1::numeric <= $2::numeric');
+    }
+    expect(listParams).toEqual([50, 150000, 10, 0]);
+    expect(countParams).toEqual([50, 150000]);
+    expect(count).toBe(12);
   });
 
-  it('counts commune ranking rows for median income', async () => {
-    const db = mockDb([{ count: 34875 }]);
+  it('lists income and prices even for communes that are not ranked', async () => {
+    const db = mockDb([{ count: 1 }]);
     const svc = new StatsService(db as any);
-    const count = await svc.communeRankingCount({ metric: 'median_income_eur' });
+    await svc.communeRankingCount({ metric: 'median_income_eur' });
+    await svc.communeRankingCount({ metric: 'price_median_per_sqm' });
 
-    const [sql] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('FROM app_city_social_summary');
-    expect(sql).toContain('median_income_eur IS NOT NULL');
-    expect(count).toBe(34875);
-  });
-
-  it('counts commune ranking rows for composite score', async () => {
-    const db = mockDb([{ count: 32000 }]);
-    const svc = new StatsService(db as any);
-    const count = await svc.communeRankingCount({ metric: 'composite_score' });
-
-    const [sql] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('FROM app_opportunity_score');
-    expect(sql).toContain('composite_score IS NOT NULL');
-    expect(count).toBe(32000);
-  });
-
-  it('builds price per sqm ranking from housing summary with outlier filters', async () => {
-    const db = mockDb([{ code_commune: '75116', nom_commune: 'Paris 16e', value: '12500' }]);
-    const svc = new StatsService(db as any);
-    const rows = await svc.communeRanking({
-      metric: 'price_median_per_sqm',
-      order: 'desc',
-      limit: 50,
-      offset: 0,
-    });
-
-    const [sql] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('app_city_housing_summary');
-    expect(sql).toContain('median_price_per_sqm_built <= 30000');
-    expect(sql).toContain('sale_line_count::int >= 5');
-    expect(rows[0].value).toBe('12500');
-  });
-
-  it('counts commune ranking rows for price per sqm', async () => {
-    const db = mockDb([{ count: 12000 }]);
-    const svc = new StatsService(db as any);
-    const count = await svc.communeRankingCount({ metric: 'price_median_per_sqm' });
-
-    const [sql] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('app_city_housing_summary');
-    expect(sql).toContain('median_price_per_sqm_built >= 100');
-    expect(count).toBe(12000);
+    const [[incomeSql], [priceSql]] = (db.query as any).mock.calls;
+    expect(incomeSql).toContain('median_income_eur IS NOT NULL');
+    expect(priceSql).toContain('sale_count >= 5');
+    expect(incomeSql + priceSql).not.toContain('is_ranked');
   });
 
   it('builds iris social summary query with both filters', async () => {
@@ -290,23 +269,15 @@ describe('StatsService', () => {
     expect(sql).not.toContain('code_iris = $2');
   });
 
-  it('builds opportunity score query with date range', async () => {
-    const db = mockDb([{ code_commune: '75056', composite_score: '72.5' }]);
+  it('builds the opportunity score query of one commune', async () => {
+    const db = mockDb([{ code_commune: '75101', missing_data: [] }]);
     const svc = new StatsService(db as any);
-
-    const out = await svc.opportunityScore({
-      codeCommune: '75056',
-      from: '2020-01-01',
-      to: '2025-01-01',
-      limit: 10,
-      offset: 0,
-    });
+    const out = await svc.opportunityScore({ codeCommune: '75101', limit: 1, offset: 0 });
 
     const [sql, params] = (db.query as any).mock.calls[0];
-    expect(sql).toContain('FROM app_opportunity_score');
-    expect(sql).toContain('composite_score DESC');
-    expect(params).toEqual(['75056', '2020-01-01', '2025-01-01', 10, 0]);
-    expect(out[0].composite_score).toBe('72.5');
+    expect(sql).toContain('missing_data');
+    expect(params).toEqual(['75101', 1, 0]);
+    expect(out[0].missing_data).toEqual([]);
   });
 
   it('builds unfiltered opportunity score query', async () => {

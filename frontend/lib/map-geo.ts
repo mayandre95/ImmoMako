@@ -9,35 +9,95 @@ export type GeoJSONFeatureCollection = {
   }>;
 };
 
-/** Metropolitan France only (legacy). Prefer *_WITH_OVERSEAS URLs below. */
-export const DEPARTMENTS_METRO_GEOJSON_URL =
-  "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-version-simplifiee.geojson";
+/**
+ * Official outlines of the 101 departments, served by the app because the source refuses
+ * cross-origin requests. Source: Etalab "contours administratifs", departements-1000m,
+ * without the overseas collectivities.
+ */
+export const DEPARTMENTS_GEOJSON_URL = "/geo/departements.json";
 
-export const COMMUNES_METRO_GEOJSON_URL =
-  "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/communes-version-simplifiee.geojson";
+const GEO_API_URL = "https://geo.api.gouv.fr";
 
-/** Includes Corsica (2A/2B) and DROM-COM (971-976). */
-export const DEPARTMENTS_GEOJSON_URL =
-  "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-avec-outre-mer.geojson";
+/** Cities whose communes layer is replaced by their arrondissements. */
+const SPLIT_CITY_BY_DEPARTMENT: Record<string, string> = {
+  "13": "13055",
+  "69": "69123",
+  "75": "75056",
+};
 
-export const COMMUNES_GEOJSON_URL =
-  "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/communes-avec-outre-mer.geojson";
+/** INSEE code prefix of the arrondissements of each split city. */
+const ARRONDISSEMENT_PREFIX: Record<string, string> = {
+  "13055": "132",
+  "69123": "6938",
+  "75056": "751",
+};
 
-let communesGeoCache: GeoJSONFeatureCollection | null = null;
-let communesGeoPromise: Promise<GeoJSONFeatureCollection> | null = null;
+/** The five overseas departments, for the map shortcuts. */
+export const OVERSEAS_DEPARTMENTS = [
+  { code: "971", name: "Guadeloupe" },
+  { code: "972", name: "Martinique" },
+  { code: "973", name: "Guyane" },
+  { code: "974", name: "La Réunion" },
+  { code: "976", name: "Mayotte" },
+] as const;
 
-export function loadCommunesGeoJson(): Promise<GeoJSONFeatureCollection> {
-  if (communesGeoCache) return Promise.resolve(communesGeoCache);
-  if (!communesGeoPromise) {
-    communesGeoPromise = fetch(COMMUNES_GEOJSON_URL).then(async (res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as GeoJSONFeatureCollection;
-      communesGeoCache = data;
-      return data;
-    });
-  }
-  return communesGeoPromise;
+const isOverseas = (code: string | null) => code != null && code.startsWith("97");
+
+async function fetchGeoJson(url: string): Promise<GeoJSONFeatureCollection> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as GeoJSONFeatureCollection;
 }
+
+export function loadDepartmentsGeoJson(): Promise<GeoJSONFeatureCollection> {
+  return fetchGeoJson(DEPARTMENTS_GEOJSON_URL);
+}
+
+/** Bounds of mainland France and Corsica: the default view. */
+export function mainlandBounds(data: GeoJSONFeatureCollection): LngLatBounds | null {
+  return boundsFromFeatureCollection({
+    ...data,
+    features: data.features.filter(
+      (feature) => !isOverseas(departmentCodeFromFeature(feature.properties)),
+    ),
+  });
+}
+
+const communesGeoCache = new Map<string, Promise<GeoJSONFeatureCollection>>();
+
+/** Commune outlines of one department, with arrondissements for Paris, Lyon and Marseille. */
+export function loadCommunesGeoJson(
+  codeDepartement: string,
+): Promise<GeoJSONFeatureCollection> {
+  const cached = communesGeoCache.get(codeDepartement);
+  if (cached) return cached;
+
+  const query = "format=geojson&geometry=contour&fields=code,nom";
+  const splitCity = SPLIT_CITY_BY_DEPARTMENT[codeDepartement];
+  const promise = Promise.all([
+    fetchGeoJson(`${GEO_API_URL}/departements/${codeDepartement}/communes?${query}`),
+    splitCity
+      ? fetchGeoJson(
+          `${GEO_API_URL}/communes?type=arrondissement-municipal&codeDepartement=${codeDepartement}&${query}`,
+        )
+      : null,
+  ]).then(([communes, arrondissements]) => ({
+    ...communes,
+    features: [
+      ...communes.features.filter(
+        (feature) => communeCodeFromFeature(feature.properties) !== splitCity,
+      ),
+      ...(arrondissements?.features ?? []),
+    ],
+  }));
+  // A failed download must not be remembered.
+  promise.catch(() => communesGeoCache.delete(codeDepartement));
+  communesGeoCache.set(codeDepartement, promise);
+  return promise;
+}
+
+/** Fill of communes without enough data to be ranked. */
+export const UNRANKED_COLOR: Record<Theme, string> = { light: "#cbd5e1", dark: "#475569" };
 
 export function communeCodeFromFeature(
   props: Record<string, unknown>,
@@ -53,6 +113,7 @@ export function filterCommunesGeoJson(
   codes: Set<string>,
   selectedCommune?: string,
   mapTheme: Theme = "dark",
+  unrankedCodes: ReadonlySet<string> = new Set(),
 ): GeoJSONFeatureCollection {
   return {
     type: "FeatureCollection",
@@ -68,9 +129,9 @@ export function filterCommunesGeoJson(
           properties: {
             ...feature.properties,
             hp_code: code,
-            hp_fill_color: code
-              ? departmentBlueColor(code, mapTheme)
-              : "#3b82f6",
+            hp_fill_color: unrankedCodes.has(code)
+              ? UNRANKED_COLOR[mapTheme]
+              : departmentBlueColor(code, mapTheme),
             hp_selected:
               code && selectedCommune && code === selectedCommune ? 1 : 0,
           },
@@ -83,10 +144,12 @@ export function findCommuneBounds(
   data: GeoJSONFeatureCollection,
   codeCommune: string,
 ): LngLatBounds | null {
-  const feature = data.features.find(
-    (f) => communeCodeFromFeature(f.properties) === codeCommune,
-  );
-  return feature ? boundsFromGeometry(feature.geometry) : null;
+  const prefix = ARRONDISSEMENT_PREFIX[codeCommune];
+  const features = data.features.filter((f) => {
+    const code = communeCodeFromFeature(f.properties);
+    return code === codeCommune || (prefix != null && code?.startsWith(prefix));
+  });
+  return boundsFromFeatureCollection({ ...data, features });
 }
 
 export type LngLatBounds = [[number, number], [number, number]];

@@ -82,8 +82,6 @@ describe("useDashboardData", () => {
     expect(result.current.data.irisSocialSummary).toEqual([]);
     expect(api.fetchOpportunityScore).toHaveBeenCalledWith({
       code_commune: "75101",
-      from: "2020-01-01",
-      to: "2024-12-31",
       limit: 1,
     });
   });

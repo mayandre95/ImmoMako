@@ -1,0 +1,1351 @@
+CODGEO_2025;annee;indicateur;unite_de_compte;nombre;taux_pour_mille;est_diffuse;insee_pop;insee_pop_millesime;insee_log;insee_log_millesime;complement_info_nombre;complement_info_taux
+01001;2025;Violences physiques intrafamiliales;Victime;NA;NA;ndiff;860;2023;379;2022;2,8191489;2,7421168
+01001;2025;Violences physiques hors cadre familial;Victime;NA;NA;ndiff;860;2023;379;2022;1,8414634;1,4502590
+01001;2025;Violences sexuelles;Victime;NA;NA;ndiff;860;2023;379;2022;1,9331104;1,4230354
+01001;2025;Vols avec armes;Infraction;0;0,0000000;diff;860;2023;379;2022;NA;NA
+01001;2025;Vols violents sans arme;Infraction;0;0,0000000;diff;860;2023;379;2022;NA;NA
+01001;2025;Vols sans violence contre des personnes;Victime entendue;NA;NA;ndiff;860;2023;379;2022;2,4405594;2,5512722
+01001;2025;Cambriolages de logement;Infraction;NA;NA;ndiff;860;2023;379;2022;3,6981132;8,6432429
+01001;2025;Vols de véhicule;Véhicule;NA;NA;ndiff;860;2023;379;2022;2,0508475;1,6732537
+01001;2025;Vols dans les véhicules;Véhicule;NA;NA;ndiff;860;2023;379;2022;1,7170543;1,3746963
+01001;2025;Vols d'accessoires sur véhicules;Véhicule;NA;NA;ndiff;860;2023;379;2022;2,2292490;1,3085999
+01001;2025;Destructions et dégradations volontaires;Infraction;NA;NA;ndiff;860;2023;379;2022;2,6132812;3,4866086
+01001;2025;Usage de stupéfiants;Mis en cause;0;0,0000000;diff;860;2023;379;2022;NA;NA
+01001;2025;Usage de stupéfiants (AFD);Mis en cause;0;0,0000000;diff;860;2023;379;2022;NA;NA
+01001;2025;Trafic de stupéfiants;Mis en cause;0;0,0000000;diff;860;2023;379;2022;NA;NA
+01001;2025;Escroqueries et fraudes aux moyens de paiement;Victime;NA;NA;ndiff;860;2023;379;2022;3,4577778;5,7940362
+01053;2025;Violences physiques intrafamiliales;Victime;194;4,5784952;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Violences physiques hors cadre familial;Victime;209;4,9325026;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Violences sexuelles;Victime;128;3,0208628;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Vols avec armes;Infraction;NA;NA;ndiff;42372;2023;23766;2022;0,6779661;0,1334552
+01053;2025;Vols violents sans arme;Infraction;30;0,7080147;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Vols sans violence contre des personnes;Victime entendue;557;13,1454734;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Cambriolages de logement;Infraction;208;8,7520020;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Vols de véhicule;Véhicule;65;1,5340319;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Vols dans les véhicules;Véhicule;152;3,5872746;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Vols d'accessoires sur véhicules;Véhicule;59;1,3924290;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Destructions et dégradations volontaires;Infraction;550;12,9802700;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Usage de stupéfiants;Mis en cause;380;8,9681865;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Usage de stupéfiants (AFD);Mis en cause;287;6,7733409;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Trafic de stupéfiants;Mis en cause;64;1,5104314;diff;42372;2023;23766;2022;NA;NA
+01053;2025;Escroqueries et fraudes aux moyens de paiement;Victime;290;6,8441424;diff;42372;2023;23766;2022;NA;NA
+05061;2025;Violences physiques intrafamiliales;Victime;153;3,7052285;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Violences physiques hors cadre familial;Victime;147;3,5599254;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Violences sexuelles;Victime;96;2,3248492;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Vols avec armes;Infraction;NA;NA;ndiff;41293;2023;23542;2022;1,0000000;0,1037649
+05061;2025;Vols violents sans arme;Infraction;10;0,2421718;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Vols sans violence contre des personnes;Victime entendue;355;8,5970988;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Cambriolages de logement;Infraction;90;3,8229468;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Vols de véhicule;Véhicule;38;0,9202528;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Vols dans les véhicules;Véhicule;54;1,3077277;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Vols d'accessoires sur véhicules;Véhicule;13;0,3148233;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Destructions et dégradations volontaires;Infraction;394;9,5415688;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Usage de stupéfiants;Mis en cause;151;3,6567941;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Usage de stupéfiants (AFD);Mis en cause;78;1,8889400;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Trafic de stupéfiants;Mis en cause;29;0,7022982;diff;41293;2023;23542;2022;NA;NA
+05061;2025;Escroqueries et fraudes aux moyens de paiement;Victime;252;6,1027293;diff;41293;2023;23542;2022;NA;NA
+06029;2025;Violences physiques intrafamiliales;Victime;530;7,1284465;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Violences physiques hors cadre familial;Victime;480;6,4559516;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Violences sexuelles;Victime;215;2,8917283;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Vols avec armes;Infraction;16;0,2151984;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Vols violents sans arme;Infraction;169;2,2730330;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Vols sans violence contre des personnes;Victime entendue;2132;28,6751849;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Cambriolages de logement;Infraction;422;5,7976118;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Vols de véhicule;Véhicule;322;4,3308675;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Vols dans les véhicules;Véhicule;266;3,5776732;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Vols d'accessoires sur véhicules;Véhicule;84;1,1297915;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Destructions et dégradations volontaires;Infraction;1163;15,6422327;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Usage de stupéfiants;Mis en cause;597;8,0295898;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Usage de stupéfiants (AFD);Mis en cause;482;6,4828514;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Trafic de stupéfiants;Mis en cause;113;1,5198386;diff;74350;2023;72789;2022;NA;NA
+06029;2025;Escroqueries et fraudes aux moyens de paiement;Victime;662;8,9038332;diff;74350;2023;72789;2022;NA;NA
+06088;2025;Violences physiques intrafamiliales;Victime;1649;4,6095316;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Violences physiques hors cadre familial;Victime;1759;4,9170200;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Violences sexuelles;Victime;724;2,0238332;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Vols avec armes;Infraction;47;0,1313814;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Vols violents sans arme;Infraction;449;1,2551120;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Vols sans violence contre des personnes;Victime entendue;5709;15,9586512;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Cambriolages de logement;Infraction;1453;6,0858675;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Vols de véhicule;Véhicule;914;2,5549496;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Vols dans les véhicules;Véhicule;1300;3,6339546;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Vols d'accessoires sur véhicules;Véhicule;282;0,7882886;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Destructions et dégradations volontaires;Infraction;3402;9,5097795;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Usage de stupéfiants;Mis en cause;2849;7,9639512;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Usage de stupéfiants (AFD);Mis en cause;2360;6,5970252;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Trafic de stupéfiants;Mis en cause;893;2,4962472;diff;357737;2023;238750;2022;NA;NA
+06088;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2553;7,1365277;diff;357737;2023;238750;2022;NA;NA
+13055;2025;Violences physiques intrafamiliales;Victime;3808;4,2977744;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Violences physiques hors cadre familial;Victime;4469;5,0437903;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Violences sexuelles;Victime;1656;1,8689901;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Vols avec armes;Infraction;395;0,4458038;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Vols violents sans arme;Infraction;2557;2,8858742;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Vols sans violence contre des personnes;Victime entendue;17137;19,3411133;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Cambriolages de logement;Infraction;4351;9,3313893;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Vols de véhicule;Véhicule;5722;6,4579477;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Vols dans les véhicules;Véhicule;9167;10,3460340;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Vols d'accessoires sur véhicules;Véhicule;4277;4,8270958;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Destructions et dégradations volontaires;Infraction;11845;13,3684709;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Usage de stupéfiants;Mis en cause;13083;14,7656991;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Usage de stupéfiants (AFD);Mis en cause;12018;13,5637217;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Trafic de stupéfiants;Mis en cause;3628;4,0946233;diff;886040;2023;466276;2022;NA;NA
+13055;2025;Escroqueries et fraudes aux moyens de paiement;Victime;6716;7,5797932;diff;886040;2023;466276;2022;NA;NA
+13201;2025;Violences physiques intrafamiliales;Victime;218;5,7980265;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Violences physiques hors cadre familial;Victime;598;15,9046783;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Violences sexuelles;Victime;209;5,5586585;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Vols avec armes;Infraction;52;1,3830155;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Vols violents sans arme;Infraction;553;14,7078380;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Vols sans violence contre des personnes;Victime entendue;3611;96,0397883;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Cambriolages de logement;Infraction;367;15,1802005;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Vols de véhicule;Véhicule;206;5,4788691;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Vols dans les véhicules;Véhicule;871;23,1655097;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Vols d'accessoires sur véhicules;Véhicule;155;4,1224501;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Destructions et dégradations volontaires;Infraction;670;17,8196229;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Usage de stupéfiants;Mis en cause;4777;127,0512514;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Usage de stupéfiants (AFD);Mis en cause;4532;120,5351206;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Trafic de stupéfiants;Mis en cause;922;24,5219288;diff;37599;2023;24176;2022;NA;NA
+13201;2025;Escroqueries et fraudes aux moyens de paiement;Victime;336;8,9364079;diff;37599;2023;24176;2022;NA;NA
+13202;2025;Violences physiques intrafamiliales;Victime;192;7,8759537;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Violences physiques hors cadre familial;Victime;245;10,0500451;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Violences sexuelles;Victime;60;2,4612355;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Vols avec armes;Infraction;19;0,7793913;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Vols violents sans arme;Infraction;155;6,3581918;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Vols sans violence contre des personnes;Victime entendue;1231;50,4963492;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Cambriolages de logement;Infraction;163;9,9643298;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Vols de véhicule;Véhicule;144;5,9069653;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Vols dans les véhicules;Véhicule;1198;49,1426696;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Vols d'accessoires sur véhicules;Véhicule;140;5,7428829;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Destructions et dégradations volontaires;Infraction;694;28,4682911;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Usage de stupéfiants;Mis en cause;1521;62,3923209;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Usage de stupéfiants (AFD);Mis en cause;1447;59,3567971;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Trafic de stupéfiants;Mis en cause;423;17,3517106;diff;24378;2023;16358;2022;NA;NA
+13202;2025;Escroqueries et fraudes aux moyens de paiement;Victime;242;9,9269833;diff;24378;2023;16358;2022;NA;NA
+13203;2025;Violences physiques intrafamiliales;Victime;345;5,9453032;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Violences physiques hors cadre familial;Victime;390;6,7207775;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Violences sexuelles;Victime;116;1,9990005;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Vols avec armes;Infraction;37;0,6376122;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Vols violents sans arme;Infraction;201;3,4637853;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Vols sans violence contre des personnes;Victime entendue;937;16,1470989;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Cambriolages de logement;Infraction;233;8,3891790;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Vols de véhicule;Véhicule;268;4,6183805;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Vols dans les véhicules;Véhicule;867;14,9408055;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Vols d'accessoires sur véhicules;Véhicule;225;3,8773717;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Destructions et dégradations volontaires;Infraction;896;15,4405556;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Usage de stupéfiants;Mis en cause;522;8,9955022;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Usage de stupéfiants (AFD);Mis en cause;459;7,9098382;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Trafic de stupéfiants;Mis en cause;157;2,7055438;diff;58029;2023;27774;2022;NA;NA
+13203;2025;Escroqueries et fraudes aux moyens de paiement;Victime;293;5,0491995;diff;58029;2023;27774;2022;NA;NA
+13204;2025;Violences physiques intrafamiliales;Victime;263;5,3278772;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Violences physiques hors cadre familial;Victime;198;4,0111014;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Violences sexuelles;Victime;114;2,3094220;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Vols avec armes;Infraction;NA;NA;ndiff;49363;2023;29927;2022;11,0000000;0,3287180
+13204;2025;Vols violents sans arme;Infraction;127;2,5727772;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Vols sans violence contre des personnes;Victime entendue;875;17,7258270;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Cambriolages de logement;Infraction;426;14,2347849;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Vols de véhicule;Véhicule;288;5,8343294;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Vols dans les véhicules;Véhicule;359;7,2726536;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Vols d'accessoires sur véhicules;Véhicule;162;3,2818103;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Destructions et dégradations volontaires;Infraction;551;11,1622065;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Usage de stupéfiants;Mis en cause;394;7,9816867;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Usage de stupéfiants (AFD);Mis en cause;378;7,6575573;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Trafic de stupéfiants;Mis en cause;48;0,9723882;diff;49363;2023;29927;2022;NA;NA
+13204;2025;Escroqueries et fraudes aux moyens de paiement;Victime;524;10,6152381;diff;49363;2023;29927;2022;NA;NA
+13205;2025;Violences physiques intrafamiliales;Victime;152;3,3258938;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Violences physiques hors cadre familial;Victime;177;3,8729158;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Violences sexuelles;Victime;102;2,2318498;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Vols avec armes;Infraction;19;0,4157367;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Vols violents sans arme;Infraction;105;2,2974925;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Vols sans violence contre des personnes;Victime entendue;943;20,6336703;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Cambriolages de logement;Infraction;369;11,8561147;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Vols de véhicule;Véhicule;225;4,9231981;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Vols dans les véhicules;Véhicule;380;8,3147346;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Vols d'accessoires sur véhicules;Véhicule;129;2,8226336;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Destructions et dégradations volontaires;Infraction;521;11,3999387;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Usage de stupéfiants;Mis en cause;368;8,0521640;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Usage de stupéfiants (AFD);Mis en cause;343;7,5051420;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Trafic de stupéfiants;Mis en cause;92;2,0130410;diff;45702;2023;31123;2022;NA;NA
+13205;2025;Escroqueries et fraudes aux moyens de paiement;Victime;382;8,3584963;diff;45702;2023;31123;2022;NA;NA
+13206;2025;Violences physiques intrafamiliales;Victime;114;2,9628860;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Violences physiques hors cadre familial;Victime;240;6,2376546;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Violences sexuelles;Victime;97;2,5210521;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Vols avec armes;Infraction;18;0,4678241;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Vols violents sans arme;Infraction;219;5,6918599;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Vols sans violence contre des personnes;Victime entendue;1927;50,0831687;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Cambriolages de logement;Infraction;264;9,5462045;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Vols de véhicule;Véhicule;258;6,7054787;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Vols dans les véhicules;Véhicule;541;14,0607132;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Vols d'accessoires sur véhicules;Véhicule;158;4,1064560;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Destructions et dégradations volontaires;Infraction;512;13,3069966;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Usage de stupéfiants;Mis en cause;652;16,9456284;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Usage de stupéfiants (AFD);Mis en cause;630;16,3738434;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Trafic de stupéfiants;Mis en cause;40;1,0396091;diff;38476;2023;27655;2022;NA;NA
+13206;2025;Escroqueries et fraudes aux moyens de paiement;Victime;424;11,0198565;diff;38476;2023;27655;2022;NA;NA
+13207;2025;Violences physiques intrafamiliales;Victime;101;2,8715208;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Violences physiques hors cadre familial;Victime;143;4,0656185;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Violences sexuelles;Victime;69;1,9617320;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Vols avec armes;Infraction;NA;NA;ndiff;35173;2023;22744;2022;11,0000000;0,3287180
+13207;2025;Vols violents sans arme;Infraction;99;2,8146590;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Vols sans violence contre des personnes;Victime entendue;1052;29,9093054;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Cambriolages de logement;Infraction;321;14,1135189;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Vols de véhicule;Véhicule;318;9,0410258;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Vols dans les véhicules;Véhicule;477;13,5615387;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Vols d'accessoires sur véhicules;Véhicule;187;5,3165781;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Destructions et dégradations volontaires;Infraction;518;14,7272055;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Usage de stupéfiants;Mis en cause;967;27,4926790;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Usage de stupéfiants (AFD);Mis en cause;942;26,7819066;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Trafic de stupéfiants;Mis en cause;59;1,6774230;diff;35173;2023;22744;2022;NA;NA
+13207;2025;Escroqueries et fraudes aux moyens de paiement;Victime;345;9,8086601;diff;35173;2023;22744;2022;NA;NA
+13208;2025;Violences physiques intrafamiliales;Victime;291;3,4363450;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Violences physiques hors cadre familial;Victime;396;4,6762632;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Violences sexuelles;Victime;153;1,8067381;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Vols avec armes;Infraction;18;0,2125574;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Vols violents sans arme;Infraction;241;2,8459077;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Vols sans violence contre des personnes;Victime entendue;1736;20,4999823;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Cambriolages de logement;Infraction;353;7,2755941;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Vols de véhicule;Véhicule;623;7,3568485;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Vols dans les véhicules;Véhicule;1052;12,4228003;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Vols d'accessoires sur véhicules;Véhicule;441;5,2076568;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Destructions et dégradations volontaires;Infraction;1165;13,7571886;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Usage de stupéfiants;Mis en cause;677;7,9945207;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Usage de stupéfiants (AFD);Mis en cause;609;7,1915260;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Trafic de stupéfiants;Mis en cause;44;0,5195848;diff;84683;2023;48518;2022;NA;NA
+13208;2025;Escroqueries et fraudes aux moyens de paiement;Victime;770;9,0927341;diff;84683;2023;48518;2022;NA;NA
+13209;2025;Violences physiques intrafamiliales;Victime;241;3,1134537;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Violences physiques hors cadre familial;Victime;247;3,1909671;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Violences sexuelles;Victime;113;1,4598352;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Vols avec armes;Infraction;13;0,1679456;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Vols violents sans arme;Infraction;70;0,9043227;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Vols sans violence contre des personnes;Victime entendue;557;7,1958246;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Cambriolages de logement;Infraction;232;5,9680981;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Vols de véhicule;Véhicule;471;6,0847996;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Vols dans les véhicules;Véhicule;391;5,0512880;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Vols d'accessoires sur véhicules;Véhicule;306;3,9531819;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Destructions et dégradations volontaires;Infraction;785;10,1413327;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Usage de stupéfiants;Mis en cause;230;2,9713459;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Usage de stupéfiants (AFD);Mis en cause;182;2,3512389;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Trafic de stupéfiants;Mis en cause;104;1,3435651;diff;77406;2023;38873;2022;NA;NA
+13209;2025;Escroqueries et fraudes aux moyens de paiement;Victime;600;7,7513371;diff;77406;2023;38873;2022;NA;NA
+13210;2025;Violences physiques intrafamiliales;Victime;306;5,0731966;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Violences physiques hors cadre familial;Victime;173;2,8681798;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Violences sexuelles;Victime;87;1,4423794;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Vols avec armes;Infraction;13;0,2155280;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Vols violents sans arme;Infraction;68;1,1273770;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Vols sans violence contre des personnes;Victime entendue;447;7,4108460;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Cambriolages de logement;Infraction;139;4,4266331;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Vols de véhicule;Véhicule;384;6,3663644;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Vols dans les véhicules;Véhicule;333;5,5208316;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Vols d'accessoires sur véhicules;Véhicule;255;4,2276638;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Destructions et dégradations volontaires;Infraction;750;12,4343054;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Usage de stupéfiants;Mis en cause;472;7,8253229;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Usage de stupéfiants (AFD);Mis en cause;392;6,4989970;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Trafic de stupéfiants;Mis en cause;505;8,3724323;diff;60317;2023;31401;2022;NA;NA
+13210;2025;Escroqueries et fraudes aux moyens de paiement;Victime;430;7,1290018;diff;60317;2023;31401;2022;NA;NA
+13211;2025;Violences physiques intrafamiliales;Victime;248;4,1414091;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Violences physiques hors cadre familial;Victime;193;3,2229514;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Violences sexuelles;Victime;69;1,1522469;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Vols avec armes;Infraction;23;0,3840823;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Vols violents sans arme;Infraction;88;1,4695323;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Vols sans violence contre des personnes;Victime entendue;552;9,2179751;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Cambriolages de logement;Infraction;257;9,8764029;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Vols de véhicule;Véhicule;354;5,9115275;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Vols dans les véhicules;Véhicule;449;7,4979543;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Vols d'accessoires sur véhicules;Véhicule;317;5,2936560;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Destructions et dégradations volontaires;Infraction;700;11,6894611;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Usage de stupéfiants;Mis en cause;288;4,8093783;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Usage de stupéfiants (AFD);Mis en cause;212;3,5402368;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Trafic de stupéfiants;Mis en cause;360;6,0117229;diff;59883;2023;26022;2022;NA;NA
+13211;2025;Escroqueries et fraudes aux moyens de paiement;Victime;414;6,9134813;diff;59883;2023;26022;2022;NA;NA
+13212;2025;Violences physiques intrafamiliales;Victime;149;2,3137005;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Violences physiques hors cadre familial;Victime;107;1,6615165;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Violences sexuelles;Victime;76;1,1801425;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Vols avec armes;Infraction;15;0,2329229;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Vols violents sans arme;Infraction;72;1,1180298;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Vols sans violence contre des personnes;Victime entendue;535;8,3075824;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Cambriolages de logement;Infraction;242;7,6843359;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Vols de véhicule;Véhicule;353;5,4814516;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Vols dans les véhicules;Véhicule;340;5,2795851;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Vols d'accessoires sur véhicules;Véhicule;358;5,5590925;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Destructions et dégradations volontaires;Infraction;634;9,8448734;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Usage de stupéfiants;Mis en cause;148;2,2981723;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Usage de stupéfiants (AFD);Mis en cause;135;2,0963058;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Trafic de stupéfiants;Mis en cause;12;0,1863383;diff;64399;2023;31493;2022;NA;NA
+13212;2025;Escroqueries et fraudes aux moyens de paiement;Victime;525;8,1523005;diff;64399;2023;31493;2022;NA;NA
+13213;2025;Violences physiques intrafamiliales;Victime;353;3,7114139;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Violences physiques hors cadre familial;Victime;364;3,8270670;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Violences sexuelles;Victime;104;1,0934477;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Vols avec armes;Infraction;35;0,3679872;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Vols violents sans arme;Infraction;167;1,7558247;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Vols sans violence contre des personnes;Victime entendue;738;7,7592733;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Cambriolages de logement;Infraction;416;9,7620703;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Vols de véhicule;Véhicule;595;6,2557827;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Vols dans les véhicules;Véhicule;526;5,5303221;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Vols d'accessoires sur véhicules;Véhicule;488;5,1307932;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Destructions et dégradations volontaires;Infraction;1050;11,0396165;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Usage de stupéfiants;Mis en cause;212;2,2289511;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Usage de stupéfiants (AFD);Mis en cause;170;1,7873665;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Trafic de stupéfiants;Mis en cause;90;0,9462528;diff;95112;2023;42614;2022;NA;NA
+13213;2025;Escroqueries et fraudes aux moyens de paiement;Victime;637;6,6973673;diff;95112;2023;42614;2022;NA;NA
+13214;2025;Violences physiques intrafamiliales;Victime;307;5,0739608;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Violences physiques hors cadre familial;Victime;388;6,4126932;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Violences sexuelles;Victime;120;1,9833072;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Vols avec armes;Infraction;54;0,8924882;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Vols violents sans arme;Infraction;140;2,3138584;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Vols sans violence contre des personnes;Victime entendue;620;10,2470870;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Cambriolages de logement;Infraction;226;8,4489758;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Vols de véhicule;Véhicule;433;7,1564334;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Vols dans les véhicules;Véhicule;334;5,5202049;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Vols d'accessoires sur véhicules;Véhicule;306;5,0574333;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Destructions et dégradations volontaires;Infraction;894;14,7756384;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Usage de stupéfiants;Mis en cause;484;7,9993389;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Usage de stupéfiants (AFD);Mis en cause;377;6,2308900;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Trafic de stupéfiants;Mis en cause;349;5,7681183;diff;60505;2023;26749;2022;NA;NA
+13214;2025;Escroqueries et fraudes aux moyens de paiement;Victime;277;4,5781340;diff;60505;2023;26749;2022;NA;NA
+13215;2025;Violences physiques intrafamiliales;Victime;432;5,4572327;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Violences physiques hors cadre familial;Victime;510;6,4425664;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Violences sexuelles;Victime;149;1,8822400;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Vols avec armes;Infraction;46;0,5810942;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Vols violents sans arme;Infraction;207;2,6149240;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Vols sans violence contre des personnes;Victime entendue;1164;14,7042104;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Cambriolages de logement;Infraction;271;8,1990471;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Vols de véhicule;Véhicule;590;7,4531651;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Vols dans les véhicules;Véhicule;765;9,6638496;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Vols d'accessoires sur véhicules;Véhicule;433;5,4698652;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Destructions et dégradations volontaires;Infraction;1256;15,8663989;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Usage de stupéfiants;Mis en cause;1092;13,7946716;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Usage de stupéfiants (AFD);Mis en cause;963;12,1650813;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Trafic de stupéfiants;Mis en cause;352;4,4466341;diff;79161;2023;33053;2022;NA;NA
+13215;2025;Escroqueries et fraudes aux moyens de paiement;Victime;378;4,7750786;diff;79161;2023;33053;2022;NA;NA
+13216;2025;Violences physiques intrafamiliales;Victime;96;6,0552542;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Violences physiques hors cadre familial;Victime;100;6,3075565;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Violences sexuelles;Victime;18;1,1353602;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Vols avec armes;Infraction;NA;NA;ndiff;15854;2023;7796;2022;11,0000000;0,3287180
+13216;2025;Vols violents sans arme;Infraction;45;2,8384004;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Vols sans violence contre des personnes;Victime entendue;212;13,3720197;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Cambriolages de logement;Infraction;72;9,2354097;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Vols de véhicule;Véhicule;212;13,3720197;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Vols dans les véhicules;Véhicule;284;17,9134603;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Vols d'accessoires sur véhicules;Véhicule;217;13,6873975;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Destructions et dégradations volontaires;Infraction;249;15,7058156;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Usage de stupéfiants;Mis en cause;270;17,0304024;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Usage de stupéfiants (AFD);Mis en cause;238;15,0119844;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Trafic de stupéfiants;Mis en cause;71;4,4783651;diff;15854;2023;7796;2022;NA;NA
+13216;2025;Escroqueries et fraudes aux moyens de paiement;Victime;139;8,7675035;diff;15854;2023;7796;2022;NA;NA
+17300;2025;Violences physiques intrafamiliales;Victime;295;3,6943808;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Violences physiques hors cadre familial;Victime;401;5,0218532;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Violences sexuelles;Victime;230;2,8803647;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Vols avec armes;Infraction;NA;NA;ndiff;79851;2023;56409;2022;0,8421053;0,1146411
+17300;2025;Vols violents sans arme;Infraction;71;0,8891561;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Vols sans violence contre des personnes;Victime entendue;1336;16,7311618;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Cambriolages de logement;Infraction;223;3,9532380;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Vols de véhicule;Véhicule;166;2,0788719;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Vols dans les véhicules;Véhicule;343;4,2955004;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Vols d'accessoires sur véhicules;Véhicule;82;1,0269126;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Destructions et dégradations volontaires;Infraction;1127;14,1137869;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Usage de stupéfiants;Mis en cause;375;4,6962468;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Usage de stupéfiants (AFD);Mis en cause;222;2,7801781;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Trafic de stupéfiants;Mis en cause;59;0,7388762;diff;79851;2023;56409;2022;NA;NA
+17300;2025;Escroqueries et fraudes aux moyens de paiement;Victime;731;9,1545504;diff;79851;2023;56409;2022;NA;NA
+21231;2025;Violences physiques intrafamiliales;Victime;500;3,0896620;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Violences physiques hors cadre familial;Victime;697;4,3069888;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Violences sexuelles;Victime;356;2,1998393;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Vols avec armes;Infraction;28;0,1730211;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Vols violents sans arme;Infraction;131;0,8094914;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Vols sans violence contre des personnes;Victime entendue;2262;13,9776308;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Cambriolages de logement;Infraction;426;4,2317702;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Vols de véhicule;Véhicule;173;1,0690230;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Vols dans les véhicules;Véhicule;480;2,9660755;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Vols d'accessoires sur véhicules;Véhicule;123;0,7600568;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Destructions et dégradations volontaires;Infraction;1679;10,3750850;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Usage de stupéfiants;Mis en cause;814;5,0299697;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Usage de stupéfiants (AFD);Mis en cause;371;2,2925292;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Trafic de stupéfiants;Mis en cause;380;2,3481431;diff;161830;2023;100667;2022;NA;NA
+21231;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1138;7,0320707;diff;161830;2023;100667;2022;NA;NA
+2A004;2025;Violences physiques intrafamiliales;Victime;143;1,8736897;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Violences physiques hors cadre familial;Victime;173;2,2667715;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Violences sexuelles;Victime;65;0,8516771;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Vols avec armes;Infraction;NA;NA;ndiff;76320;2023;36362;2022;0,3333333;0,0290208
+2A004;2025;Vols violents sans arme;Infraction;17;0,2227463;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Vols sans violence contre des personnes;Victime entendue;370;4,8480084;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Cambriolages de logement;Infraction;38;1,0450482;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Vols de véhicule;Véhicule;154;2,0178197;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Vols dans les véhicules;Véhicule;44;0,5765199;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Vols d'accessoires sur véhicules;Véhicule;65;0,8516771;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Destructions et dégradations volontaires;Infraction;649;8,5036688;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Usage de stupéfiants;Mis en cause;266;3,4853249;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Usage de stupéfiants (AFD);Mis en cause;163;2,1357442;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Trafic de stupéfiants;Mis en cause;70;0,9171908;diff;76320;2023;36362;2022;NA;NA
+2A004;2025;Escroqueries et fraudes aux moyens de paiement;Victime;214;2,8039832;diff;76320;2023;36362;2022;NA;NA
+2B033;2025;Violences physiques intrafamiliales;Victime;167;3,5632748;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Violences physiques hors cadre familial;Victime;133;2,8378177;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Violences sexuelles;Victime;55;1,1735336;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Vols avec armes;Infraction;NA;NA;ndiff;46867;2023;21381;2022;0,5000000;0,0541177
+2B033;2025;Vols violents sans arme;Infraction;18;0,3840655;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Vols sans violence contre des personnes;Victime entendue;257;5,4836025;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Cambriolages de logement;Infraction;26;1,2160512;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Vols de véhicule;Véhicule;105;2,2403824;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Vols dans les véhicules;Véhicule;62;1,3228924;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Vols d'accessoires sur véhicules;Véhicule;30;0,6401092;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Destructions et dégradations volontaires;Infraction;409;8,7268227;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Usage de stupéfiants;Mis en cause;180;3,8406555;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Usage de stupéfiants (AFD);Mis en cause;100;2,1336975;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Trafic de stupéfiants;Mis en cause;36;0,7681311;diff;46867;2023;21381;2022;NA;NA
+2B033;2025;Escroqueries et fraudes aux moyens de paiement;Victime;174;3,7126336;diff;46867;2023;21381;2022;NA;NA
+31555;2025;Violences physiques intrafamiliales;Victime;1921;3,7314085;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Violences physiques hors cadre familial;Victime;2549;4,9512547;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Violences sexuelles;Victime;1172;2,2765283;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Vols avec armes;Infraction;108;0,2097825;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Vols violents sans arme;Infraction;1062;2,0628609;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Vols sans violence contre des personnes;Victime entendue;10584;20,5586818;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Cambriolages de logement;Infraction;2052;6,4390046;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Vols de véhicule;Véhicule;1073;2,0842277;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Vols dans les véhicules;Véhicule;4274;8,3019469;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Vols d'accessoires sur véhicules;Véhicule;1216;2,3619952;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Destructions et dégradations volontaires;Infraction;5890;11,4409142;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Usage de stupéfiants;Mis en cause;3997;7,7638937;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Usage de stupéfiants (AFD);Mis en cause;2899;5,6311053;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Trafic de stupéfiants;Mis en cause;1303;2,5309866;diff;514819;2023;318683;2022;NA;NA
+31555;2025;Escroqueries et fraudes aux moyens de paiement;Victime;4368;8,4845353;diff;514819;2023;318683;2022;NA;NA
+33063;2025;Violences physiques intrafamiliales;Victime;1018;3,7986350;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Violences physiques hors cadre familial;Victime;1383;5,1606211;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Violences sexuelles;Victime;751;2,8023329;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Vols avec armes;Infraction;70;0,2612028;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Vols violents sans arme;Infraction;1025;3,8247553;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Vols sans violence contre des personnes;Victime entendue;10483;39,1169853;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Cambriolages de logement;Infraction;1162;6,8978820;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Vols de véhicule;Véhicule;844;3,1493595;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Vols dans les véhicules;Véhicule;5612;20,9410018;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Vols d'accessoires sur véhicules;Véhicule;367;1,3694490;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Destructions et dégradations volontaires;Infraction;3948;14,7318380;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Usage de stupéfiants;Mis en cause;1802;6,7241064;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Usage de stupéfiants (AFD);Mis en cause;1388;5,1792784;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Trafic de stupéfiants;Mis en cause;359;1,3395972;diff;267991;2023;168458;2022;NA;NA
+33063;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2442;9,1122463;diff;267991;2023;168458;2022;NA;NA
+34172;2025;Violences physiques intrafamiliales;Victime;928;2,9912326;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Violences physiques hors cadre familial;Victime;1555;5,0122486;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Violences sexuelles;Victime;623;2,0081227;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Vols avec armes;Infraction;77;0,2481949;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Vols violents sans arme;Infraction;833;2,6850181;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Vols sans violence contre des personnes;Victime entendue;7169;23,1079165;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Cambriolages de logement;Infraction;1413;7,6771120;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Vols de véhicule;Véhicule;837;2,6979113;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Vols dans les véhicules;Véhicule;3553;11,4524239;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Vols d'accessoires sur véhicules;Véhicule;777;2,5045126;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Destructions et dégradations volontaires;Infraction;4416;14,2341413;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Usage de stupéfiants;Mis en cause;2040;6,5755544;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Usage de stupéfiants (AFD);Mis en cause;1711;5,5150851;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Trafic de stupéfiants;Mis en cause;350;1,1281588;diff;310240;2023;184054;2022;NA;NA
+34172;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2564;8,2645694;diff;310240;2023;184054;2022;NA;NA
+34301;2025;Violences physiques intrafamiliales;Victime;146;3,2203278;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Violences physiques hors cadre familial;Victime;231;5,0951761;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Violences sexuelles;Victime;89;1,9630765;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Vols avec armes;Infraction;NA;NA;ndiff;45337;2023;33474;2022;0,8082192;0,1132057
+34301;2025;Vols violents sans arme;Infraction;65;1,4337076;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Vols sans violence contre des personnes;Victime entendue;647;14,2709046;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Cambriolages de logement;Infraction;142;4,2420644;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Vols de véhicule;Véhicule;96;2,1174758;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Vols dans les véhicules;Véhicule;142;3,1320996;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Vols d'accessoires sur véhicules;Véhicule;71;1,5660498;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Destructions et dégradations volontaires;Infraction;523;11,5358317;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Usage de stupéfiants;Mis en cause;117;2,5806736;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Usage de stupéfiants (AFD);Mis en cause;72;1,5881068;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Trafic de stupéfiants;Mis en cause;60;1,3234224;diff;45337;2023;33474;2022;NA;NA
+34301;2025;Escroqueries et fraudes aux moyens de paiement;Victime;373;8,2272757;diff;45337;2023;33474;2022;NA;NA
+35238;2025;Violences physiques intrafamiliales;Victime;777;3,3652389;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Violences physiques hors cadre familial;Victime;964;4,1751483;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Violences sexuelles;Victime;559;2,4210663;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Vols avec armes;Infraction;67;0,2901815;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Vols violents sans arme;Infraction;460;1,9922907;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Vols sans violence contre des personnes;Victime entendue;4820;20,8757417;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Cambriolages de logement;Infraction;650;4,7901900;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Vols de véhicule;Véhicule;451;1,9533111;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Vols dans les véhicules;Véhicule;1880;8,1424055;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Vols d'accessoires sur véhicules;Véhicule;229;0,9918143;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Destructions et dégradations volontaires;Infraction;2440;10,5678028;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Usage de stupéfiants;Mis en cause;1774;7,6833124;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Usage de stupéfiants (AFD);Mis en cause;1302;5,6390489;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Trafic de stupéfiants;Mis en cause;544;2,3561003;diff;230890;2023;135694;2022;NA;NA
+35238;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1609;6,9686864;diff;230890;2023;135694;2022;NA;NA
+35288;2025;Violences physiques intrafamiliales;Victime;233;4,9115706;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Violences physiques hors cadre familial;Victime;226;4,7640127;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Violences sexuelles;Victime;119;2,5084846;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Vols avec armes;Infraction;NA;NA;ndiff;47439;2023;37652;2022;0,4821429;0,0666746
+35288;2025;Vols violents sans arme;Infraction;19;0,4005143;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Vols sans violence contre des personnes;Victime entendue;540;11,3830393;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Cambriolages de logement;Infraction;167;4,4353502;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Vols de véhicule;Véhicule;163;3,4359915;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Vols dans les véhicules;Véhicule;144;3,0354771;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Vols d'accessoires sur véhicules;Véhicule;50;1,0539851;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Destructions et dégradations volontaires;Infraction;666;14,0390818;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Usage de stupéfiants;Mis en cause;192;4,0473029;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Usage de stupéfiants (AFD);Mis en cause;86;1,8128544;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Trafic de stupéfiants;Mis en cause;40;0,8431881;diff;47439;2023;37652;2022;NA;NA
+35288;2025;Escroqueries et fraudes aux moyens de paiement;Victime;330;6,9563018;diff;47439;2023;37652;2022;NA;NA
+38185;2025;Violences physiques intrafamiliales;Victime;744;4,7649545;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Violences physiques hors cadre familial;Victime;956;6,1227104;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Violences sexuelles;Victime;459;2,9396695;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Vols avec armes;Infraction;97;0,6212374;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Vols violents sans arme;Infraction;531;3,4007942;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Vols sans violence contre des personnes;Victime entendue;4195;26,8669143;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Cambriolages de logement;Infraction;717;7,0511429;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Vols de véhicule;Véhicule;547;3,5032663;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Vols dans les véhicules;Véhicule;3468;22,2108364;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Vols d'accessoires sur véhicules;Véhicule;537;3,4392212;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Destructions et dégradations volontaires;Infraction;2824;18,0863328;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Usage de stupéfiants;Mis en cause;1058;6,7759703;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Usage de stupéfiants (AFD);Mis en cause;828;5,3029333;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Trafic de stupéfiants;Mis en cause;506;3,2406814;diff;156140;2023;101686;2022;NA;NA
+38185;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1459;9,3441783;diff;156140;2023;101686;2022;NA;NA
+44109;2025;Violences physiques intrafamiliales;Victime;990;3,0207424;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Violences physiques hors cadre familial;Victime;1453;4,4334735;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Violences sexuelles;Victime;759;2,3159025;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Vols avec armes;Infraction;74;0,2257929;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Vols violents sans arme;Infraction;393;1,1991432;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Vols sans violence contre des personnes;Victime entendue;5734;17,4958961;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Cambriolages de logement;Infraction;1230;6,3523439;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Vols de véhicule;Véhicule;932;2,8437696;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Vols dans les véhicules;Véhicule;2395;7,3077557;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Vols d'accessoires sur véhicules;Véhicule;545;1,6629340;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Destructions et dégradations volontaires;Infraction;2899;8,8455882;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Usage de stupéfiants;Mis en cause;2354;7,1826542;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Usage de stupéfiants (AFD);Mis en cause;1745;5,3244399;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Trafic de stupéfiants;Mis en cause;499;1,5225762;diff;327734;2023;193629;2022;NA;NA
+44109;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2382;7,2680894;diff;327734;2023;193629;2022;NA;NA
+57463;2025;Violences physiques intrafamiliales;Victime;592;4,8298143;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Violences physiques hors cadre familial;Victime;743;6,0617433;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Violences sexuelles;Victime;263;2,1456776;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Vols avec armes;Infraction;22;0,1794863;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Vols violents sans arme;Infraction;129;1,0524426;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Vols sans violence contre des personnes;Victime entendue;1885;15,3787162;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Cambriolages de logement;Infraction;413;5,7765400;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Vols de véhicule;Véhicule;171;1,3950984;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Vols dans les véhicules;Véhicule;951;7,7587051;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Vols d'accessoires sur véhicules;Véhicule;165;1,3461476;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Destructions et dégradations volontaires;Infraction;1362;11,1118363;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Usage de stupéfiants;Mis en cause;577;4,7074373;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Usage de stupéfiants (AFD);Mis en cause;445;3,6305192;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Trafic de stupéfiants;Mis en cause;142;1,1585028;diff;122572;2023;71496;2022;NA;NA
+57463;2025;Escroqueries et fraudes aux moyens de paiement;Victime;718;5,8577815;diff;122572;2023;71496;2022;NA;NA
+59350;2025;Violences physiques intrafamiliales;Victime;960;4,0294486;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Violences physiques hors cadre familial;Victime;1564;6,5646433;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Violences sexuelles;Victime;829;3,4795967;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Vols avec armes;Infraction;68;0,2854193;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Vols violents sans arme;Infraction;833;3,4963861;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Vols sans violence contre des personnes;Victime entendue;7281;30,5608489;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Cambriolages de logement;Infraction;1304;8,9852363;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Vols de véhicule;Véhicule;865;3,6307010;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Vols dans les véhicules;Véhicule;4519;18,9677896;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Vols d'accessoires sur véhicules;Véhicule;538;2,2581701;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Destructions et dégradations volontaires;Infraction;3051;12,8060912;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Usage de stupéfiants;Mis en cause;3968;16,6550540;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Usage de stupéfiants (AFD);Mis en cause;3116;13,0789184;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Trafic de stupéfiants;Mis en cause;660;2,7702459;diff;238246;2023;145127;2022;NA;NA
+59350;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1760;7,3873223;diff;238246;2023;145127;2022;NA;NA
+63113;2025;Violences physiques intrafamiliales;Victime;411;2,8083170;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Violences physiques hors cadre familial;Victime;627;4,2842208;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Violences sexuelles;Victime;345;2,3573464;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Vols avec armes;Infraction;14;0,0956604;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Vols violents sans arme;Infraction;181;1,2367527;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Vols sans violence contre des personnes;Victime entendue;2326;15,8932976;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Cambriolages de logement;Infraction;649;6,9490573;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Vols de véhicule;Véhicule;241;1,6467260;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Vols dans les véhicules;Véhicule;1045;7,1403680;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Vols d'accessoires sur véhicules;Véhicule;122;0,8336123;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Destructions et dégradations volontaires;Infraction;1844;12,5998456;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Usage de stupéfiants;Mis en cause;1527;10,4338201;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Usage de stupéfiants (AFD);Mis en cause;1143;7,8099910;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Trafic de stupéfiants;Mis en cause;215;1,4690709;diff;146351;2023;93394;2022;NA;NA
+63113;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1030;7,0378747;diff;146351;2023;93394;2022;NA;NA
+64122;2025;Violences physiques intrafamiliales;Victime;66;2,5185072;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Violences physiques hors cadre familial;Victime;89;3,3961688;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Violences sexuelles;Victime;51;1,9461192;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Vols avec armes;Infraction;NA;NA;ndiff;26206;2023;26387;2022;0,6400000;0,0684653
+64122;2025;Vols violents sans arme;Infraction;12;0,4579104;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Vols sans violence contre des personnes;Victime entendue;457;17,4387545;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Cambriolages de logement;Infraction;133;5,0402867;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Vols de véhicule;Véhicule;69;2,6329848;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Vols dans les véhicules;Véhicule;66;2,5185072;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Vols d'accessoires sur véhicules;Véhicule;23;0,8776616;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Destructions et dégradations volontaires;Infraction;351;13,3938793;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Usage de stupéfiants;Mis en cause;305;11,6385561;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Usage de stupéfiants (AFD);Mis en cause;183;6,9831336;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Trafic de stupéfiants;Mis en cause;29;1,1066168;diff;26206;2023;26387;2022;NA;NA
+64122;2025;Escroqueries et fraudes aux moyens de paiement;Victime;229;8,7384568;diff;26206;2023;26387;2022;NA;NA
+67482;2025;Violences physiques intrafamiliales;Victime;1205;4,1018344;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Violences physiques hors cadre familial;Victime;1457;4,9596454;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Violences sexuelles;Victime;662;2,2534559;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Vols avec armes;Infraction;34;0,1157364;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Vols violents sans arme;Infraction;378;1,2867165;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Vols sans violence contre des personnes;Victime entendue;7584;25,8160268;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Cambriolages de logement;Infraction;702;4,2984996;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Vols de véhicule;Véhicule;302;1,0280116;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Vols dans les véhicules;Véhicule;2027;6,8999323;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Vols d'accessoires sur véhicules;Véhicule;197;0,6705904;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Destructions et dégradations volontaires;Infraction;3336;11,3557839;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Usage de stupéfiants;Mis en cause;1123;3,8227054;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Usage de stupéfiants (AFD);Mis en cause;767;2,6108772;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Trafic de stupéfiants;Mis en cause;258;0,8782351;diff;293771;2023;163313;2022;NA;NA
+67482;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2308;7,8564596;diff;293771;2023;163313;2022;NA;NA
+68224;2025;Violences physiques intrafamiliales;Victime;767;7,3062927;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Violences physiques hors cadre familial;Victime;848;8,0778830;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Violences sexuelles;Victime;312;2,9720513;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Vols avec armes;Infraction;16;0,1524129;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Vols violents sans arme;Infraction;134;1,2764579;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Vols sans violence contre des personnes;Victime entendue;1547;14,7364210;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Cambriolages de logement;Infraction;346;5,9214135;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Vols de véhicule;Véhicule;108;1,0287870;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Vols dans les véhicules;Véhicule;797;7,5920669;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Vols d'accessoires sur véhicules;Véhicule;84;0,8001677;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Destructions et dégradations volontaires;Infraction;1240;11,8119987;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Usage de stupéfiants;Mis en cause;809;7,7063766;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Usage de stupéfiants (AFD);Mis en cause;538;5,1248833;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Trafic de stupéfiants;Mis en cause;118;1,1240450;diff;104978;2023;58432;2022;NA;NA
+68224;2025;Escroqueries et fraudes aux moyens de paiement;Victime;594;5,6583284;diff;104978;2023;58432;2022;NA;NA
+69123;2025;Violences physiques intrafamiliales;Victime;1480;2,8509401;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Violences physiques hors cadre familial;Victime;2761;5,3185444;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Violences sexuelles;Victime;1236;2,3809203;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Vols avec armes;Infraction;182;0,3505886;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Vols violents sans arme;Infraction;3176;6,1179634;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Vols sans violence contre des personnes;Victime entendue;20437;39,3680159;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Cambriolages de logement;Infraction;2192;6,8798330;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Vols de véhicule;Véhicule;1503;2,8952453;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Vols dans les véhicules;Véhicule;12104;23,3160672;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Vols d'accessoires sur véhicules;Véhicule;1481;2,8528664;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Destructions et dégradations volontaires;Infraction;5819;11,2092031;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Usage de stupéfiants;Mis en cause;4378;8,4333891;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Usage de stupéfiants (AFD);Mis en cause;3598;6,9308666;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Trafic de stupéfiants;Mis en cause;612;1,1789023;diff;519127;2023;318612;2022;NA;NA
+69123;2025;Escroqueries et fraudes aux moyens de paiement;Victime;5257;10,1266164;diff;519127;2023;318612;2022;NA;NA
+69381;2025;Violences physiques intrafamiliales;Victime;67;2,3331128;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Violences physiques hors cadre familial;Victime;249;8,6708222;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Violences sexuelles;Victime;128;4,4572901;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Vols avec armes;Infraction;17;0,5919838;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Vols violents sans arme;Infraction;363;12,6405962;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Vols sans violence contre des personnes;Victime entendue;1713;59,6510778;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Cambriolages de logement;Infraction;162;8,5042705;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Vols de véhicule;Véhicule;87;3,0295644;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Vols dans les véhicules;Véhicule;290;10,0985479;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Vols d'accessoires sur véhicules;Véhicule;41;1,4277257;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Destructions et dégradations volontaires;Infraction;385;13,4066929;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Usage de stupéfiants;Mis en cause;314;10,9342898;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Usage de stupéfiants (AFD);Mis en cause;247;8,6011770;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Trafic de stupéfiants;Mis en cause;38;1,3232580;diff;28717;2023;19049;2022;NA;NA
+69381;2025;Escroqueries et fraudes aux moyens de paiement;Victime;262;9,1235157;diff;28717;2023;19049;2022;NA;NA
+69382;2025;Violences physiques intrafamiliales;Victime;108;3,6022814;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Violences physiques hors cadre familial;Victime;375;12,5079217;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Violences sexuelles;Victime;137;4,5695607;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Vols avec armes;Infraction;22;0,7337981;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Vols violents sans arme;Infraction;383;12,7747573;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Vols sans violence contre des personnes;Victime entendue;3737;124,6456089;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Cambriolages de logement;Infraction;180;8,0985297;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Vols de véhicule;Véhicule;117;3,9024716;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Vols dans les véhicules;Véhicule;2029;67,6761949;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Vols d'accessoires sur véhicules;Véhicule;51;1,7010773;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Destructions et dégradations volontaires;Infraction;594;19,8125479;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Usage de stupéfiants;Mis en cause;699;23,3147660;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Usage de stupéfiants (AFD);Mis en cause;618;20,6130549;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Trafic de stupéfiants;Mis en cause;24;0,8005070;diff;29981;2023;22226;2022;NA;NA
+69382;2025;Escroqueries et fraudes aux moyens de paiement;Victime;388;12,9415296;diff;29981;2023;22226;2022;NA;NA
+69383;2025;Violences physiques intrafamiliales;Victime;253;2,5129372;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Violences physiques hors cadre familial;Victime;635;6,3071743;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Violences sexuelles;Victime;271;2,6917232;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Vols avec armes;Infraction;37;0,3675046;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Vols violents sans arme;Infraction;665;6,6051510;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Vols sans violence contre des personnes;Victime entendue;5360;53,2385105;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Cambriolages de logement;Infraction;419;6,7168034;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Vols de véhicule;Véhicule;320;3,1784185;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Vols dans les véhicules;Véhicule;1920;19,0705112;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Vols d'accessoires sur véhicules;Véhicule;232;2,3043534;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Destructions et dégradations volontaires;Infraction;1089;10,8165556;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Usage de stupéfiants;Mis en cause;1192;11,8396091;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Usage de stupéfiants (AFD);Mis en cause;1021;10,1411416;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Trafic de stupéfiants;Mis en cause;156;1,5494790;diff;100679;2023;62381;2022;NA;NA
+69383;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1138;11,3032509;diff;100679;2023;62381;2022;NA;NA
+69384;2025;Violences physiques intrafamiliales;Victime;74;2,1293738;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Violences physiques hors cadre familial;Victime;89;2,5610037;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Violences sexuelles;Victime;45;1,2948895;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Vols avec armes;Infraction;NA;NA;ndiff;34752;2023;20938;2022;7,0000000;0,1543028
+69384;2025;Vols violents sans arme;Infraction;81;2,3308011;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Vols sans violence contre des personnes;Victime entendue;597;17,1788674;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Cambriolages de logement;Infraction;134;6,3999707;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Vols de véhicule;Véhicule;105;3,0214088;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Vols dans les véhicules;Véhicule;145;4,1724217;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Vols d'accessoires sur véhicules;Véhicule;47;1,3524401;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Destructions et dégradations volontaires;Infraction;230;6,6183241;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Usage de stupéfiants;Mis en cause;57;1,6401934;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Usage de stupéfiants (AFD);Mis en cause;39;1,1222376;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Trafic de stupéfiants;Mis en cause;13;0,3740792;diff;34752;2023;20938;2022;NA;NA
+69384;2025;Escroqueries et fraudes aux moyens de paiement;Victime;306;8,8052486;diff;34752;2023;20938;2022;NA;NA
+69385;2025;Violences physiques intrafamiliales;Victime;112;2,3442242;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Violences physiques hors cadre familial;Victime;156;3,2651694;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Violences sexuelles;Victime;82;1,7163070;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Vols avec armes;Infraction;NA;NA;ndiff;47777;2023;26179;2022;7,0000000;0,1543028
+69385;2025;Vols violents sans arme;Infraction;123;2,5744605;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Vols sans violence contre des personnes;Victime entendue;1100;23,0236306;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Cambriolages de logement;Infraction;222;8,4799350;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Vols de véhicule;Véhicule;105;2,1977102;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Vols dans les véhicules;Véhicule;565;11,8257739;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Vols d'accessoires sur véhicules;Véhicule;113;2,3651548;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Destructions et dégradations volontaires;Infraction;413;8,6443268;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Usage de stupéfiants;Mis en cause;104;2,1767796;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Usage de stupéfiants (AFD);Mis en cause;85;1,7790987;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Trafic de stupéfiants;Mis en cause;8;0,1674446;diff;47777;2023;26179;2022;NA;NA
+69385;2025;Escroqueries et fraudes aux moyens de paiement;Victime;444;9,2931745;diff;47777;2023;26179;2022;NA;NA
+69386;2025;Violences physiques intrafamiliales;Victime;110;2,2273970;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Violences physiques hors cadre familial;Victime;189;3,8270730;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Violences sexuelles;Victime;98;1,9844082;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Vols avec armes;Infraction;19;0,3847322;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Vols violents sans arme;Infraction;280;5,6697378;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Vols sans violence contre des personnes;Victime entendue;1613;32,6617394;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Cambriolages de logement;Infraction;239;7,4792577;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Vols de véhicule;Véhicule;166;3,3613445;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Vols dans les véhicules;Véhicule;1493;30,2318518;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Vols d'accessoires sur véhicules;Véhicule;160;3,2398502;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Destructions et dégradations volontaires;Infraction;490;9,9220411;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Usage de stupéfiants;Mis en cause;129;2,6121292;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Usage de stupéfiants (AFD);Mis en cause;103;2,0856535;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Trafic de stupéfiants;Mis en cause;27;0,5467247;diff;49385;2023;31955;2022;NA;NA
+69386;2025;Escroqueries et fraudes aux moyens de paiement;Victime;585;11,8457021;diff;49385;2023;31955;2022;NA;NA
+69387;2025;Violences physiques intrafamiliales;Victime;254;2,8757104;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Violences physiques hors cadre familial;Victime;487;5,5136653;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Violences sexuelles;Victime;189;2,1398003;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Vols avec armes;Infraction;45;0,5094763;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Vols violents sans arme;Infraction;782;8,8535652;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Vols sans violence contre des personnes;Victime entendue;3471;39,2976021;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Cambriolages de logement;Infraction;348;6,2730186;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Vols de véhicule;Véhicule;237;2,6832416;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Vols dans les véhicules;Véhicule;4111;46,5434866;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Vols d'accessoires sur véhicules;Véhicule;360;4,0758101;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Destructions et dégradations volontaires;Infraction;1120;12,6802980;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Usage de stupéfiants;Mis en cause;1035;11,7179539;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Usage de stupéfiants (AFD);Mis en cause;800;9,0573557;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Trafic de stupéfiants;Mis en cause;204;2,3096257;diff;88326;2023;55476;2022;NA;NA
+69387;2025;Escroqueries et fraudes aux moyens de paiement;Victime;870;9,8498743;diff;88326;2023;55476;2022;NA;NA
+69388;2025;Violences physiques intrafamiliales;Victime;297;3,4557788;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Violences physiques hors cadre familial;Victime;357;4,1539160;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Violences sexuelles;Victime;157;1,8267922;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Vols avec armes;Infraction;21;0,2443480;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Vols violents sans arme;Infraction;299;3,4790501;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Vols sans violence contre des personnes;Victime entendue;1959;22,7941775;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Cambriolages de logement;Infraction;314;6,3437672;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Vols de véhicule;Véhicule;221;2,5714718;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Vols dans les véhicules;Véhicule;1034;12,0312300;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Vols d'accessoires sur véhicules;Véhicule;247;2,8739979;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Destructions et dégradations volontaires;Infraction;904;10,5185995;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Usage de stupéfiants;Mis en cause;557;6,4810398;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Usage de stupéfiants (AFD);Mis en cause;458;5,3291135;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Trafic de stupéfiants;Mis en cause;81;0,9424851;diff;85943;2023;49497;2022;NA;NA
+69388;2025;Escroqueries et fraudes aux moyens de paiement;Victime;789;9,1805034;diff;85943;2023;49497;2022;NA;NA
+69389;2025;Violences physiques intrafamiliales;Victime;205;3,8269830;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Violences physiques hors cadre familial;Victime;224;4,1816790;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Violences sexuelles;Victime;129;2,4081991;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Vols avec armes;Infraction;NA;NA;ndiff;53567;2023;30911;2022;7,0000000;0,1543028
+69389;2025;Vols violents sans arme;Infraction;200;3,7336420;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Vols sans violence contre des personnes;Victime entendue;887;16,5587022;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Cambriolages de logement;Infraction;174;5,6290932;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Vols de véhicule;Véhicule;145;2,7068904;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Vols dans les véhicules;Véhicule;517;9,6514645;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Vols d'accessoires sur véhicules;Véhicule;230;4,2936883;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Destructions et dégradations volontaires;Infraction;594;11,0889167;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Usage de stupéfiants;Mis en cause;288;5,3764445;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Usage de stupéfiants (AFD);Mis en cause;224;4,1816790;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Trafic de stupéfiants;Mis en cause;61;1,1387608;diff;53567;2023;30911;2022;NA;NA
+69389;2025;Escroqueries et fraudes aux moyens de paiement;Victime;475;8,8673997;diff;53567;2023;30911;2022;NA;NA
+73011;2025;Violences physiques intrafamiliales;Victime;78;3,9042947;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Violences physiques hors cadre familial;Victime;90;4,5049555;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Violences sexuelles;Victime;50;2,5027530;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Vols avec armes;Infraction;NA;NA;ndiff;19978;2023;11272;2022;0,6500000;0,1046101
+73011;2025;Vols violents sans arme;Infraction;6;0,3003304;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Vols sans violence contre des personnes;Victime entendue;127;6,3569927;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Cambriolages de logement;Infraction;26;2,3065163;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Vols de véhicule;Véhicule;24;1,2013215;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Vols dans les véhicules;Véhicule;59;2,9532486;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Vols d'accessoires sur véhicules;Véhicule;18;0,9009911;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Destructions et dégradations volontaires;Infraction;233;11,6628291;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Usage de stupéfiants;Mis en cause;139;6,9576534;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Usage de stupéfiants (AFD);Mis en cause;66;3,3036340;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Trafic de stupéfiants;Mis en cause;15;0,7508259;diff;19978;2023;11272;2022;NA;NA
+73011;2025;Escroqueries et fraudes aux moyens de paiement;Victime;130;6,5071579;diff;19978;2023;11272;2022;NA;NA
+74010;2025;Violences physiques intrafamiliales;Victime;428;3,2395528;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Violences physiques hors cadre familial;Victime;459;3,4741933;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Violences sexuelles;Victime;230;1,7408812;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Vols avec armes;Infraction;17;0,1286738;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Vols violents sans arme;Infraction;72;0,5449715;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Vols sans violence contre des personnes;Victime entendue;2216;16,7730118;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Cambriolages de logement;Infraction;605;7,9695476;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Vols de véhicule;Véhicule;270;2,0436431;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Vols dans les véhicules;Véhicule;534;4,0418720;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Vols d'accessoires sur véhicules;Véhicule;103;0,7796120;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Destructions et dégradations volontaires;Infraction;1213;9,1812560;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Usage de stupéfiants;Mis en cause;850;6,4336913;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Usage de stupéfiants (AFD);Mis en cause;595;4,5035839;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Trafic de stupéfiants;Mis en cause;141;1,0672359;diff;132117;2023;75914;2022;NA;NA
+74010;2025;Escroqueries et fraudes aux moyens de paiement;Victime;939;7,1073367;diff;132117;2023;75914;2022;NA;NA
+74056;2025;Violences physiques intrafamiliales;Victime;25;2,8719127;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Violences physiques hors cadre familial;Victime;40;4,5950603;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Violences sexuelles;Victime;35;4,0206778;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Vols avec armes;Infraction;NA;NA;ndiff;8705;2023;14538;2022;0,8292683;0,1174824
+74056;2025;Vols violents sans arme;Infraction;NA;NA;ndiff;8705;2023;14538;2022;1,0563380;0,2044382
+74056;2025;Vols sans violence contre des personnes;Victime entendue;294;33,7736933;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Cambriolages de logement;Infraction;25;1,7195864;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Vols de véhicule;Véhicule;16;1,8380241;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Vols dans les véhicules;Véhicule;20;2,2975302;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Vols d'accessoires sur véhicules;Véhicule;10;1,1487651;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Destructions et dégradations volontaires;Infraction;147;16,8868466;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Usage de stupéfiants;Mis en cause;82;9,4198736;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Usage de stupéfiants (AFD);Mis en cause;51;5,8587019;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Trafic de stupéfiants;Mis en cause;25;2,8719127;diff;8705;2023;14538;2022;NA;NA
+74056;2025;Escroqueries et fraudes aux moyens de paiement;Victime;92;10,5686387;diff;8705;2023;14538;2022;NA;NA
+75056;2025;Violences physiques intrafamiliales;Victime;6260;2,9755991;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Violences physiques hors cadre familial;Victime;11081;5,2671907;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Violences sexuelles;Victime;6326;3,0069713;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Vols avec armes;Infraction;396;0,1882328;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Vols violents sans arme;Infraction;7266;3,4537865;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Vols sans violence contre des personnes;Victime entendue;95003;45,1582819;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Cambriolages de logement;Infraction;7078;5,0588860;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Vols de véhicule;Véhicule;3664;1,7416286;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Vols dans les véhicules;Véhicule;13890;6,6024077;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Vols d'accessoires sur véhicules;Véhicule;2065;0,9815674;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Destructions et dégradations volontaires;Infraction;18868;8,9686269;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Usage de stupéfiants;Mis en cause;28160;13,3854428;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Usage de stupéfiants (AFD);Mis en cause;20939;9,9530464;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Trafic de stupéfiants;Mis en cause;5469;2,5996089;diff;2103778;2023;1399122;2022;NA;NA
+75056;2025;Escroqueries et fraudes aux moyens de paiement;Victime;25001;11,8838585;diff;2103778;2023;1399122;2022;NA;NA
+75101;2025;Violences physiques intrafamiliales;Victime;67;4,4329760;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Violences physiques hors cadre familial;Victime;470;31,0969962;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Violences sexuelles;Victime;202;13,3650920;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Vols avec armes;Infraction;8;0,5293106;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Vols violents sans arme;Infraction;309;20,4446209;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Vols sans violence contre des personnes;Victime entendue;4714;311,8962551;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Cambriolages de logement;Infraction;72;5,1904207;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Vols de véhicule;Véhicule;54;3,5728464;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Vols dans les véhicules;Véhicule;403;26,6640201;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Vols d'accessoires sur véhicules;Véhicule;36;2,3818976;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Destructions et dégradations volontaires;Infraction;380;25,1422522;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Usage de stupéfiants;Mis en cause;1558;103,0832341;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Usage de stupéfiants (AFD);Mis en cause;1379;91,2399100;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Trafic de stupéfiants;Mis en cause;129;8,5351330;diff;15114;2023;13872;2022;NA;NA
+75101;2025;Escroqueries et fraudes aux moyens de paiement;Victime;317;20,9739315;diff;15114;2023;13872;2022;NA;NA
+75102;2025;Violences physiques intrafamiliales;Victime;72;3,6277523;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Violences physiques hors cadre familial;Victime;161;8,1120572;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Violences sexuelles;Victime;122;6,1470247;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Vols avec armes;Infraction;7;0,3526981;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Vols violents sans arme;Infraction;145;7,3058901;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Vols sans violence contre des personnes;Victime entendue;2343;118,0531063;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Cambriolages de logement;Infraction;125;7,2119900;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Vols de véhicule;Véhicule;52;2,6200433;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Vols dans les véhicules;Véhicule;342;17,2318234;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Vols d'accessoires sur véhicules;Véhicule;47;2,3681161;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Destructions et dégradations volontaires;Infraction;339;17,0806671;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Usage de stupéfiants;Mis en cause;344;17,3325943;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Usage de stupéfiants (AFD);Mis en cause;205;10,3290170;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Trafic de stupéfiants;Mis en cause;138;6,9531919;diff;19847;2023;17332;2022;NA;NA
+75102;2025;Escroqueries et fraudes aux moyens de paiement;Victime;356;17,9372197;diff;19847;2023;17332;2022;NA;NA
+75103;2025;Violences physiques intrafamiliales;Victime;92;2,8590074;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Violences physiques hors cadre familial;Victime;193;5,9977004;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Violences sexuelles;Victime;96;2,9833121;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Vols avec armes;Infraction;10;0,3107617;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Vols violents sans arme;Infraction;149;4,6303490;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Vols sans violence contre des personnes;Victime entendue;1964;61,0335933;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Cambriolages de logement;Infraction;184;6,9679416;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Vols de véhicule;Véhicule;67;2,0821032;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Vols dans les véhicules;Véhicule;260;8,0798036;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Vols d'accessoires sur véhicules;Véhicule;24;0,7458280;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Destructions et dégradations volontaires;Infraction;358;11,1252680;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Usage de stupéfiants;Mis en cause;329;10,2240592;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Usage de stupéfiants (AFD);Mis en cause;213;6,6192237;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Trafic de stupéfiants;Mis en cause;116;3,6048355;diff;32179;2023;26407;2022;NA;NA
+75103;2025;Escroqueries et fraudes aux moyens de paiement;Victime;489;15,1962460;diff;32179;2023;26407;2022;NA;NA
+75104;2025;Violences physiques intrafamiliales;Victime;85;3,1099078;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Violences physiques hors cadre familial;Victime;182;6,6588614;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Violences sexuelles;Victime;123;4,5002195;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Vols avec armes;Infraction;NA;NA;ndiff;27332;2023;23031;2022;4,0000000;0,0935738
+75104;2025;Vols violents sans arme;Infraction;134;4,9026782;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Vols sans violence contre des personnes;Victime entendue;2545;93,1142983;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Cambriolages de logement;Infraction;133;5,7749062;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Vols de véhicule;Véhicule;38;1,3903117;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Vols dans les véhicules;Véhicule;223;8,1589346;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Vols d'accessoires sur véhicules;Véhicule;27;0,9878531;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Destructions et dégradations volontaires;Infraction;386;14,1226401;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Usage de stupéfiants;Mis en cause;498;18,2204010;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Usage de stupéfiants (AFD);Mis en cause;418;15,2934289;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Trafic de stupéfiants;Mis en cause;41;1,5000732;diff;27332;2023;23031;2022;NA;NA
+75104;2025;Escroqueries et fraudes aux moyens de paiement;Victime;617;22,5742719;diff;27332;2023;23031;2022;NA;NA
+75105;2025;Violences physiques intrafamiliales;Victime;142;2,5700427;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Violences physiques hors cadre familial;Victime;232;4,1989430;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Violences sexuelles;Victime;169;3,0587128;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Vols avec armes;Infraction;NA;NA;ndiff;55252;2023;39882;2022;4,0000000;0,0935738
+75105;2025;Vols violents sans arme;Infraction;84;1,5203070;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Vols sans violence contre des personnes;Victime entendue;2682;48,5412293;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Cambriolages de logement;Infraction;264;6,6194863;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Vols de véhicule;Véhicule;63;1,1402302;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Vols dans les véhicules;Véhicule;263;4,7600087;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Vols d'accessoires sur véhicules;Véhicule;28;0,5067690;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Destructions et dégradations volontaires;Infraction;447;8,0902049;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Usage de stupéfiants;Mis en cause;326;5,9002389;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Usage de stupéfiants (AFD);Mis en cause;254;4,5971187;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Trafic de stupéfiants;Mis en cause;136;2,4614494;diff;55252;2023;39882;2022;NA;NA
+75105;2025;Escroqueries et fraudes aux moyens de paiement;Victime;723;13,0854992;diff;55252;2023;39882;2022;NA;NA
+75106;2025;Violences physiques intrafamiliales;Victime;104;2,5749585;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Violences physiques hors cadre familial;Victime;180;4,4566590;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Violences sexuelles;Victime;138;3,4167719;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Vols avec armes;Infraction;NA;NA;ndiff;40389;2023;31644;2022;4,0000000;0,0935738
+75106;2025;Vols violents sans arme;Infraction;123;3,0453836;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Vols sans violence contre des personnes;Victime entendue;2704;66,9489217;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Cambriolages de logement;Infraction;226;7,1420271;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Vols de véhicule;Véhicule;60;1,4855530;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Vols dans les véhicules;Véhicule;352;8,7152442;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Vols d'accessoires sur véhicules;Véhicule;47;1,1636832;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Destructions et dégradations volontaires;Infraction;308;7,6258387;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Usage de stupéfiants;Mis en cause;284;7,0316175;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Usage de stupéfiants (AFD);Mis en cause;173;4,2833445;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Trafic de stupéfiants;Mis en cause;224;5,5460645;diff;40389;2023;31644;2022;NA;NA
+75106;2025;Escroqueries et fraudes aux moyens de paiement;Victime;593;14,6822155;diff;40389;2023;31644;2022;NA;NA
+75107;2025;Violences physiques intrafamiliales;Victime;115;2,3950849;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Violences physiques hors cadre familial;Victime;205;4,2694991;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Violences sexuelles;Victime;166;3,4572529;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Vols avec armes;Infraction;NA;NA;ndiff;48015;2023;39311;2022;4,0000000;0,0935738
+75107;2025;Vols violents sans arme;Infraction;124;2,5825263;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Vols sans violence contre des personnes;Victime entendue;2229;46,4229928;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Cambriolages de logement;Infraction;260;6,6139420;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Vols de véhicule;Véhicule;91;1,8952411;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Vols dans les véhicules;Véhicule;319;6,6437572;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Vols d'accessoires sur véhicules;Véhicule;53;1,1038217;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Destructions et dégradations volontaires;Infraction;382;7,9558471;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Usage de stupéfiants;Mis en cause;432;8,9971884;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Usage de stupéfiants (AFD);Mis en cause;350;7,2893887;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Trafic de stupéfiants;Mis en cause;81;1,6869728;diff;48015;2023;39311;2022;NA;NA
+75107;2025;Escroqueries et fraudes aux moyens de paiement;Victime;687;14,3080287;diff;48015;2023;39311;2022;NA;NA
+75108;2025;Violences physiques intrafamiliales;Victime;96;2,7182377;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Violences physiques hors cadre familial;Victime;510;14,4406377;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Violences sexuelles;Victime;305;8,6360676;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Vols avec armes;Infraction;19;0,5379845;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Vols violents sans arme;Infraction;252;7,1353739;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Vols sans violence contre des personnes;Victime entendue;5100;144,4063765;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Cambriolages de logement;Infraction;242;8,8328051;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Vols de véhicule;Véhicule;122;3,4544270;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Vols dans les véhicules;Véhicule;662;18,7445140;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Vols d'accessoires sur véhicules;Véhicule;76;2,1519382;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Destructions et dégradations volontaires;Infraction;662;18,7445140;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Usage de stupéfiants;Mis en cause;2275;64,4165699;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Usage de stupéfiants (AFD);Mis en cause;2074;58,7252598;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Trafic de stupéfiants;Mis en cause;116;3,2845372;diff;35317;2023;27398;2022;NA;NA
+75108;2025;Escroqueries et fraudes aux moyens de paiement;Victime;750;21,2362318;diff;35317;2023;27398;2022;NA;NA
+75109;2025;Violences physiques intrafamiliales;Victime;118;2,0603796;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Violences physiques hors cadre familial;Victime;314;5,4827050;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Violences sexuelles;Victime;234;4,0858375;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Vols avec armes;Infraction;10;0,1746084;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Vols violents sans arme;Infraction;348;6,0763737;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Vols sans violence contre des personnes;Victime entendue;5082;88,7360095;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Cambriolages de logement;Infraction;138;3,3714796;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Vols de véhicule;Véhicule;98;1,7111627;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Vols dans les véhicules;Véhicule;583;10,1796721;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Vols d'accessoires sur véhicules;Véhicule;75;1,3095633;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Destructions et dégradations volontaires;Infraction;799;13,9512144;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Usage de stupéfiants;Mis en cause;1214;21,1974647;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Usage de stupéfiants (AFD);Mis en cause;904;15,7846030;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Trafic de stupéfiants;Mis en cause;434;7,5780063;diff;57271;2023;40932;2022;NA;NA
+75109;2025;Escroqueries et fraudes aux moyens de paiement;Victime;940;16,4131934;diff;57271;2023;40932;2022;NA;NA
+75110;2025;Violences physiques intrafamiliales;Victime;372;4,4352771;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Violences physiques hors cadre familial;Victime;1142;13,6158239;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Violences sexuelles;Victime;461;5,4964053;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Vols avec armes;Infraction;25;0,2980697;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Vols violents sans arme;Infraction;813;9,6932267;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Vols sans violence contre des personnes;Victime entendue;7698;91,7816222;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Cambriolages de logement;Infraction;217;3,6189927;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Vols de véhicule;Véhicule;124;1,4784257;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Vols dans les véhicules;Véhicule;709;8,4532567;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Vols d'accessoires sur véhicules;Véhicule;62;0,7392129;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Destructions et dégradations volontaires;Infraction;1112;13,2581403;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Usage de stupéfiants;Mis en cause;3647;43,4824079;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Usage de stupéfiants (AFD);Mis en cause;2981;35,5418311;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Trafic de stupéfiants;Mis en cause;428;5,1029533;diff;83873;2023;59961;2022;NA;NA
+75110;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1060;12,6381553;diff;83873;2023;59961;2022;NA;NA
+75111;2025;Violences physiques intrafamiliales;Victime;370;2,6778606;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Violences physiques hors cadre familial;Victime;593;4,2918144;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Violences sexuelles;Victime;365;2,6416733;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Vols avec armes;Infraction;15;0,1085619;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Vols violents sans arme;Infraction;425;3,0759210;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Vols sans violence contre des personnes;Victime entendue;5480;39,6612868;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Cambriolages de logement;Infraction;306;3,0198138;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Vols de véhicule;Véhicule;192;1,3895925;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Vols dans les véhicules;Véhicule;526;3,8069045;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Vols d'accessoires sur véhicules;Véhicule;115;0,8323080;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Destructions et dégradations volontaires;Infraction;1426;10,3206195;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Usage de stupéfiants;Mis en cause;771;5,5800825;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Usage de stupéfiants (AFD);Mis en cause;461;3,3364696;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Trafic de stupéfiants;Mis en cause;269;1,9468770;diff;138170;2023;101331;2022;NA;NA
+75111;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1853;13,4110154;diff;138170;2023;101331;2022;NA;NA
+75112;2025;Violences physiques intrafamiliales;Victime;343;2,4850751;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Violences physiques hors cadre familial;Victime;907;6,5713209;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Violences sexuelles;Victime;521;3,7747058;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Vols avec armes;Infraction;28;0,2028633;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Vols violents sans arme;Infraction;523;3,7891961;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Vols sans violence contre des personnes;Victime entendue;6922;50,1506984;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Cambriolages de logement;Infraction;309;3,5009747;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Vols de véhicule;Véhicule;284;2,0576132;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Vols dans les véhicules;Véhicule;1003;7,2668521;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Vols d'accessoires sur véhicules;Véhicule;189;1,3693271;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Destructions et dégradations volontaires;Infraction;1201;8,7013853;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Usage de stupéfiants;Mis en cause;3428;24,8362604;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Usage de stupéfiants (AFD);Mis en cause;3123;22,6264997;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Trafic de stupéfiants;Mis en cause;211;1,5287196;diff;138024;2023;88261;2022;NA;NA
+75112;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1544;11,1864603;diff;138024;2023;88261;2022;NA;NA
+75113;2025;Violences physiques intrafamiliales;Victime;618;3,4092602;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Violences physiques hors cadre familial;Victime;770;4,2477837;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Violences sexuelles;Victime;426;2,3500725;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Vols avec armes;Infraction;35;0,1930811;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Vols violents sans arme;Infraction;408;2,2507737;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Vols sans violence contre des personnes;Victime entendue;6095;33,6236905;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Cambriolages de logement;Infraction;355;3,3154998;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Vols de véhicule;Véhicule;267;1,4729328;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Vols dans les véhicules;Véhicule;871;4,8049605;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Vols d'accessoires sur véhicules;Véhicule;143;0,7888741;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Destructions et dégradations volontaires;Infraction;1317;7,2653651;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Usage de stupéfiants;Mis en cause;1637;9,0306778;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Usage de stupéfiants (AFD);Mis en cause;1248;6,8847196;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Trafic de stupéfiants;Mis en cause;240;1,3239845;diff;181271;2023;107073;2022;NA;NA
+75113;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1812;9,9960832;diff;181271;2023;107073;2022;NA;NA
+75114;2025;Violences physiques intrafamiliales;Victime;347;2,5429629;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Violences physiques hors cadre familial;Victime;521;3,8181085;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Violences sexuelles;Victime;331;2,4257081;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Vols avec armes;Infraction;28;0,2051959;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Vols violents sans arme;Infraction;222;1,6269100;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Vols sans violence contre des personnes;Victime entendue;4566;33,4615807;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Cambriolages de logement;Infraction;373;4,3131066;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Vols de véhicule;Véhicule;183;1,3411015;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Vols dans les véhicules;Véhicule;522;3,8254370;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Vols d'accessoires sur véhicules;Véhicule;96;0,7035286;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Destructions et dégradations volontaires;Infraction;1119;8,2005057;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Usage de stupéfiants;Mis en cause;798;5,8480818;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Usage de stupéfiants (AFD);Mis en cause;503;3,6861969;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Trafic de stupéfiants;Mis en cause;184;1,3484299;diff;136455;2023;86481;2022;NA;NA
+75114;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1582;11,5935656;diff;136455;2023;86481;2022;NA;NA
+75115;2025;Violences physiques intrafamiliales;Victime;667;2,9036232;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Violences physiques hors cadre familial;Victime;865;3,7655683;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Violences sexuelles;Victime;557;2,4247648;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Vols avec armes;Infraction;19;0,0827119;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Vols violents sans arme;Infraction;335;1,4583415;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Vols sans violence contre des personnes;Victime entendue;5746;25,0138216;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Cambriolages de logement;Infraction;956;6,2785317;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Vols de véhicule;Véhicule;407;1,7717761;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Vols dans les véhicules;Véhicule;672;2,9253895;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Vols d'accessoires sur véhicules;Véhicule;212;0,9228907;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Destructions et dégradations volontaires;Infraction;1307;5,6897085;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Usage de stupéfiants;Mis en cause;2426;10,5610044;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Usage de stupéfiants (AFD);Mis en cause;1977;8,6063915;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Trafic de stupéfiants;Mis en cause;188;0,8184125;diff;229713;2023;152265;2022;NA;NA
+75115;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2633;11,4621288;diff;229713;2023;152265;2022;NA;NA
+75116;2025;Violences physiques intrafamiliales;Victime;367;2,3025862;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Violences physiques hors cadre familial;Victime;433;2,7166752;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Violences sexuelles;Victime;387;2,4280677;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Vols avec armes;Infraction;35;0,2195927;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Vols violents sans arme;Infraction;332;2,0829935;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Vols sans violence contre des personnes;Victime entendue;4589;28,7917383;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Cambriolages de logement;Infraction;621;6,0486997;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Vols de véhicule;Véhicule;431;2,7041271;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Vols dans les véhicules;Véhicule;1725;10,8227824;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Vols d'accessoires sur véhicules;Véhicule;222;1,3928450;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Destructions et dégradations volontaires;Infraction;1846;11,5819457;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Usage de stupéfiants;Mis en cause;586;3,6766090;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Usage de stupéfiants (AFD);Mis en cause;449;2,8170605;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Trafic de stupéfiants;Mis en cause;95;0,5960373;diff;159386;2023;102667;2022;NA;NA
+75116;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1694;10,6282860;diff;159386;2023;102667;2022;NA;NA
+75117;2025;Violences physiques intrafamiliales;Victime;436;2,7384870;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Violences physiques hors cadre familial;Victime;508;3,1907143;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Violences sexuelles;Victime;345;2,1669221;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Vols avec armes;Infraction;21;0,1318996;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Vols violents sans arme;Infraction;313;1,9659322;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Vols sans violence contre des personnes;Victime entendue;4510;28,3270105;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Cambriolages de logement;Infraction;554;5,1523847;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Vols de véhicule;Véhicule;286;1,7963470;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Vols dans les véhicules;Véhicule;971;6,0987865;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Vols d'accessoires sur véhicules;Véhicule;198;1,2436249;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Destructions et dégradations volontaires;Infraction;1573;9,8799085;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Usage de stupéfiants;Mis en cause;722;4,5348341;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Usage de stupéfiants (AFD);Mis en cause;518;3,2535236;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Trafic de stupéfiants;Mis en cause;266;1,6707283;diff;159212;2023;107523;2022;NA;NA
+75117;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1890;11,8709645;diff;159212;2023;107523;2022;NA;NA
+75118;2025;Violences physiques intrafamiliales;Victime;490;2,6757387;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Violences physiques hors cadre familial;Victime;1020;5,5699050;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Violences sexuelles;Victime;497;2,7139635;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Vols avec armes;Infraction;55;0,3003380;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Vols violents sans arme;Infraction;1176;6,4217729;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Vols sans violence contre des personnes;Victime entendue;9351;51,0629235;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Cambriolages de logement;Infraction;730;5,8716095;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Vols de véhicule;Véhicule;325;1,7747246;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Vols dans les véhicules;Véhicule;1271;6,9405385;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Vols d'accessoires sur véhicules;Véhicule;151;0,8245644;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Destructions et dégradations volontaires;Infraction;1586;8,6606563;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Usage de stupéfiants;Mis en cause;3896;21,2748530;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Usage de stupéfiants (AFD);Mis en cause;2390;13,0510520;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Trafic de stupéfiants;Mis en cause;1277;6,9733027;diff;183127;2023;124327;2022;NA;NA
+75118;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1450;7,9180023;diff;183127;2023;124327;2022;NA;NA
+75119;2025;Violences physiques intrafamiliales;Victime;642;3,5927943;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Violences physiques hors cadre familial;Victime;1087;6,0831267;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Violences sexuelles;Victime;493;2,7589526;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Vols avec armes;Infraction;46;0,2574276;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Vols violents sans arme;Infraction;697;3,9005882;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Vols sans violence contre des personnes;Victime entendue;6942;38,8491866;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Cambriolages de logement;Infraction;549;5,4380235;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Vols de véhicule;Véhicule;286;1,6005283;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Vols dans les véhicules;Véhicule;1644;9,2002395;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Vols d'accessoires sur véhicules;Véhicule;145;0,8114566;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Destructions et dégradations volontaires;Infraction;1169;6,5420195;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Usage de stupéfiants;Mis en cause;2272;12,7146862;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Usage de stupéfiants (AFD);Mis en cause;928;5,1933226;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Trafic de stupéfiants;Mis en cause;686;3,8390294;diff;178691;2023;100956;2022;NA;NA
+75119;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1817;10,1683912;diff;178691;2023;100956;2022;NA;NA
+75120;2025;Violences physiques intrafamiliales;Victime;717;3,8727449;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Violences physiques hors cadre familial;Victime;788;4,2562385;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Violences sexuelles;Victime;388;2,0957114;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Vols avec armes;Infraction;19;0,1026250;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Vols violents sans arme;Infraction;354;1,9120665;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Vols sans violence contre des personnes;Victime entendue;3741;20,2063303;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Cambriolages de logement;Infraction;464;4,2776625;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Vols de véhicule;Véhicule;234;1,2639084;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Vols dans les véhicules;Véhicule;569;3,0733499;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Vols d'accessoires sur véhicules;Véhicule;119;0,6427568;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Destructions et dégradations volontaires;Infraction;1151;6,2169169;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Usage de stupéfiants;Mis en cause;709;3,8295344;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Usage de stupéfiants (AFD);Mis en cause;383;2,0687048;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Trafic de stupéfiants;Mis en cause;210;1,1342768;diff;185140;2023;108470;2022;NA;NA
+75120;2025;Escroqueries et fraudes aux moyens de paiement;Victime;2194;11,8504915;diff;185140;2023;108470;2022;NA;NA
+76540;2025;Violences physiques intrafamiliales;Victime;523;4,4449355;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Violences physiques hors cadre familial;Victime;987;8,3884347;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Violences sexuelles;Victime;461;3,9180024;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Vols avec armes;Infraction;38;0,3229590;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Vols violents sans arme;Infraction;366;3,1106050;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Vols sans violence contre des personnes;Victime entendue;2966;25,2077986;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Cambriolages de logement;Infraction;349;4,5875164;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Vols de véhicule;Véhicule;314;2,6686611;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Vols dans les véhicules;Véhicule;1671;14,2016964;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Vols d'accessoires sur véhicules;Véhicule;146;1,2408424;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Destructions et dégradations volontaires;Infraction;1519;12,9098604;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Usage de stupéfiants;Mis en cause;1749;14,8646122;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Usage de stupéfiants (AFD);Mis en cause;1437;12,2129490;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Trafic de stupéfiants;Mis en cause;141;1,1983478;diff;117662;2023;76076;2022;NA;NA
+76540;2025;Escroqueries et fraudes aux moyens de paiement;Victime;1164;9,8927436;diff;117662;2023;76076;2022;NA;NA
+86194;2025;Violences physiques intrafamiliales;Victime;392;4,3596245;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Violences physiques hors cadre familial;Victime;527;5,8610258;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Violences sexuelles;Victime;277;3,0806531;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Vols avec armes;Infraction;17;0,1890653;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Vols violents sans arme;Infraction;91;1,0120557;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Vols sans violence contre des personnes;Victime entendue;1291;14,3578451;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Cambriolages de logement;Infraction;265;4,6835461;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Vols de véhicule;Véhicule;186;2,0685974;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Vols dans les véhicules;Véhicule;484;5,3828017;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Vols d'accessoires sur véhicules;Véhicule;126;1,4013079;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Destructions et dégradations volontaires;Infraction;1212;13,4792473;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Usage de stupéfiants;Mis en cause;369;4,1038302;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Usage de stupéfiants (AFD);Mis en cause;252;2,8026158;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Trafic de stupéfiants;Mis en cause;82;0,9119623;diff;89916;2023;56581;2022;NA;NA
+86194;2025;Escroqueries et fraudes aux moyens de paiement;Victime;599;6,6617732;diff;89916;2023;56581;2022;NA;NA
+92050;2025;Violences physiques intrafamiliales;Victime;413;4,2236381;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Violences physiques hors cadre familial;Victime;359;3,6713948;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Violences sexuelles;Victime;185;1,8919444;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Vols avec armes;Infraction;16;0,1636276;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Vols violents sans arme;Infraction;152;1,5544624;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Vols sans violence contre des personnes;Victime entendue;1422;14,5424051;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Cambriolages de logement;Infraction;191;4,3771236;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Vols de véhicule;Véhicule;304;3,1089249;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Vols dans les véhicules;Véhicule;320;3,2725525;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Vols d'accessoires sur véhicules;Véhicule;102;1,0431261;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Destructions et dégradations volontaires;Infraction;984;10,0630989;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Usage de stupéfiants;Mis en cause;525;5,3690314;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Usage de stupéfiants (AFD);Mis en cause;246;2,5157747;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Trafic de stupéfiants;Mis en cause;322;3,2930059;diff;97783;2023;43636;2022;NA;NA
+92050;2025;Escroqueries et fraudes aux moyens de paiement;Victime;754;7,7109518;diff;97783;2023;43636;2022;NA;NA
+93008;2025;Violences physiques intrafamiliales;Victime;408;7,1670736;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Violences physiques hors cadre familial;Victime;398;6,9914101;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Violences sexuelles;Victime;190;3,3376078;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Vols avec armes;Infraction;23;0,4040262;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Vols violents sans arme;Infraction;323;5,6739333;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Vols sans violence contre des personnes;Victime entendue;1405;24,6807315;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Cambriolages de logement;Infraction;137;6,5789074;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Vols de véhicule;Véhicule;213;3,7416340;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Vols dans les véhicules;Véhicule;498;8,7480457;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Vols d'accessoires sur véhicules;Véhicule;144;2,5295554;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Destructions et dégradations volontaires;Infraction;707;12,4194143;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Usage de stupéfiants;Mis en cause;417;7,3251708;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Usage de stupéfiants (AFD);Mis en cause;266;4,6726509;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Trafic de stupéfiants;Mis en cause;129;2,2660600;diff;56927;2023;20824;2022;NA;NA
+93008;2025;Escroqueries et fraudes aux moyens de paiement;Victime;431;7,5710998;diff;56927;2023;20824;2022;NA;NA
+97101;2025;Violences physiques intrafamiliales;Victime;381;7,4625404;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Violences physiques hors cadre familial;Victime;487;9,5387327;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Violences sexuelles;Victime;119;2,3308197;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Vols avec armes;Infraction;144;2,8204877;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Vols violents sans arme;Infraction;91;1,7823915;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Vols sans violence contre des personnes;Victime entendue;505;9,8912937;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Cambriolages de logement;Infraction;217;6,8572818;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Vols de véhicule;Véhicule;191;3,7410636;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Vols dans les véhicules;Véhicule;309;6,0522965;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Vols d'accessoires sur véhicules;Véhicule;91;1,7823915;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Destructions et dégradations volontaires;Infraction;593;11,6149251;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Usage de stupéfiants;Mis en cause;232;4,5441191;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Usage de stupéfiants (AFD);Mis en cause;141;2,7617275;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Trafic de stupéfiants;Mis en cause;59;1,1556165;diff;51055;2023;31645;2022;NA;NA
+97101;2025;Escroqueries et fraudes aux moyens de paiement;Victime;293;5,7389090;diff;51055;2023;31645;2022;NA;NA
+97105;2025;Violences physiques intrafamiliales;Victime;64;6,7962196;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Violences physiques hors cadre familial;Victime;108;11,4686206;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Violences sexuelles;Victime;33;3,5043007;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Vols avec armes;Infraction;9;0,9557184;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Vols violents sans arme;Infraction;15;1,5928640;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Vols sans violence contre des personnes;Victime entendue;84;8,9200382;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Cambriolages de logement;Infraction;47;7,6398408;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Vols de véhicule;Véhicule;NA;NA;ndiff;9417;2023;6152;2022;4,3333333;0,9286875
+97105;2025;Vols dans les véhicules;Véhicule;82;8,7076564;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Vols d'accessoires sur véhicules;Véhicule;6;0,6371456;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Destructions et dégradations volontaires;Infraction;131;13,9110120;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Usage de stupéfiants;Mis en cause;123;13,0614845;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Usage de stupéfiants (AFD);Mis en cause;59;6,2652649;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Trafic de stupéfiants;Mis en cause;6;0,6371456;diff;9417;2023;6152;2022;NA;NA
+97105;2025;Escroqueries et fraudes aux moyens de paiement;Victime;40;4,2476373;diff;9417;2023;6152;2022;NA;NA
+97120;2025;Violences physiques intrafamiliales;Victime;152;10,1063830;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Violences physiques hors cadre familial;Victime;277;18,4175532;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Violences sexuelles;Victime;79;5,2526596;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Vols avec armes;Infraction;91;6,0505319;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Vols violents sans arme;Infraction;148;9,8404255;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Vols sans violence contre des personnes;Victime entendue;304;20,2127660;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Cambriolages de logement;Infraction;66;6,4151845;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Vols de véhicule;Véhicule;75;4,9867021;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Vols dans les véhicules;Véhicule;333;22,1409574;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Vols d'accessoires sur véhicules;Véhicule;43;2,8590426;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Destructions et dégradations volontaires;Infraction;263;17,4867021;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Usage de stupéfiants;Mis en cause;201;13,3643617;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Usage de stupéfiants (AFD);Mis en cause;123;8,1781915;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Trafic de stupéfiants;Mis en cause;38;2,5265957;diff;15040;2023;10288;2022;NA;NA
+97120;2025;Escroqueries et fraudes aux moyens de paiement;Victime;110;7,3138298;diff;15040;2023;10288;2022;NA;NA
+97209;2025;Violences physiques intrafamiliales;Victime;503;6,6617222;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Violences physiques hors cadre familial;Victime;457;6,0524991;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Violences sexuelles;Victime;206;2,7282600;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Vols avec armes;Infraction;110;1,4568379;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Vols violents sans arme;Infraction;90;1,1919583;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Vols sans violence contre des personnes;Victime entendue;421;5,5757158;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Cambriolages de logement;Infraction;294;6,1087215;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Vols de véhicule;Véhicule;237;3,1388234;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Vols dans les véhicules;Véhicule;520;6,8868699;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Vols d'accessoires sur véhicules;Véhicule;96;1,2714221;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Destructions et dégradations volontaires;Infraction;557;7,3768972;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Usage de stupéfiants;Mis en cause;332;4,3970016;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Usage de stupéfiants (AFD);Mis en cause;242;3,2050433;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Trafic de stupéfiants;Mis en cause;75;0,9932985;diff;75506;2023;48128;2022;NA;NA
+97209;2025;Escroqueries et fraudes aux moyens de paiement;Victime;309;4,0923900;diff;75506;2023;48128;2022;NA;NA
+97213;2025;Violences physiques intrafamiliales;Victime;152;3,8578680;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Violences physiques hors cadre familial;Victime;203;5,1522843;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Violences sexuelles;Victime;69;1,7512690;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Vols avec armes;Infraction;49;1,2436548;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Vols violents sans arme;Infraction;20;0,5076142;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Vols sans violence contre des personnes;Victime entendue;194;4,9238579;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Cambriolages de logement;Infraction;126;5,6229004;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Vols de véhicule;Véhicule;114;2,8934010;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Vols dans les véhicules;Véhicule;150;3,8071066;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Vols d'accessoires sur véhicules;Véhicule;59;1,4974619;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Destructions et dégradations volontaires;Infraction;341;8,6548223;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Usage de stupéfiants;Mis en cause;163;4,1370558;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Usage de stupéfiants (AFD);Mis en cause;121;3,0710660;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Trafic de stupéfiants;Mis en cause;167;4,2385787;diff;39400;2023;22408;2022;NA;NA
+97213;2025;Escroqueries et fraudes aux moyens de paiement;Victime;180;4,5685279;diff;39400;2023;22408;2022;NA;NA
+97302;2025;Violences physiques intrafamiliales;Victime;533;8,5041883;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Violences physiques hors cadre familial;Victime;696;11,1049063;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Violences sexuelles;Victime;192;3,0634224;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Vols avec armes;Infraction;164;2,6166733;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Vols violents sans arme;Infraction;228;3,6378141;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Vols sans violence contre des personnes;Victime entendue;571;9,1104906;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Cambriolages de logement;Infraction;266;9,0655429;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Vols de véhicule;Véhicule;328;5,2333466;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Vols dans les véhicules;Véhicule;490;7,8181093;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Vols d'accessoires sur véhicules;Véhicule;57;0,9094535;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Destructions et dégradations volontaires;Infraction;460;7,3394495;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Usage de stupéfiants;Mis en cause;163;2,6007180;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Usage de stupéfiants (AFD);Mis en cause;109;1,7391304;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Trafic de stupéfiants;Mis en cause;35;0,5584364;diff;62675;2023;29342;2022;NA;NA
+97302;2025;Escroqueries et fraudes aux moyens de paiement;Victime;241;3,8452333;diff;62675;2023;29342;2022;NA;NA
+97304;2025;Violences physiques intrafamiliales;Victime;203;8,1775701;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Violences physiques hors cadre familial;Victime;216;8,7012568;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Violences sexuelles;Victime;81;3,2629713;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Vols avec armes;Infraction;59;2,3767322;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Vols violents sans arme;Infraction;61;2,4572994;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Vols sans violence contre des personnes;Victime entendue;248;9,9903319;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Cambriolages de logement;Infraction;148;15,8497801;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Vols de véhicule;Véhicule;45;1,8127618;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Vols dans les véhicules;Véhicule;201;8,0970029;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Vols d'accessoires sur véhicules;Véhicule;74;2,9809861;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Destructions et dégradations volontaires;Infraction;139;5,5994199;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Usage de stupéfiants;Mis en cause;94;3,7866581;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Usage de stupéfiants (AFD);Mis en cause;74;2,9809861;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Trafic de stupéfiants;Mis en cause;11;0,4431196;diff;24824;2023;9338;2022;NA;NA
+97304;2025;Escroqueries et fraudes aux moyens de paiement;Victime;60;2,4170158;diff;24824;2023;9338;2022;NA;NA
+97411;2025;Violences physiques intrafamiliales;Victime;955;6,1361913;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Violences physiques hors cadre familial;Victime;696;4,4720305;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Violences sexuelles;Victime;391;2,5123045;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Vols avec armes;Infraction;18;0,1156560;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Vols violents sans arme;Infraction;161;1,0344783;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Vols sans violence contre des personnes;Victime entendue;729;4,6840665;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Cambriolages de logement;Infraction;161;2,1117845;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Vols de véhicule;Véhicule;158;1,0152023;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Vols dans les véhicules;Véhicule;446;2,8656977;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Vols d'accessoires sur véhicules;Véhicule;84;0,5397278;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Destructions et dégradations volontaires;Infraction;1128;7,2477736;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Usage de stupéfiants;Mis en cause;523;3,3604482;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Usage de stupéfiants (AFD);Mis en cause;408;2,6215351;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Trafic de stupéfiants;Mis en cause;82;0,5268772;diff;155634;2023;76239;2022;NA;NA
+97411;2025;Escroqueries et fraudes aux moyens de paiement;Victime;527;3,3861496;diff;155634;2023;76239;2022;NA;NA
+97415;2025;Violences physiques intrafamiliales;Victime;625;5,7823255;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Violences physiques hors cadre familial;Victime;472;4,3668122;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Violences sexuelles;Victime;295;2,7292576;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Vols avec armes;Infraction;NA;NA;ndiff;108088;2023;50489;2022;1,6666667;0,0421655
+97415;2025;Vols violents sans arme;Infraction;49;0,4533343;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Vols sans violence contre des personnes;Victime entendue;720;6,6612390;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Cambriolages de logement;Infraction;83;1,6439296;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Vols de véhicule;Véhicule;196;1,8133373;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Vols dans les véhicules;Véhicule;232;2,1463992;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Vols d'accessoires sur véhicules;Véhicule;64;0,5921101;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Destructions et dégradations volontaires;Infraction;700;6,4762046;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Usage de stupéfiants;Mis en cause;394;3,6451780;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Usage de stupéfiants (AFD);Mis en cause;305;2,8217749;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Trafic de stupéfiants;Mis en cause;24;0,2220413;diff;108088;2023;50489;2022;NA;NA
+97415;2025;Escroqueries et fraudes aux moyens de paiement;Victime;467;4,3205536;diff;108088;2023;50489;2022;NA;NA
+97416;2025;Violences physiques intrafamiliales;Victime;652;7,6671606;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Violences physiques hors cadre familial;Victime;400;4,7037795;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Violences sexuelles;Victime;237;2,7869893;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Vols avec armes;Infraction;7;0,0823161;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Vols violents sans arme;Infraction;87;1,0230720;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Vols sans violence contre des personnes;Victime entendue;562;6,6088102;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Cambriolages de logement;Infraction;160;3,9846798;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Vols de véhicule;Véhicule;93;1,0936287;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Vols dans les véhicules;Véhicule;212;2,4930031;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Vols d'accessoires sur véhicules;Véhicule;49;0,5762130;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Destructions et dégradations volontaires;Infraction;552;6,4912157;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Usage de stupéfiants;Mis en cause;1126;13,2411393;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Usage de stupéfiants (AFD);Mis en cause;857;10,0778476;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Trafic de stupéfiants;Mis en cause;66;0,7761236;diff;85038;2023;40154;2022;NA;NA
+97416;2025;Escroqueries et fraudes aux moyens de paiement;Victime;304;3,5748724;diff;85038;2023;40154;2022;NA;NA
+97608;2025;Violences physiques intrafamiliales;Victime;67;3,7575010;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Violences physiques hors cadre familial;Victime;157;8,8048904;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Violences sexuelles;Victime;34;1,9067915;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Vols avec armes;Infraction;11;0,6169031;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Vols violents sans arme;Infraction;12;0,6729853;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Vols sans violence contre des personnes;Victime entendue;83;4,6548146;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Cambriolages de logement;Infraction;28;5,9309468;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Vols de véhicule;Véhicule;8;0,4486568;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Vols dans les véhicules;Véhicule;12;0,6729853;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Vols d'accessoires sur véhicules;Véhicule;NA;NA;ndiff;17831;2017;4721;2017;2,4000000;0,2069858
+97608;2025;Destructions et dégradations volontaires;Infraction;74;4,1500757;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Usage de stupéfiants;Mis en cause;51;2,8601873;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Usage de stupéfiants (AFD);Mis en cause;39;2,1872021;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Trafic de stupéfiants;Mis en cause;6;0,3364926;diff;17831;2017;4721;2017;NA;NA
+97608;2025;Escroqueries et fraudes aux moyens de paiement;Victime;24;1,3459705;diff;17831;2017;4721;2017;NA;NA
+97611;2025;Violences physiques intrafamiliales;Victime;181;2,5337010;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Violences physiques hors cadre familial;Victime;598;8,3710122;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Violences sexuelles;Victime;165;2,3097275;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Vols avec armes;Infraction;105;1,4698266;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Vols violents sans arme;Infraction;234;3,2756135;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Vols sans violence contre des personnes;Victime entendue;454;6,3552501;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Cambriolages de logement;Infraction;255;12,7436282;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Vols de véhicule;Véhicule;165;2,3097275;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Vols dans les véhicules;Véhicule;192;2,6876829;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Vols d'accessoires sur véhicules;Véhicule;31;0,4339488;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Destructions et dégradations volontaires;Infraction;707;9,8968322;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Usage de stupéfiants;Mis en cause;144;2,0157621;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Usage de stupéfiants (AFD);Mis en cause;38;0,5319372;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Trafic de stupéfiants;Mis en cause;53;0,7419125;diff;71437;2017;20010;2017;NA;NA
+97611;2025;Escroqueries et fraudes aux moyens de paiement;Victime;129;1,8057869;diff;71437;2017;20010;2017;NA;NA

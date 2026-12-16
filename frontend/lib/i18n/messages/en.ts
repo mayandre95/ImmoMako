@@ -78,9 +78,11 @@ export const en = {
   },
   map: {
     departmentsUnavailable: "Departments outline unavailable ({error}).",
+    loadingCommunes: "Loading commune outlines…",
+    communesUnavailable: "Commune outlines are unavailable right now.",
     loadingSales: "Loading sales for commune…",
-    saleOne: "{count} sale in commune",
-    saleMany: "{count} sales in commune",
+    saleOne: "{count} property sold in commune",
+    saleMany: "{count} properties sold in commune",
     selectCommune: "Select a commune",
     communeOne: "{count} commune",
     communeMany: "{count} communes",
@@ -89,6 +91,9 @@ export const en = {
     errorMapPoints: "Could not load map points",
     errorResolveCommune: "Could not resolve commune from map",
     errorGeneric: "Map error",
+    territories: "Go to a territory",
+    mainland: "Mainland",
+    unrankedLegend: "Not enough information",
   },
   dashboard: {
     priceHistoryTitle: "Price history per m²",
@@ -142,6 +147,11 @@ export const en = {
     povertyRate: "Poverty rate",
     inequality: "Inequality",
     cafBeneficiaries: "CAF beneficiaries",
+    priorityDistricts: "Priority districts",
+    hintPriorityDistricts: "Urban policy areas (QPV)",
+    hintPriorityDistrictsMissing: "Not published by arrondissement",
+    infoPriorityDistricts:
+      "Number of priority urban districts in the commune. For information: does not count in the score.",
     infoMedianIncome:
       "Median household disposable income for the commune (€ per year).",
     infoPovertyRate:
@@ -189,36 +199,70 @@ export const en = {
   },
   opportunity: {
     title: "Opportunity score",
-    description: "Price, social mix and amenities",
+    description: "Price, social mix, amenities and safety",
     sourceName: "ImmoMako score",
     sourceAbout:
-      "A ranking that blends housing prices, social indicators, and nearby public facilities.",
-    sourcePeriod: "Latest reference month: {month}",
+      "Four criteria scored from 0 to 100 against the other ranked communes, then combined with adjustable weights.",
+    sourcePeriod: "Sales from {from} to {to}",
     composite: "Overall",
     compositePersonalized: "Your score",
     hintPersonalized: "Weighted with your priorities",
-    price: "Price",
-    socialMix: "Social mix",
-    qualityOfLife: "Amenities",
+    hintComposite: "Recommended settings",
     scoreOutOf: "{score} / 100",
+    share: "Counts for {share} of the score",
     infoComposite:
-      "Overall ranking from 0 to 100. Higher scores indicate a better opportunity.",
-    infoPrice:
-      "Affordability score from 0 to 100. Based on typical sale prices per m² in the commune for the month, compared to all communes. Higher score means more affordable housing.",
-    infoPriceWithMedian:
-      "Typical sale price this month: {price} (median of declared sales with built surface). The 0-100 score ranks affordability vs all communes. Higher score means more affordable housing.",
+      "Weighted average of the four criteria. 80 does not mean \"good\" in absolute terms: it is a position among the other communes.",
+    valuePrice: "Median price: {price} per m² over the last 12 months of sales.",
+    infoPrice: "The more affordable the commune is compared to others, the higher the score.",
     infoSocialMix:
-      "Score from 0 to 100. Ranks the commune on median household income and poverty rate compared to all communes. Higher score means higher income and lower poverty.",
-    infoSocialMixWithData:
-      "Median income: {income}/year. Poverty rate: {poverty}. Score from 0 to 100 ranks this commune vs all others. Higher score means higher income and lower poverty.",
-    infoQualityOfLife:
-      "Score from 0 to 100. Ranks public facilities in the commune (schools, health, shops, leisure) compared to all communes. Higher score means more nearby amenities.",
-    infoQualityOfLifeWithData:
-      "Public facilities in the commune: {count}. Score from 0 to 100 ranks this commune vs all others. Higher score means more nearby amenities.",
-    hintComposite: "Higher is better",
-    hintPrice: "Higher score means more affordable housing",
-    hintSocialMix: "Higher score means higher income and lower poverty",
-    hintQualityOfLife: "Higher score means more nearby amenities",
+      "Diversity of the six socio-professional categories among working people. The more varied, the higher the score. Income, poverty and priority districts do not count.",
+    valueEquipment: "{count} facilities per 1,000 inhabitants.",
+    infoEquipment:
+      "The more facilities per inhabitant, the higher the score: large cities get no advantage from their size.",
+    valueSafety: "{rate} recorded offences per 1,000 inhabitants over a year.",
+    infoSafety:
+      "The less recorded crime, the higher the score. Very touristic communes are penalised, as the rate only counts residents.",
+  },
+  weights: {
+    intro:
+      "Move a slider to make a criterion more or less important. At 0 it no longer counts. The total is always 100%.",
+    price: "Price",
+    priceHelp: "Higher: cheaper communes move up.",
+    social: "Social mix",
+    socialHelp: "Higher: communes with varied socio-professional profiles move up.",
+    equipment: "Amenities per inhabitant",
+    equipmentHelp: "Higher: well-equipped communes move up.",
+    safety: "Safety",
+    safetyHelp: "Higher: communes with less recorded crime move up.",
+    allZero: "All sliders are at 0: the recommended settings apply.",
+    reset: "Back to recommended settings",
+  },
+  settings: {
+    title: "Ranking settings",
+    budgetTitle: "Your budget",
+    weightsTitle: "Your priorities",
+    noIncome:
+      "Add your income in \"My search preferences\" to show only the communes within your budget.",
+    withinBudget: "Show only communes within my budget",
+    surface: "Wanted surface (m²)",
+    budgetExplained:
+      "Budget of {budget} for {surface} m², so {price} per m² at most. Notary fees not included.",
+    surfaceTooSmall: "Enter a surface of at least {min} m² to apply the budget.",
+    save: "Save these settings",
+  },
+  missing: {
+    title: "Not enough information to rank this commune",
+    splitTitle: "This city is ranked by arrondissement",
+    splitByArrondissement:
+      "Pick an arrondissement: prices differ too much for a single score.",
+    priceNotPublished:
+      "Sale prices not available: Alsace, Moselle and Mayotte are not part of the public sales data.",
+    noSales: "No home sale recorded over the last 12 months.",
+    tooFewSales: "Fewer than 5 sales over the last 12 months: the median price would not be reliable.",
+    income: "Income not published at commune level.",
+    socialMix: "Socio-professional categories not published.",
+    equipment: "Facilities per inhabitant not available.",
+    safety: "Recorded crime not available.",
   },
   chart: {
     empty: "No price history for this commune and period.",
@@ -264,11 +308,10 @@ export const en = {
     title: "Commune rankings",
     description: "Compare communes on key social and housing indicators.",
     medianIncomeTitle: "Median income",
-    medianIncomeDescription:
-      "Communes ranked by median household disposable income (€ per year).",
-    sourceName: "INSEE Filosofi",
+    medianIncomeDescription: "Communes ranked by median household disposable income (€ per year). For information: income does not count in the score.",
+    sourceName: "Public data",
     sourceAbout:
-      "Income indicators at commune level, published by INSEE.",
+      "DVF sales (DGFiP), income, census and facilities (INSEE), recorded crime (SSMSI).",
     rank: "Rank",
     commune: "Commune",
     code: "Code",
@@ -279,29 +322,28 @@ export const en = {
     rankBySrOnly: "Ranking metric",
     metricPersonalized: "My priorities",
     titlePersonalized: "Ranked by your priorities",
-    descPersonalized:
-      "Communes ranked by a composite score weighted with your own price / social-mix / quality-of-life priorities from your profile.",
+    descPersonalized: "Communes ranked with your settings: price, social mix, amenities and safety.",
     columnPersonalized: "My score",
     metricMedianIncome: "Median income",
-    metricComposite: "Overall opportunity",
+    metricComposite: "Recommended settings",
     metricSocialMix: "Social mix",
     metricAmenities: "Amenities",
     metricPricePerSqm: "Median price per m²",
-    titleComposite: "Overall opportunity",
+    titleComposite: "Recommended settings",
     titleSocialMix: "Social mix",
     titleAmenities: "Amenities",
     titlePricePerSqm: "Median price per m²",
-    descComposite:
-      "Communes ranked by overall opportunity score (0-100). Higher is better.",
-    descSocialMix:
-      "Communes ranked by social mix score from income and poverty indicators. Higher is better.",
-    descAmenities:
-      "Communes ranked by amenities score from nearby public facilities. Higher is better.",
-    descPricePerSqm:
-      "Communes ranked by median sale price per m² (houses and apartments). Each sale uses total price divided by total dwelling surface (10 m² min). Communes with fewer than 5 sales in the month are excluded.",
+    descComposite: "Communes ranked with the recommended settings: price 50%, social mix 25%, amenities 15%, safety 10%.",
+    descSocialMix: "Communes ranked by diversity of socio-professional categories, regardless of income.",
+    descAmenities: "Communes ranked by number of facilities per 1,000 inhabitants.",
+    descPricePerSqm: "Communes ranked by median price per m² (houses and apartments) over the last 12 months. Communes with fewer than 5 sales are excluded.",
     columnComposite: "Overall score",
     columnSocialMix: "Social mix score",
     columnAmenities: "Amenities score",
+    metricSafety: "Safety",
+    titleSafety: "Safety",
+    descSafety: "Communes ranked from the least to the most affected by recorded crime.",
+    columnSafety: "Safety score",
     columnPricePerSqm: "Median €/m²",
     perPage: "Per page",
     perPageSrOnly: "Rows per page",
@@ -332,10 +374,8 @@ export const en = {
     termLabel: "Loan term (years)",
     propertyTypeLabel: "Preferred property type",
     propertyAny: "Any",
+    surfaceLabel: "Wanted surface (m²)",
     weightsLabel: "What matters most to you?",
-    weightPrice: "Affordability",
-    weightSocial: "Social mix",
-    weightQuality: "Quality of life",
     skip: "Skip for now",
     save: "Save preferences",
     saving: "Saving…",
@@ -355,7 +395,7 @@ export const en = {
     mountain: "Mountains",
     metropolis: "Major cities",
     student: "Student cities",
-    overseas: "Overseas (DROM-COM)",
+    overseas: "Overseas",
   },
   tour: {
     start: "Guided tour",
@@ -378,7 +418,7 @@ export const en = {
     mapBody: "Click a department, then a commune on the map to explore it.",
     rankingTitle: "Ranking",
     rankingBody:
-      "Compare communes side by side and sort them by opportunity score.",
+      "Set your budget, adjust your priorities, and compare communes.",
   },
   propertyType: {
     Appartement: "Apartment",

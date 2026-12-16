@@ -61,7 +61,7 @@ Tests : `./scripts/test.sh`.
 
 ### Composite score
 
-- `GET /stats/opportunity-score?code_commune=75056&from=2020-01-01&to=2024-12-31`
+- `GET /stats/opportunity-score?code_commune=75112&w_price=50&w_social=25&w_equipment=15&w_safety=10`
 
 ## Swagger / OpenAPI
 

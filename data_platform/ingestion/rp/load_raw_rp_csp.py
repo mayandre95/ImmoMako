@@ -18,9 +18,9 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import logging
 import os
 import re
-import sys
 import zipfile
 import urllib.request
 from pathlib import Path
@@ -28,6 +28,8 @@ from typing import Iterable
 
 import psycopg
 from dotenv import load_dotenv
+
+log = logging.getLogger("load_raw_rp_csp")
 
 # Source column name -> raw_rp_csp column.
 FIELD_MAP = {
@@ -185,12 +187,16 @@ def load_rows(
             cur.executemany(INSERT_SQL, buffer)
             total += len(buffer)
 
+    if total == 0:
+        # Raising rolls back the pending delete, so an empty file never wipes the table.
+        raise ValueError("no rows to load, existing data kept")
     conn.commit()
     return total
 
 
 def main() -> int:
     load_dotenv()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description="Load INSEE RP CSP into raw_rp_csp")
     parser.add_argument("--database-url", default=os.environ.get("DATABASE_URL"))
     parser.add_argument("--file", type=Path, help="Local ZIP or CSV path")
@@ -217,10 +223,10 @@ def main() -> int:
     args = parser.parse_args()
 
     if not args.database_url:
-        print("Missing DATABASE_URL or --database-url", file=sys.stderr)
+        log.error("Missing DATABASE_URL or --database-url")
         return 1
     if not args.file and not args.url:
-        print("Provide --file or --url (or set RP_CSP_URL)", file=sys.stderr)
+        log.error("Provide --file or --url (or set RP_CSP_URL)")
         return 1
 
     handle = None
@@ -233,16 +239,15 @@ def main() -> int:
             ensure_schema(conn, args.schema_file)
             if args.truncate:
                 conn.execute("TRUNCATE TABLE raw_rp_csp RESTART IDENTITY")
-                conn.commit()
             inserted = load_rows(
                 conn, label, millesime, reader, args.max_rows, args.batch_size
             )
         millesime_str = millesime if millesime is not None else "unknown"
-        print(
+        log.info(
             f"Loaded {inserted} rows into raw_rp_csp from {label} (millesime={millesime_str})"
         )
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
+    except Exception:
+        log.exception("Load failed, transaction rolled back")
         return 1
     finally:
         if handle is not None:

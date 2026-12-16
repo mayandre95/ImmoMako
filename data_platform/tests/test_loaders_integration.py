@@ -32,7 +32,7 @@ class TestDvfIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert f"Loaded {self.EXPECTED_ROWS} rows" in result.stdout
+        assert f"Loaded {self.EXPECTED_ROWS} rows" in result.stderr
         assert table_count(db_conn, "raw_dvf_transaction") == self.EXPECTED_ROWS
 
     def test_load_is_idempotent_with_truncate(self, loader_db: str, db_conn):
@@ -84,7 +84,7 @@ class TestCogIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert "raw_insee_cog_commune" in result.stdout
+        assert "raw_insee_cog_commune" in result.stderr
         assert table_count(db_conn, "raw_insee_cog_commune") == 26
 
     def test_load_departement_fixture(self, loader_db: str, db_conn):
@@ -98,7 +98,7 @@ class TestCogIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert "raw_insee_cog_departement" in result.stdout
+        assert "raw_insee_cog_departement" in result.stderr
         assert table_count(db_conn, "raw_insee_cog_departement") == 14
 
     def test_load_region_fixture(self, loader_db: str, db_conn):
@@ -112,7 +112,7 @@ class TestCogIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert "raw_insee_cog_region" in result.stdout
+        assert "raw_insee_cog_region" in result.stderr
         assert table_count(db_conn, "raw_insee_cog_region") == 12
 
     def test_millesime_from_filename(self, loader_db: str, db_conn, tmp_path: Path):
@@ -211,8 +211,8 @@ class TestFilosofiIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert "kind=commune" in result.stdout
-        assert "millesime=2021" in result.stdout
+        assert "kind=commune" in result.stderr
+        assert "millesime=2021" in result.stderr
         assert table_count(db_conn, "raw_filosofi") == self.COMMUNE_ROWS
 
     def test_truncate_scoped_by_millesime_and_kind(self, loader_db: str, db_conn):
@@ -232,7 +232,7 @@ class TestFilosofiIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert "kind=iris" in result.stdout
+        assert "kind=iris" in result.stderr
         assert table_count(db_conn, "raw_filosofi") == self.IRIS_ROWS
         row = db_conn.execute(
             "SELECT codgeo, kind FROM raw_filosofi WHERE kind = 'iris' LIMIT 1"
@@ -272,8 +272,8 @@ class TestFilosofiIntegration:
             ],
         )
         assert result.returncode == 0, result.stderr
-        assert "format=v2" in result.stdout
-        assert "millesime=2023" in result.stdout
+        assert "format=v2" in result.stderr
+        assert "millesime=2023" in result.stderr
         assert table_count(db_conn, "raw_filosofi") == 2
         row = db_conn.execute(
             "SELECT med, tp60, millesime FROM raw_filosofi WHERE codgeo = %s",
@@ -318,3 +318,49 @@ class TestFilosofiIntegration:
         assert len(row) == 2
         assert row[0][0] == 2021
         assert row[1][0] == 2023
+
+
+class TestFailedReloadKeepsData:
+    """A reload that fails must leave the previous data untouched."""
+
+    LOADERS = [
+        ("dvf/load_raw_dvf.py", "dvf_sample.csv", "raw_dvf_transaction"),
+        ("insee/load_raw_cog.py", "cog_commune_sample.csv", "raw_insee_cog_commune"),
+        ("bpe/load_raw_bpe.py", "bpe_sample.csv", "raw_bpe_equipement"),
+        ("filosofi/load_raw_filosofi.py", "filosofi_sample.csv", "raw_filosofi"),
+        ("fiscalite/load_raw_taxe_fonciere.py", "taxe_fonciere_sample.csv", "raw_taxe_fonciere"),
+        ("rates/load_raw_rates.py", "rates_sample.csv", "raw_interest_rate"),
+        ("qpv/load_raw_qpv.py", "qpv_sample.csv", "raw_qpv"),
+        ("rp/load_raw_rp_csp.py", "rp_csp_sample.csv", "raw_rp_csp"),
+        ("securite/load_raw_delinquance.py", "delinquance_sample.csv", "raw_delinquance"),
+        ("laposte/load_raw_codes_postaux.py", "codes_postaux_sample.csv", "raw_code_postal"),
+    ]
+
+    @pytest.mark.parametrize(("loader", "fixture", "table"), LOADERS)
+    @pytest.mark.parametrize("failure", ["interrupted", "empty"])
+    def test_previous_rows_survive(
+        self, loader_db: str, db_conn, tmp_path: Path, loader, fixture, table, failure
+    ):
+        good = FIXTURES / fixture
+        args = ["--file", str(good), "--truncate"]
+        assert run_loader(loader, loader_db, extra_args=args).returncode == 0
+        before = table_count(db_conn, table)
+        db_conn.commit()  # release the read lock so the loader can truncate
+        assert before > 0
+
+        content = good.read_bytes()
+        if failure == "interrupted":
+            # Invalid bytes far enough in the file to fail after the delete and first inserts.
+            content = content + content.split(b"\n", 1)[1] * 400 + b"\xff\xfe\x00broken\n"
+            extra = ["--batch-size", "1000"]
+        else:
+            content = content.split(b"\n", 1)[0] + b"\n"
+            extra = []
+        bad = tmp_path / fixture
+        bad.write_bytes(content)
+
+        result = run_loader(
+            loader, loader_db, extra_args=["--file", str(bad), "--truncate", *extra]
+        )
+        assert result.returncode == 1, result.stderr
+        assert table_count(db_conn, table) == before

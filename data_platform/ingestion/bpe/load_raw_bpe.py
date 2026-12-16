@@ -25,9 +25,9 @@ import argparse
 import csv
 import gzip
 import io
+import logging
 import os
 import re
-import sys
 import zipfile
 import urllib.request
 from pathlib import Path
@@ -35,6 +35,8 @@ from typing import Iterable
 
 import psycopg
 from dotenv import load_dotenv
+
+log = logging.getLogger("load_raw_bpe")
 
 EXPECTED_FIELDS = ["AN", "DCIRIS", "DEP", "REG", "TYPEQU", "LAMBERT_X", "LAMBERT_Y", "QUALITE_XY"]
 
@@ -196,12 +198,16 @@ def load_rows(
             cur.executemany(INSERT_SQL, buffer)
             total += len(buffer)
 
+    if total == 0:
+        # Raising rolls back the pending delete, so an empty file never wipes the table.
+        raise ValueError("no rows to load, existing data kept")
     conn.commit()
     return total
 
 
 def main() -> int:
     load_dotenv()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description="Load INSEE BPE CSV into raw_bpe_equipement")
     parser.add_argument("--database-url", default=os.environ.get("DATABASE_URL"))
     parser.add_argument("--file", type=Path, help="Local CSV, CSV.gz or ZIP path")
@@ -226,10 +232,10 @@ def main() -> int:
     args = parser.parse_args()
 
     if not args.database_url:
-        print("Missing DATABASE_URL or --database-url", file=sys.stderr)
+        log.error("Missing DATABASE_URL or --database-url")
         return 1
     if not args.file and not args.url:
-        print("Provide --file or --url (or set BPE_URL)", file=sys.stderr)
+        log.error("Provide --file or --url (or set BPE_URL)")
         return 1
 
     typequ_filter = (
@@ -249,7 +255,6 @@ def main() -> int:
             ensure_schema(conn, args.schema_file)
             if args.truncate:
                 conn.execute("TRUNCATE TABLE raw_bpe_equipement RESTART IDENTITY")
-                conn.commit()
             inserted = load_rows(
                 conn, label, millesime, reader,
                 args.max_rows, args.batch_size, typequ_filter,
@@ -257,12 +262,12 @@ def main() -> int:
 
         millesime_str = millesime if millesime is not None else "unknown"
         filter_str = f", typequ_filter={typequ_filter}" if typequ_filter else ""
-        print(
+        log.info(
             f"Loaded {inserted} rows into raw_bpe_equipement from {label} "
             f"(millesime={millesime_str}{filter_str})"
         )
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
+    except Exception:
+        log.exception("Load failed, transaction rolled back")
         return 1
     finally:
         if handle is not None:

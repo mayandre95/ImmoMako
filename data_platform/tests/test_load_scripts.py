@@ -13,6 +13,12 @@ LOAD_SCRIPTS = [
     "load_cog.sh",
     "load_bpe.sh",
     "load_filosofi.sh",
+    "load_rates.sh",
+    "load_taxe_fonciere.sh",
+    "load_qpv.sh",
+    "load_rp_csp.sh",
+    "load_delinquance.sh",
+    "load_codes_postaux.sh",
 ]
 
 

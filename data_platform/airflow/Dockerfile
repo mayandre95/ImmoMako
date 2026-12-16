@@ -16,12 +16,12 @@ RUN apt-get update \
 USER airflow
 
 # Loader runtime deps (kept in sync with data_platform/requirements.txt).
-RUN pip install --no-cache-dir "psycopg[binary]>=3.1.0" "python-dotenv>=1.0.0"
+RUN pip install --no-cache-dir "psycopg[binary]~=3.2.0" "python-dotenv~=1.0"
 
 # dbt in its own venv so its dependency pins never fight Airflow's.
 RUN python -m venv /home/airflow/dbt-venv \
     && /home/airflow/dbt-venv/bin/pip install --no-cache-dir \
-        "dbt-core>=1.7,<2" "dbt-postgres>=1.7.0,<2"
+        "dbt-core~=1.10.5" "dbt-postgres~=1.9.0"
 
 # Expose ONLY the dbt binary on PATH (via .local/bin, already on PATH) so
 # scripts/dbt.sh finds `dbt` while `python3` stays the Airflow interpreter that

@@ -23,14 +23,16 @@ import argparse
 import csv
 import gzip
 import io
+import logging
 import os
-import sys
 import urllib.request
 from pathlib import Path
 from typing import BinaryIO, Iterable, TextIO
 
 import psycopg
 from dotenv import load_dotenv
+
+log = logging.getLogger("load_raw_rates")
 
 INSERT_SQL = """
 INSERT INTO raw_interest_rate (
@@ -146,12 +148,16 @@ def load_rows(
             cur.executemany(INSERT_SQL, buffer)
             total += len(buffer)
 
+    if total == 0:
+        # Raising rolls back the pending delete, so an empty file never wipes the table.
+        raise ValueError("no rows to load, existing data kept")
     conn.commit()
     return total, series_seen
 
 
 def main() -> int:
     load_dotenv()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description="Load monthly interest rates into raw_interest_rate")
     parser.add_argument("--database-url", default=os.environ.get("DATABASE_URL"))
     parser.add_argument("--file", type=Path, help="Local CSV or CSV.gz path")
@@ -181,10 +187,10 @@ def main() -> int:
     args = parser.parse_args()
 
     if not args.database_url:
-        print("Missing DATABASE_URL or --database-url", file=sys.stderr)
+        log.error("Missing DATABASE_URL or --database-url")
         return 1
     if not args.file and not args.url:
-        print("Provide --file or --url (or set RATES_CSV_URL)", file=sys.stderr)
+        log.error("Provide --file or --url (or set RATES_CSV_URL)")
         return 1
 
     text_io: TextIO | None = None
@@ -202,14 +208,13 @@ def main() -> int:
                 }
                 for key in series_keys:
                     conn.execute("DELETE FROM raw_interest_rate WHERE series_key = %s", (key,))
-                conn.commit()
             inserted, series_seen = load_rows(
                 conn, label, args.indicator, rows, args.max_rows, args.batch_size
             )
         series_str = ",".join(sorted(series_seen)) or "unknown"
-        print(f"Loaded {inserted} rows into raw_interest_rate from {label} (series={series_str})")
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
+        log.info(f"Loaded {inserted} rows into raw_interest_rate from {label} (series={series_str})")
+    except Exception:
+        log.exception("Load failed, transaction rolled back")
         return 1
     finally:
         if text_io is not None:

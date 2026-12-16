@@ -1,5 +1,5 @@
 import { Controller, Get, NotFoundException, Param, Query } from '@nestjs/common';
-import { ApiNotFoundResponse, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
 import { LocationsService } from './locations.service';
@@ -34,6 +34,7 @@ export class LocationsController {
   constructor(private readonly locations: LocationsService) {}
 
   @Get('regions')
+  @ApiOperation({ summary: 'List regions' })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 50 } })
   @ApiOkResponse({
     schema: {
@@ -62,6 +63,7 @@ export class LocationsController {
   }
 
   @Get('regions/:codeRegion')
+  @ApiOperation({ summary: 'One region' })
   @ApiOkResponse({
     schema: {
       type: 'object',
@@ -83,6 +85,7 @@ export class LocationsController {
   }
 
   @Get('departments')
+  @ApiOperation({ summary: 'List departments' })
   @ApiQuery({ name: 'code_region', required: false })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 200 } })
   @ApiOkResponse({
@@ -117,6 +120,7 @@ export class LocationsController {
   }
 
   @Get('departments/:codeDepartement/communes')
+  @ApiOperation({ summary: 'Communes of a department, ranked or not' })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
   @ApiOkResponse({ schema: { type: 'array', items: departmentCommuneSchema } })
@@ -139,6 +143,7 @@ export class LocationsController {
   }
 
   @Get('departments/:codeDepartement')
+  @ApiOperation({ summary: 'One department' })
   @ApiOkResponse({
     schema: {
       type: 'object',
@@ -161,6 +166,7 @@ export class LocationsController {
   }
 
   @Get()
+  @ApiOperation({ summary: 'Search communes' })
   @ApiQuery({ name: 'q', required: false, description: 'Search by commune name, postal code, or INSEE code prefix.' })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 20 } })
   @ApiOkResponse({ schema: { type: 'array', items: locationSchema } })
@@ -176,6 +182,7 @@ export class LocationsController {
   }
 
   @Get(':codeCommune')
+  @ApiOperation({ summary: 'One commune' })
   @ApiOkResponse({ schema: locationSchema })
   @ApiNotFoundResponse({ description: 'Unknown commune code' })
   async getByCodeCommune(@Param('codeCommune') codeCommune: string) {

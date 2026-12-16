@@ -1,9 +1,10 @@
 import { NestFactory } from '@nestjs/core';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import type { NextFunction, Request, Response } from 'express';
 import { AppModule } from './app.module';
 import { assertJwtSecret } from './lib/jwt-secret';
+import { createOpenApiDocument } from './lib/openapi';
 
 async function bootstrap() {
   assertJwtSecret();
@@ -19,13 +20,7 @@ async function bootstrap() {
     credentials: true,
   });
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('ImmoMako API')
-    .setDescription('API on top of dbt marts from data_platform.')
-    .setVersion('1.0.0')
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('docs', app, document);
+  SwaggerModule.setup('docs', app, createOpenApiDocument(app));
 
   await app.listen(process.env.PORT ?? 3001);
 }

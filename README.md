@@ -8,23 +8,23 @@ ImmoMako croise des données publiques françaises (ventes immobilières, revenu
 équipements, sécurité) au niveau de la commune, et les expose dans une application cartographique.
 La chaîne est complète : ingestion, modélisation, tests, orchestration, API et interface.
 
-**Technologies** : Python, SQL, dbt, PostgreSQL/PostGIS, Airflow, Docker, GitHub Actions, NestJS, Next.js.
+**Technologies** : Python, SQL, dbt, PostgreSQL, Airflow, Docker, GitHub Actions, NestJS, Next.js.
 
-![Classement des communes selon le budget et les priorités](docs/images/classement.png)
+![Démonstration : budget, priorités, classement, carte et fiche d'une commune](docs/images/demo.gif)
 
 ## Résultats
 
 Chargement national, ventes de 2021 à 2025 :
 
 - 20,4 millions de lignes DVF, pour 34 920 communes ;
-- 19 062 communes classées. La plupart des autres ont moins de 5 ventes sur un an ;
+- 19 083 communes classées. La plupart des autres ont moins de 5 ventes sur un an ;
 - la note avantage les petites communes, moins chères et moins exposées à la délinquance :
 
 | Type de commune (INSEE) | Communes classées | Note médiane | Prix médian au m² |
 |---|---|---|---|
-| Urbain dense | 713 | 21,5 / 100 | 3 201 € |
-| Densité intermédiaire | 3 150 | 34,6 / 100 | 2 242 € |
-| Rural | 15 199 | 54,2 / 100 | 1 329 € |
+| Urbain dense | 713 | 22,5 / 100 | 3 245 € |
+| Densité intermédiaire | 3 150 | 35,9 / 100 | 2 410 € |
+| Rural | 15 220 | 53,6 / 100 | 1 649 € |
 
 C'est pourquoi le classement se filtre par type de commune. Parmi les villes denses de plus de
 20 000 habitants, les mieux notées avec les réglages conseillés sont Montbéliard, Saint-Étienne,
@@ -32,7 +32,9 @@ Belfort, Roanne et Perpignan. Toulouse dépasse seulement 4 % des communes de Fr
 communes denses.
 
 <details>
-<summary>Voir la fiche d'une commune</summary>
+<summary>Voir le classement et la fiche d'une commune</summary>
+
+![Classement des communes selon le budget et les priorités](docs/images/classement.png)
 
 ![Fiche de Toulouse : ventes, indicateurs sociaux et services](docs/images/fiche-commune.png)
 
@@ -51,7 +53,7 @@ flowchart LR
 | Dossier | Rôle |
 |---|---|
 | [`data_platform/`](data_platform/) | Ingestion Python, modèles dbt, DAGs Airflow, warehouse PostgreSQL |
-| [`backend/`](backend/) | API NestJS qui sert les marts (Swagger sur `/docs`) |
+| [`backend/`](backend/) | API NestJS qui sert les marts |
 | [`frontend/`](frontend/) | Application Next.js (carte, classement, tableaux de bord) |
 | [`docs/`](docs/) | Flux de données, orchestration, indicateurs, déploiement |
 
@@ -60,8 +62,15 @@ Quelques choix techniques :
 - **Chargements sûrs** : chaque source est remplacée dans une seule transaction. Si un téléchargement
   échoue, les anciennes données restent en place.
 - **Volume** : les ventes sont chargées avec `COPY`, toutes les années dans la même transaction.
-- **Qualité** : 116 tests dbt et 109 tests Python, sur une base séparée.
+- **Qualité** : 116 tests de données et 2 tests unitaires dbt, 109 tests Python, sur une base séparée.
 - **Intégration continue** : données, imports Airflow, API et application sont testés à chaque push sur `main`.
+
+**[Documentation des données](https://mayandre95.github.io/ImmoMako/)** : description, tests et code SQL de
+chaque table, générés par dbt. Le bouton en bas à droite affiche le trajet des données, de la source à
+l'application. En local : `make docs`.
+
+**[Documentation de l'API](https://mayandre95.github.io/ImmoMako/api/)** : routes, paramètres et réponses, avec
+Swagger. Pour essayer les routes, lancer `make app` puis ouvrir <http://localhost:3001/docs>.
 
 ## Sources de données
 
@@ -119,6 +128,15 @@ kinésithérapeutes :
 La méthode retenue mesure la variété des services proches. Elle ne dit pas s'il est facile d'obtenir un
 rendez-vous : la fiche affiche donc aussi l'accès aux généralistes calculé par la DREES, hors score. Un
 test dbt vérifie que chaque cabinet n'est compté qu'une fois.
+
+### Une erreur corrigée : le prix au m² des maisons
+
+Dans DVF, une ligne n'est pas une vente. Le prix total est répété sur chaque ligne, et une maison est
+répétée pour chaque usage de son terrain. Une maison de 110 m² vendue 170 000 €, avec jardin et cour,
+comptait ainsi pour 220 m² : 773 € du m² au lieu de 1 545 €.
+
+17 % des ventes de maisons étaient concernées. La correction fait passer le prix médian des communes
+rurales de 1 329 à 1 649 € du m². Un test unitaire dbt reprend ce cas et celui d'un immeuble vendu en une fois.
 
 ### Couverture et limites
 

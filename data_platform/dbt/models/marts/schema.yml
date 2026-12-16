@@ -5,24 +5,32 @@ models:
     description: Commune-level location dimension (COG primary, DVF fallback).
     columns:
       - name: location_id
+        description: Key of the commune, hashed from code_commune.
         tests:
           - not_null
           - unique
       - name: code_commune
+        description: INSEE commune code (not the postal code).
         tests:
           - not_null
           - unique
       - name: code_postal
         description: Most frequent DVF postal code per commune (nullable when absent in source).
+      - name: type_commune
+        description: "INSEE type: COM for a commune, ARM for an arrondissement of Paris, Lyon or Marseille."
+      - name: code_commune_parent
+        description: City that an arrondissement belongs to.
 
   - name: dim_departement
     description: Département dimension from INSEE COG.
     columns:
       - name: departement_id
+        description: Key of the département.
         tests:
           - not_null
           - unique
       - name: code_departement
+        description: INSEE département code.
         tests:
           - not_null
           - unique
@@ -31,10 +39,12 @@ models:
     description: Région dimension from INSEE COG.
     columns:
       - name: region_id
+        description: Key of the région.
         tests:
           - not_null
           - unique
       - name: code_region
+        description: INSEE région code.
         tests:
           - not_null
           - unique
@@ -43,42 +53,92 @@ models:
     description: DVF-derived transaction lines (see model SQL grain comment).
     columns:
       - name: transaction_id
+        description: Key of the DVF file line. One sale can have several lines.
         tests:
           - not_null
           - unique
       - name: location_id
+        description: Commune of the sale, key of dim_location.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_location')
                 field: location_id
+      - name: date_mutation
+        description: Date of the sale.
+      - name: valeur_fonciere
+        description: Total price of the whole sale in euros, repeated on each of its lines. Never sum it.
+      - name: surface_reelle_bati
+        description: Built surface of this line, in square metres.
+      - name: price_per_sqm_built
+        description: Price per square metre of the whole sale, from dvf_mutation_price. Houses and flats only.
+      - name: type_local
+        description: Type of property (Maison, Appartement, Dépendance...).
 
   - name: fact_equipment
     description: BPE-derived equipment lines (one row per équipement).
     columns:
       - name: equipment_id
+        description: Key of the BPE line.
         tests:
           - not_null
           - unique
       - name: location_id
+        description: Commune of the facility, key of dim_location.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_location')
                 field: location_id
+      - name: equipment_category
+        description: Category of everyday service, from the bpe_daily_service seed.
+      - name: service_key
+        description: Counting unit. Health practices share one key per profession and address.
 
   - name: app_city_housing_summary
     description: Pre-aggregated commune × month DVF metrics for API/UI.
+    columns:
+      - name: code_commune
+        description: INSEE commune code (not the postal code).
+      - name: nom_commune
+        description: Commune name.
+      - name: period_month
+        description: First day of the month.
+      - name: sale_line_count
+        description: Number of sales with a usable price per square metre. One per sale, despite the name.
+      - name: median_valeur_fonciere
+        description: Median total price of the sales, in euros.
+      - name: median_price_per_sqm_built
+        description: Median price per built square metre, in euros.
 
   - name: app_city_social_summary
     description: FiLoSoFi social indicators per commune (latest millésime).
     columns:
       - name: code_commune
+        description: INSEE commune code (not the postal code).
         tests:
           - not_null
           - unique
+      - name: nom_commune
+        description: Commune name.
+      - name: filosofi_millesime
+        description: Year of the INSEE data.
+      - name: median_income_eur
+        description: Median yearly standard of living, in euros per consumption unit.
+      - name: poverty_rate
+        description: Share of people under the poverty line, in percent.
+      - name: inequality_ratio
+        description: Ninth income decile divided by the first (D9/D1).
+      - name: caf_beneficiary_share
+        description: Family benefits as a share of disposable income, in percent. Not a share of people, despite the name.
+      - name: housing_aid_share
+        description: Housing benefits as a share of disposable income, in percent.
+      - name: income_d1_eur
+        description: First decile of the standard of living, in euros.
+      - name: income_d9_eur
+        description: Ninth decile of the standard of living, in euros.
 
   - name: app_city_equipment_summary
     description: >
@@ -86,9 +146,26 @@ models:
       address. Restaurants are counted apart, outside the total.
     columns:
       - name: code_commune
+        description: INSEE commune code (not the postal code).
         tests:
           - not_null
           - unique
+      - name: nom_commune
+        description: Commune name.
+      - name: bpe_millesime
+        description: Year of the BPE data.
+      - name: equipment_total_count
+        description: Education, health, shops, sport and culture. Feeds the facilities criterion.
+      - name: education_count
+        description: Nursery schools to high schools.
+      - name: health_count
+        description: Everyday health services, one per profession and address.
+      - name: commerce_count
+        description: Food shops, newsagents and post offices.
+      - name: sport_culture_count
+        description: Sport and culture facilities.
+      - name: restaurant_count
+        description: Restaurants. Shown, never scored.
     tests:
       - dbt_utils.expression_is_true:
           arguments:
@@ -98,9 +175,16 @@ models:
     description: FiLoSoFi social indicators per IRIS (latest millésime).
     columns:
       - name: code_iris
+        description: INSEE code of the IRIS, a district of a large commune.
         tests:
           - not_null
           - unique
+      - name: code_commune
+        description: INSEE commune code (not the postal code).
+      - name: median_income_eur
+        description: Median yearly standard of living, in euros per consumption unit.
+      - name: poverty_rate
+        description: Share of people under the poverty line, in percent.
 
   - name: app_opportunity_score
     description: >
@@ -109,6 +193,7 @@ models:
       with missing data are listed with the reason but not ranked.
     columns:
       - name: code_commune
+        description: INSEE commune code (not the postal code).
         tests:
           - not_null
           - unique
@@ -154,6 +239,30 @@ models:
           - not_null
       - name: composite_score
         description: Weighted mean of the four criteria with the default weights. NULL when not ranked.
+      - name: nom_commune
+        description: Commune name.
+      - name: period_end
+        description: Date of the latest sale used for prices.
+      - name: median_valeur_fonciere
+        description: Median total price over those 12 months, in euros.
+      - name: price_median_per_sqm
+        description: Median price per built square metre over those 12 months, in euros. Feeds price_score.
+      - name: median_income_eur
+        description: Median yearly standard of living, in euros. Shown, never scored.
+      - name: poverty_rate
+        description: Share of people under the poverty line, in percent. Shown, never scored.
+      - name: population
+        description: Inhabitants, as published with the recorded-crime data.
+      - name: equipment_count
+        description: Everyday services (BPE). NULL for cities counted by arrondissement.
+      - name: price_score
+        description: 0-100 percentile of the price per square metre among ranked communes. Cheaper is higher.
+      - name: social_mix_score
+        description: 0-100 percentile of csp_diversity_index among ranked communes.
+      - name: equipment_score
+        description: 0-100 percentile of equipment_per_1000 among ranked communes.
+      - name: safety_score
+        description: 0-100 percentile of crime_rate_per_1000 among ranked communes. Fewer crimes is higher.
     tests:
       - dbt_utils.expression_is_true:
           arguments:
@@ -178,6 +287,7 @@ models:
     description: Commune INSEE code to postal code lookup (many-to-many).
     columns:
       - name: code_commune
+        description: INSEE commune code (not the postal code).
         tests:
           - not_null
           - relationships:
@@ -185,5 +295,6 @@ models:
                 to: ref('dim_location')
                 field: code_commune
       - name: code_postal
+        description: Postal code. A commune can have several, and a postal code can cover several communes.
         tests:
           - not_null

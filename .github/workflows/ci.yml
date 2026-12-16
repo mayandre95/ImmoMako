@@ -20,6 +20,16 @@ jobs:
           cache: pip
           cache-dependency-path: data_platform/requirements*.txt
       - run: make test
+      - name: Build the documentation site (dbt and API)
+        run: |
+          DBT_TARGET="test" data_platform/scripts/dbt.sh docs generate --static
+          mkdir -p site/api
+          cp data_platform/dbt/target/static_index.html site/index.html
+          cp docs/api/index.html backend/openapi.yaml site/api/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
 
   airflow:
     name: DAG imports
@@ -57,3 +67,22 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Check that openapi.yaml is up to date
+        if: matrix.package == 'backend'
+        run: npm run openapi:export && git diff --exit-code openapi.yaml
+
+  # Needs Settings > Pages > Source: GitHub Actions.
+  publish-docs:
+    name: Publish documentation
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [data-platform, airflow, app]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -7,7 +7,17 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBadRequestResponse,
+  ApiBody,
+  ApiConflictResponse,
+  ApiCookieAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
 import type { Response } from 'express';
 import { z } from 'zod';
 import { AUTH_COOKIE_NAME } from '../../lib/auth-token';
@@ -53,6 +63,78 @@ const preferencesSchema = z.object({
   }),
 });
 
+// OpenAPI version of the schemas above.
+const locale = { type: 'string', enum: ['en', 'fr'] };
+const theme = { type: 'string', enum: ['light', 'dark'] };
+const weight = { type: 'number', minimum: 0, maximum: 1 };
+
+const registerBody = {
+  type: 'object',
+  properties: {
+    email: { type: 'string', format: 'email' },
+    password: { type: 'string', format: 'password', minLength: 8 },
+    display_name: { type: 'string', maxLength: 80 },
+    locale,
+    theme,
+  },
+  required: ['email', 'password'],
+};
+
+const loginBody = {
+  type: 'object',
+  properties: {
+    email: { type: 'string', format: 'email' },
+    password: { type: 'string', format: 'password' },
+  },
+  required: ['email', 'password'],
+};
+
+const settingsBody = {
+  type: 'object',
+  description: 'At least one setting is required.',
+  properties: { locale, theme },
+};
+
+const preferencesBody = {
+  type: 'object',
+  properties: {
+    incomeMonthlyEur: { type: 'number', nullable: true, minimum: 0 },
+    downPaymentEur: { type: 'number', nullable: true, minimum: 0 },
+    maxDti: { type: 'number', minimum: 0.05, maximum: 0.6, description: 'Maximum debt-to-income ratio.' },
+    termYears: { type: 'integer', minimum: 5, maximum: 35 },
+    propertyType: { type: 'string', enum: ['', 'Appartement', 'Maison'] },
+    surfaceM2: { type: 'number', minimum: 9, maximum: 1000 },
+    weights: {
+      type: 'object',
+      properties: { price: weight, social: weight, equipment: weight, safety: weight },
+      required: ['price', 'social', 'equipment', 'safety'],
+    },
+  },
+  required: [
+    'incomeMonthlyEur',
+    'downPaymentEur',
+    'maxDti',
+    'termYears',
+    'propertyType',
+    'surfaceM2',
+    'weights',
+  ],
+};
+
+const userSchema = {
+  type: 'object',
+  properties: {
+    id: { type: 'string' },
+    email: { type: 'string' },
+    displayName: { type: 'string' },
+    locale,
+    theme,
+    preferences: { ...preferencesBody, nullable: true },
+    onboarded: { type: 'boolean' },
+  },
+  required: ['id', 'email', 'displayName', 'locale', 'theme', 'preferences', 'onboarded'],
+};
+
 function setAuthCookie(res: Response, token: string): void {
   const secure = process.env.COOKIE_SECURE === 'true';
   res.cookie(AUTH_COOKIE_NAME, token, {
@@ -74,19 +156,11 @@ export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
   @Post('register')
-  @ApiOkResponse({
-    schema: {
-      type: 'object',
-      properties: {
-        id: { type: 'string' },
-        email: { type: 'string' },
-        displayName: { type: 'string' },
-        locale: { type: 'string', enum: ['en', 'fr'] },
-        theme: { type: 'string', enum: ['light', 'dark'] },
-      },
-      required: ['id', 'email', 'displayName', 'locale', 'theme'],
-    },
-  })
+  @ApiOperation({ summary: 'Create an account and sign in' })
+  @ApiBody({ schema: registerBody })
+  @ApiCreatedResponse({ description: 'Also sets the session cookie.', schema: userSchema })
+  @ApiBadRequestResponse({ description: 'Invalid request body' })
+  @ApiConflictResponse({ description: 'Email already registered' })
   async register(@Body() body: unknown, @Res({ passthrough: true }) res: Response) {
     const input = parseBody(registerSchema, body);
     const { user, token } = await this.auth.register({
@@ -101,6 +175,11 @@ export class AuthController {
   }
 
   @Post('login')
+  @ApiOperation({ summary: 'Sign in' })
+  @ApiBody({ schema: loginBody })
+  @ApiCreatedResponse({ description: 'Also sets the session cookie.', schema: userSchema })
+  @ApiBadRequestResponse({ description: 'Invalid request body' })
+  @ApiUnauthorizedResponse({ description: 'Invalid email or password' })
   async login(@Body() body: unknown, @Res({ passthrough: true }) res: Response) {
     const input = parseBody(loginSchema, body);
     const { user, token } = await this.auth.login({
@@ -112,7 +191,9 @@ export class AuthController {
   }
 
   @Post('logout')
-  @ApiOkResponse({
+  @ApiOperation({ summary: 'Sign out' })
+  @ApiCreatedResponse({
+    description: 'Also clears the session cookie.',
     schema: { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] },
   })
   logout(@Res({ passthrough: true }) res: Response) {
@@ -121,13 +202,23 @@ export class AuthController {
   }
 
   @Get('me')
+  @ApiOperation({ summary: 'Signed-in user' })
   @UseGuards(AuthGuard)
+  @ApiCookieAuth()
+  @ApiOkResponse({ schema: userSchema })
+  @ApiUnauthorizedResponse({ description: 'Not authenticated' })
   async me(@CurrentUser() user: PublicUser) {
     return user;
   }
 
   @Patch('me/settings')
+  @ApiOperation({ summary: 'Change language or theme' })
   @UseGuards(AuthGuard)
+  @ApiBody({ schema: settingsBody })
+  @ApiCookieAuth()
+  @ApiOkResponse({ schema: userSchema })
+  @ApiUnauthorizedResponse({ description: 'Not authenticated' })
+  @ApiBadRequestResponse({ description: 'Invalid request body' })
   async updateSettings(
     @CurrentUser() user: { id: string },
     @Body() body: unknown,
@@ -140,7 +231,13 @@ export class AuthController {
   }
 
   @Patch('me/preferences')
+  @ApiOperation({ summary: 'Save budget and priorities' })
   @UseGuards(AuthGuard)
+  @ApiBody({ schema: preferencesBody })
+  @ApiCookieAuth()
+  @ApiOkResponse({ schema: userSchema })
+  @ApiUnauthorizedResponse({ description: 'Not authenticated' })
+  @ApiBadRequestResponse({ description: 'Invalid request body' })
   async updatePreferences(
     @CurrentUser() user: { id: string },
     @Body() body: unknown,

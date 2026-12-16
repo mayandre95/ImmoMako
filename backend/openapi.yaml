@@ -19,6 +19,7 @@ paths:
                 required:
                   - name
                   - status
+      summary: Name and status of the API
       tags:
         - meta
   /health:
@@ -46,6 +47,7 @@ paths:
                 required:
                   - status
                   - postgres
+      summary: Check the API and its database
       tags:
         - health
   /locations/regions:
@@ -84,7 +86,8 @@ paths:
                   required:
                     - region_id
                     - code_region
-      tags: &a1
+      summary: List regions
+      tags:
         - locations
   /locations/regions/{codeRegion}:
     get:
@@ -121,7 +124,9 @@ paths:
                   - code_region
         "404":
           description: Unknown region code
-      tags: *a1
+      summary: One region
+      tags:
+        - locations
   /locations/departments:
     get:
       operationId: LocationsController_listDepartments
@@ -165,7 +170,9 @@ paths:
                   required:
                     - departement_id
                     - code_departement
-      tags: *a1
+      summary: List departments
+      tags:
+        - locations
   /locations/departments/{codeDepartement}/communes:
     get:
       operationId: LocationsController_communesByDepartement
@@ -228,7 +235,9 @@ paths:
                   required:
                     - location_id
                     - code_commune
-      tags: *a1
+      summary: Communes of a department, ranked or not
+      tags:
+        - locations
   /locations/departments/{codeDepartement}:
     get:
       operationId: LocationsController_getDepartment
@@ -267,7 +276,9 @@ paths:
                   - code_departement
         "404":
           description: Unknown department code
-      tags: *a1
+      summary: One department
+      tags:
+        - locations
   /locations:
     get:
       operationId: LocationsController_search
@@ -321,7 +332,9 @@ paths:
                   required:
                     - location_id
                     - code_commune
-      tags: *a1
+      summary: Search communes
+      tags:
+        - locations
   /locations/{codeCommune}:
     get:
       operationId: LocationsController_getByCodeCommune
@@ -369,7 +382,9 @@ paths:
                   - code_commune
         "404":
           description: Unknown commune code
-      tags: *a1
+      summary: One commune
+      tags:
+        - locations
   /transactions/{transactionId}:
     get:
       operationId: TransactionsController_getById
@@ -384,7 +399,7 @@ paths:
           in: query
           schema:
             type: boolean
-            default: true
+            default: false
       responses:
         "200":
           description: ""
@@ -448,7 +463,8 @@ paths:
                   - ingested_at
         "404":
           description: Unknown transaction_id
-      tags: &a2
+      summary: One line of a sale
+      tags:
         - transactions
   /transactions:
     get:
@@ -459,7 +475,7 @@ paths:
           in: query
           schema:
             type: boolean
-            default: true
+            default: false
         - name: offset
           required: false
           in: query
@@ -557,7 +573,9 @@ paths:
                     - transaction_id
                     - location_id
                     - ingested_at
-      tags: *a2
+      summary: List sale lines
+      tags:
+        - transactions
   /stats/transaction-summary:
     get:
       operationId: StatsController_transactionSummary
@@ -612,7 +630,8 @@ paths:
                     nullable: true
                 required:
                   - transaction_count
-      tags: &a3
+      summary: Number of sales and median prices over a period
+      tags:
         - stats
   /stats/city-housing-summary:
     get:
@@ -672,7 +691,9 @@ paths:
                     - code_commune
                     - period_month
                     - sale_line_count
-      tags: *a3
+      summary: Monthly prices by commune
+      tags:
+        - stats
   /stats/city-equipment-summary:
     get:
       operationId: StatsController_cityEquipmentSummary
@@ -727,7 +748,9 @@ paths:
                   required:
                     - code_commune
                     - equipment_total_count
-      tags: *a3
+      summary: Everyday services by commune
+      tags:
+        - stats
   /stats/city-social-summary:
     get:
       operationId: StatsController_citySocialSummary
@@ -797,7 +820,9 @@ paths:
                       nullable: true
                   required:
                     - code_commune
-      tags: *a3
+      summary: Income and poverty by commune
+      tags:
+        - stats
   /stats/city-social-summary/count:
     get:
       operationId: StatsController_citySocialSummaryCount
@@ -825,7 +850,9 @@ paths:
                     type: integer
                 required:
                   - count
-      tags: *a3
+      summary: Number of communes with income data
+      tags:
+        - stats
   /stats/iris-social-summary:
     get:
       operationId: StatsController_irisSocialSummary
@@ -884,7 +911,9 @@ paths:
                   required:
                     - code_iris
                     - code_commune
-      tags: *a3
+      summary: Income and poverty by district (IRIS)
+      tags:
+        - stats
   /stats/opportunity-score:
     get:
       operationId: StatsController_opportunityScore
@@ -994,7 +1023,9 @@ paths:
                     - sale_count
                     - is_ranked
                     - missing_data
-      tags: *a3
+      summary: Scores and indicators by commune, with default weights
+      tags:
+        - stats
   /stats/commune-ranking/count:
     get:
       operationId: StatsController_communeRankingCount
@@ -1044,7 +1075,9 @@ paths:
                     type: integer
                 required:
                   - count
-      tags: *a3
+      summary: Number of communes in a ranking
+      tags:
+        - stats
   /stats/commune-ranking:
     get:
       operationId: StatsController_communeRanking
@@ -1141,7 +1174,9 @@ paths:
                       nullable: true
                   required:
                     - code_commune
-      tags: *a3
+      summary: Rank communes by metric, budget and own weights
+      tags:
+        - stats
   /stats/commune-position:
     get:
       operationId: StatsController_communePosition
@@ -1201,7 +1236,9 @@ paths:
                   required:
                     - national_count
                     - peer_count
-      tags: *a3
+      summary: Compare a commune with France and with similar communes
+      tags:
+        - stats
   /stats/sales-period:
     get:
       operationId: StatsController_salesPeriod
@@ -1222,7 +1259,9 @@ paths:
                     type: string
                     nullable: true
                     format: date
-      tags: *a3
+      summary: First and last sale dates
+      tags:
+        - stats
   /equipment:
     get:
       operationId: EquipmentController_list
@@ -1248,7 +1287,7 @@ paths:
         - name: equipment_category
           required: false
           in: query
-          description: education | health | commerce | sport | other
+          description: education | health | commerce | sport_culture | restaurant | other
           schema: {}
         - name: code_departement
           required: false
@@ -1307,6 +1346,7 @@ paths:
                     - location_id
                     - code_commune
                     - ingested_at
+      summary: List facilities
       tags:
         - equipment
   /map/transactions:
@@ -1370,11 +1410,293 @@ paths:
                     - transaction_id
                     - longitude
                     - latitude
+      summary: Sales inside a map area
       tags:
         - map
   /auth/register:
     post:
       operationId: AuthController_register
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                  minLength: 8
+                display_name:
+                  type: string
+                  maxLength: 80
+                locale:
+                  type: string
+                  enum:
+                    - en
+                    - fr
+                theme:
+                  type: string
+                  enum:
+                    - light
+                    - dark
+              required:
+                - email
+                - password
+      responses:
+        "201":
+          description: Also sets the session cookie.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  displayName:
+                    type: string
+                  locale:
+                    type: string
+                    enum:
+                      - en
+                      - fr
+                  theme:
+                    type: string
+                    enum:
+                      - light
+                      - dark
+                  preferences:
+                    type: object
+                    properties:
+                      incomeMonthlyEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      downPaymentEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      maxDti:
+                        type: number
+                        minimum: 0.05
+                        maximum: 0.6
+                        description: Maximum debt-to-income ratio.
+                      termYears:
+                        type: integer
+                        minimum: 5
+                        maximum: 35
+                      propertyType:
+                        type: string
+                        enum:
+                          - ""
+                          - Appartement
+                          - Maison
+                      surfaceM2:
+                        type: number
+                        minimum: 9
+                        maximum: 1000
+                      weights:
+                        type: object
+                        properties:
+                          price:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          social:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          equipment:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          safety:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                        required:
+                          - price
+                          - social
+                          - equipment
+                          - safety
+                    required:
+                      - incomeMonthlyEur
+                      - downPaymentEur
+                      - maxDti
+                      - termYears
+                      - propertyType
+                      - surfaceM2
+                      - weights
+                    nullable: true
+                  onboarded:
+                    type: boolean
+                required:
+                  - id
+                  - email
+                  - displayName
+                  - locale
+                  - theme
+                  - preferences
+                  - onboarded
+        "400":
+          description: Invalid request body
+        "409":
+          description: Email already registered
+      summary: Create an account and sign in
+      tags:
+        - auth
+  /auth/login:
+    post:
+      operationId: AuthController_login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+              required:
+                - email
+                - password
+      responses:
+        "201":
+          description: Also sets the session cookie.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  displayName:
+                    type: string
+                  locale:
+                    type: string
+                    enum:
+                      - en
+                      - fr
+                  theme:
+                    type: string
+                    enum:
+                      - light
+                      - dark
+                  preferences:
+                    type: object
+                    properties:
+                      incomeMonthlyEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      downPaymentEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      maxDti:
+                        type: number
+                        minimum: 0.05
+                        maximum: 0.6
+                        description: Maximum debt-to-income ratio.
+                      termYears:
+                        type: integer
+                        minimum: 5
+                        maximum: 35
+                      propertyType:
+                        type: string
+                        enum:
+                          - ""
+                          - Appartement
+                          - Maison
+                      surfaceM2:
+                        type: number
+                        minimum: 9
+                        maximum: 1000
+                      weights:
+                        type: object
+                        properties:
+                          price:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          social:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          equipment:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          safety:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                        required:
+                          - price
+                          - social
+                          - equipment
+                          - safety
+                    required:
+                      - incomeMonthlyEur
+                      - downPaymentEur
+                      - maxDti
+                      - termYears
+                      - propertyType
+                      - surfaceM2
+                      - weights
+                    nullable: true
+                  onboarded:
+                    type: boolean
+                required:
+                  - id
+                  - email
+                  - displayName
+                  - locale
+                  - theme
+                  - preferences
+                  - onboarded
+        "400":
+          description: Invalid request body
+        "401":
+          description: Invalid email or password
+      summary: Sign in
+      tags:
+        - auth
+  /auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters: []
+      responses:
+        "201":
+          description: Also clears the session cookie.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                  - ok
+      summary: Sign out
+      tags:
+        - auth
+  /auth/me:
+    get:
+      operationId: AuthController_me
       parameters: []
       responses:
         "200":
@@ -1400,26 +1722,108 @@ paths:
                     enum:
                       - light
                       - dark
+                  preferences:
+                    type: object
+                    properties:
+                      incomeMonthlyEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      downPaymentEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      maxDti:
+                        type: number
+                        minimum: 0.05
+                        maximum: 0.6
+                        description: Maximum debt-to-income ratio.
+                      termYears:
+                        type: integer
+                        minimum: 5
+                        maximum: 35
+                      propertyType:
+                        type: string
+                        enum:
+                          - ""
+                          - Appartement
+                          - Maison
+                      surfaceM2:
+                        type: number
+                        minimum: 9
+                        maximum: 1000
+                      weights:
+                        type: object
+                        properties:
+                          price:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          social:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          equipment:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          safety:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                        required:
+                          - price
+                          - social
+                          - equipment
+                          - safety
+                    required:
+                      - incomeMonthlyEur
+                      - downPaymentEur
+                      - maxDti
+                      - termYears
+                      - propertyType
+                      - surfaceM2
+                      - weights
+                    nullable: true
+                  onboarded:
+                    type: boolean
                 required:
                   - id
                   - email
                   - displayName
                   - locale
                   - theme
-      tags: &a4
+                  - preferences
+                  - onboarded
+        "401":
+          description: Not authenticated
+      security:
+        - cookie: []
+      summary: Signed-in user
+      tags:
         - auth
-  /auth/login:
-    post:
-      operationId: AuthController_login
+  /auth/me/settings:
+    patch:
+      operationId: AuthController_updateSettings
       parameters: []
-      responses:
-        "201":
-          description: ""
-      tags: *a4
-  /auth/logout:
-    post:
-      operationId: AuthController_logout
-      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: At least one setting is required.
+              properties:
+                locale:
+                  type: string
+                  enum:
+                    - en
+                    - fr
+                theme:
+                  type: string
+                  enum:
+                    - light
+                    - dark
       responses:
         "200":
           description: ""
@@ -1428,41 +1832,305 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  displayName:
+                    type: string
+                  locale:
+                    type: string
+                    enum:
+                      - en
+                      - fr
+                  theme:
+                    type: string
+                    enum:
+                      - light
+                      - dark
+                  preferences:
+                    type: object
+                    properties:
+                      incomeMonthlyEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      downPaymentEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      maxDti:
+                        type: number
+                        minimum: 0.05
+                        maximum: 0.6
+                        description: Maximum debt-to-income ratio.
+                      termYears:
+                        type: integer
+                        minimum: 5
+                        maximum: 35
+                      propertyType:
+                        type: string
+                        enum:
+                          - ""
+                          - Appartement
+                          - Maison
+                      surfaceM2:
+                        type: number
+                        minimum: 9
+                        maximum: 1000
+                      weights:
+                        type: object
+                        properties:
+                          price:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          social:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          equipment:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          safety:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                        required:
+                          - price
+                          - social
+                          - equipment
+                          - safety
+                    required:
+                      - incomeMonthlyEur
+                      - downPaymentEur
+                      - maxDti
+                      - termYears
+                      - propertyType
+                      - surfaceM2
+                      - weights
+                    nullable: true
+                  onboarded:
                     type: boolean
                 required:
-                  - ok
-      tags: *a4
-  /auth/me:
-    get:
-      operationId: AuthController_me
-      parameters: []
-      responses:
-        "200":
-          description: ""
-      tags: *a4
-  /auth/me/settings:
-    patch:
-      operationId: AuthController_updateSettings
-      parameters: []
-      responses:
-        "200":
-          description: ""
-      tags: *a4
+                  - id
+                  - email
+                  - displayName
+                  - locale
+                  - theme
+                  - preferences
+                  - onboarded
+        "400":
+          description: Invalid request body
+        "401":
+          description: Not authenticated
+      security:
+        - cookie: []
+      summary: Change language or theme
+      tags:
+        - auth
   /auth/me/preferences:
     patch:
       operationId: AuthController_updatePreferences
       parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                incomeMonthlyEur:
+                  type: number
+                  nullable: true
+                  minimum: 0
+                downPaymentEur:
+                  type: number
+                  nullable: true
+                  minimum: 0
+                maxDti:
+                  type: number
+                  minimum: 0.05
+                  maximum: 0.6
+                  description: Maximum debt-to-income ratio.
+                termYears:
+                  type: integer
+                  minimum: 5
+                  maximum: 35
+                propertyType:
+                  type: string
+                  enum:
+                    - ""
+                    - Appartement
+                    - Maison
+                surfaceM2:
+                  type: number
+                  minimum: 9
+                  maximum: 1000
+                weights:
+                  type: object
+                  properties:
+                    price:
+                      type: number
+                      minimum: 0
+                      maximum: 1
+                    social:
+                      type: number
+                      minimum: 0
+                      maximum: 1
+                    equipment:
+                      type: number
+                      minimum: 0
+                      maximum: 1
+                    safety:
+                      type: number
+                      minimum: 0
+                      maximum: 1
+                  required:
+                    - price
+                    - social
+                    - equipment
+                    - safety
+              required:
+                - incomeMonthlyEur
+                - downPaymentEur
+                - maxDti
+                - termYears
+                - propertyType
+                - surfaceM2
+                - weights
       responses:
         "200":
           description: ""
-      tags: *a4
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  displayName:
+                    type: string
+                  locale:
+                    type: string
+                    enum:
+                      - en
+                      - fr
+                  theme:
+                    type: string
+                    enum:
+                      - light
+                      - dark
+                  preferences:
+                    type: object
+                    properties:
+                      incomeMonthlyEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      downPaymentEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      maxDti:
+                        type: number
+                        minimum: 0.05
+                        maximum: 0.6
+                        description: Maximum debt-to-income ratio.
+                      termYears:
+                        type: integer
+                        minimum: 5
+                        maximum: 35
+                      propertyType:
+                        type: string
+                        enum:
+                          - ""
+                          - Appartement
+                          - Maison
+                      surfaceM2:
+                        type: number
+                        minimum: 9
+                        maximum: 1000
+                      weights:
+                        type: object
+                        properties:
+                          price:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          social:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          equipment:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          safety:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                        required:
+                          - price
+                          - social
+                          - equipment
+                          - safety
+                    required:
+                      - incomeMonthlyEur
+                      - downPaymentEur
+                      - maxDti
+                      - termYears
+                      - propertyType
+                      - surfaceM2
+                      - weights
+                    nullable: true
+                  onboarded:
+                    type: boolean
+                required:
+                  - id
+                  - email
+                  - displayName
+                  - locale
+                  - theme
+                  - preferences
+                  - onboarded
+        "400":
+          description: Invalid request body
+        "401":
+          description: Not authenticated
+      security:
+        - cookie: []
+      summary: Save budget and priorities
+      tags:
+        - auth
 info:
   title: ImmoMako API
   description: API on top of dbt marts from data_platform.
   version: 1.0.0
   contact: {}
-tags: []
+tags:
+  - name: stats
+    description: Prices, ranking and scores by commune
+  - name: locations
+    description: Regions, departments and communes
+  - name: transactions
+    description: Sales (DVF)
+  - name: equipment
+    description: Everyday services (BPE)
+  - name: map
+    description: Points shown on the map
+  - name: auth
+    description: Accounts, settings and search preferences
+  - name: health
+    description: Service status
 servers: []
 components:
+  securitySchemes:
+    cookie:
+      type: apiKey
+      in: cookie
+      name: immomako_session
   schemas: {}

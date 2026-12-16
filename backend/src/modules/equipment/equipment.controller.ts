@@ -1,5 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
 import { EquipmentService } from './equipment.service';
@@ -10,12 +10,13 @@ export class EquipmentController {
   constructor(private readonly equipment: EquipmentService) {}
 
   @Get()
+  @ApiOperation({ summary: 'List facilities' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'code_departement', required: false })
   @ApiQuery({
     name: 'equipment_category',
     required: false,
-    description: 'education | health | commerce | sport | other',
+    description: 'education | health | commerce | sport_culture | restaurant | other',
   })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 200 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })

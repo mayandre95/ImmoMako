@@ -1,5 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
 import { MapService } from './map.service';
@@ -10,6 +10,7 @@ export class MapController {
   constructor(private readonly map: MapService) {}
 
   @Get('transactions')
+  @ApiOperation({ summary: 'Sales inside a map area' })
   @ApiQuery({
     name: 'bbox',
     required: true,

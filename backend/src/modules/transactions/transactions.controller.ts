@@ -1,5 +1,5 @@
 import { Controller, Get, NotFoundException, Param, Query } from '@nestjs/common';
-import { ApiNotFoundResponse, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
 import { TransactionsService } from './transactions.service';
@@ -10,7 +10,8 @@ export class TransactionsController {
   constructor(private readonly transactions: TransactionsService) {}
 
   @Get(':transactionId')
-  @ApiQuery({ name: 'include_location', required: false, schema: { type: 'boolean', default: true } })
+  @ApiOperation({ summary: 'One line of a sale' })
+  @ApiQuery({ name: 'include_location', required: false, schema: { type: 'boolean', default: false } })
   @ApiOkResponse({
     schema: {
       type: 'object',
@@ -57,6 +58,7 @@ export class TransactionsController {
   }
 
   @Get()
+  @ApiOperation({ summary: 'List sale lines' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'nature_mutation', required: false })
   @ApiQuery({ name: 'type_local', required: false })
@@ -64,7 +66,7 @@ export class TransactionsController {
   @ApiQuery({ name: 'to', required: false, description: 'YYYY-MM-DD (inclusive)' })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 200 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
-  @ApiQuery({ name: 'include_location', required: false, schema: { type: 'boolean', default: true } })
+  @ApiQuery({ name: 'include_location', required: false, schema: { type: 'boolean', default: false } })
   @ApiOkResponse({
     schema: {
       type: 'array',

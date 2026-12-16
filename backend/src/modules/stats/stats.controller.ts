@@ -1,5 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
 import {
@@ -53,6 +53,7 @@ export class StatsController {
   constructor(private readonly stats: StatsService) {}
 
   @Get('transaction-summary')
+  @ApiOperation({ summary: 'Number of sales and median prices over a period' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'code_departement', required: false })
   @ApiQuery({ name: 'nature_mutation', required: false })
@@ -96,6 +97,7 @@ export class StatsController {
   }
 
   @Get('city-housing-summary')
+  @ApiOperation({ summary: 'Monthly prices by commune' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'from', required: false, description: 'YYYY-MM-DD (inclusive)' })
   @ApiQuery({ name: 'to', required: false, description: 'YYYY-MM-DD (inclusive)' })
@@ -140,6 +142,7 @@ export class StatsController {
   }
 
   @Get('city-equipment-summary')
+  @ApiOperation({ summary: 'Everyday services by commune' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
@@ -181,6 +184,7 @@ export class StatsController {
   }
 
   @Get('city-social-summary')
+  @ApiOperation({ summary: 'Income and poverty by commune' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'sort_by', required: false, enum: ['median_income_eur'] })
   @ApiQuery({ name: 'order', required: false, enum: ['asc', 'desc'] })
@@ -229,6 +233,7 @@ export class StatsController {
   }
 
   @Get('city-social-summary/count')
+  @ApiOperation({ summary: 'Number of communes with income data' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'sort_by', required: false, enum: ['median_income_eur'] })
   @ApiOkResponse({
@@ -256,6 +261,7 @@ export class StatsController {
   }
 
   @Get('iris-social-summary')
+  @ApiOperation({ summary: 'Income and poverty by district (IRIS)' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'code_iris', required: false })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
@@ -300,6 +306,7 @@ export class StatsController {
   }
 
   @Get('opportunity-score')
+  @ApiOperation({ summary: 'Scores and indicators by commune, with default weights' })
   @ApiQuery({ name: 'code_commune', required: false })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
   @ApiQuery({ name: 'offset', required: false, schema: { type: 'integer', default: 0 } })
@@ -366,6 +373,7 @@ export class StatsController {
   }
 
   @Get('commune-ranking/count')
+  @ApiOperation({ summary: 'Number of communes in a ranking' })
   @ApiQuery({ name: 'metric', required: true, enum: RANKING_METRICS })
   @ApiQuery({ name: 'density', required: false, enum: DENSITY_TYPES, description: 'Type of commune' })
   @ApiQuery({ name: 'max_price', required: false, description: 'Budget in euros, with surface' })
@@ -394,6 +402,7 @@ export class StatsController {
   }
 
   @Get('commune-ranking')
+  @ApiOperation({ summary: 'Rank communes by metric, budget and own weights' })
   @ApiQuery({ name: 'metric', required: true, enum: RANKING_METRICS })
   @ApiQuery({ name: 'order', required: false, enum: ['asc', 'desc'] })
   @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', default: 500 } })
@@ -447,6 +456,7 @@ export class StatsController {
   }
 
   @Get('commune-position')
+  @ApiOperation({ summary: 'Compare a commune with France and with similar communes' })
   @ApiQuery({ name: 'code_commune', required: true })
   @ApiQuery({ name: 'w_price', required: false, description: 'Weight 0-1' })
   @ApiQuery({ name: 'w_social', required: false, description: 'Weight 0-1' })
@@ -482,6 +492,7 @@ export class StatsController {
   }
 
   @Get('sales-period')
+  @ApiOperation({ summary: 'First and last sale dates' })
   @ApiOkResponse({
     description: 'First and last day with a usable sale price.',
     schema: {

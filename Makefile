@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help demo data app stop warehouse sample test test-app airflow
+.PHONY: help demo data app stop warehouse sample test test-app docs airflow
 
 VENV := data_platform/.venv
 
@@ -13,13 +13,13 @@ $(VENV)/bin/dbt: data_platform/requirements.txt data_platform/requirements-dev.t
 warehouse: $(VENV)/bin/dbt ## Démarre PostgreSQL
 	./data_platform/scripts/postgres_up.sh
 
-sample: warehouse ## Charge les données d'exemple et construit les modèles dbt
+sample: warehouse ## Charge l'extrait (remplace les données déjà chargées) et construit les modèles dbt
 	./data_platform/scripts/load_sample_demo.sh
 
 data: warehouse ## Charge les données nationales complètes (remplace l'extrait, environ 20 Go)
 	./data_platform/scripts/load_all_default.sh
 
-demo: sample app ## Lance toute la démo (base, données d'exemple, API, application)
+demo: sample app ## Lance toute la démo avec l'extrait (remplace les données déjà chargées)
 
 app: ## Lance l'API et l'application sur les données déjà chargées
 	docker compose -f docker-compose.demo.yml up -d --build
@@ -32,6 +32,10 @@ test: warehouse ## Teste les chargements et les modèles dbt (base isolée)
 test-app: ## Teste l'API et l'application (Node.js 20+)
 	cd backend && npm ci && npm test
 	cd frontend && npm ci && npm test
+
+docs: warehouse ## Ouvre la documentation dbt sur http://localhost:8081 (Ctrl+C pour arrêter)
+	./data_platform/scripts/dbt.sh docs generate
+	./data_platform/scripts/dbt.sh docs serve --port 8081
 
 airflow: warehouse ## Démarre Airflow sur http://localhost:8080
 	cd data_platform/airflow && (test -f .env || cp .env.example .env)

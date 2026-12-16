@@ -10,12 +10,14 @@ scripts used for manual loads — no duplicated ingestion logic.
 |--------|----------|-------|------------|
 | `immomako_referentiels` | `0 3 1 * *` (monthly) | COG commune / département / région | `raw_insee_cog_*` |
 | `immomako_logement` | `0 4 1 * *` (monthly) | geo-DVF, five yearly files | `raw_dvf_transaction` |
-| `immomako_demo` | `0 5 1 * *` (monthly) | BPE + FiLoSoFi (communes & IRIS) | `raw_bpe_equipement`, `raw_filosofi` |
+| `immomako_demo` | `0 5 1 * *` (monthly) | BPE, FiLoSoFi (communes & IRIS), QPV, RP-CSP | `raw_bpe_equipement`, `raw_filosofi`, `raw_qpv`, `raw_rp_csp` |
+| `immomako_emprunt` | `0 6 1 * *` (monthly) | ECB rate, property tax | `raw_interest_rate`, `raw_taxe_fonciere` |
+| `immomako_cadre_vie` | `0 7 1 * *` (monthly) | Recorded crime, access to GPs | `raw_delinquance`, `raw_apl` |
 | `immomako_gold_refresh` | triggered | `dbt deps`, `dbt build`, `dbt source freshness` | builds `stg_*` → `app_*` |
 
 Each domain DAG: **check source URL (HEAD)** → **load** → **trigger
 `immomako_gold_refresh`**. The gold DAG runs only when triggered and is
-serialised (`max_active_runs=1`), so several loads in the same window coalesce.
+serialised (`max_active_runs=1`): several loads in the same window queue one refresh each.
 
 Cadence follows the README "Extraction en continu" matrix (monthly HEAD checks,
 full reload on a new millésime via each loader's `--truncate`). Sources without a
@@ -47,6 +49,16 @@ docker compose up -d --build  # first build installs loaders + dbt into the imag
 Trial-friendly defaults: `.env.example` sets `DVF_MAX_ROWS=100000` so a manual
 trigger of `immomako_logement` finishes quickly instead of loading 20 million
 lines.
+
+### Full national run
+
+1. Set `DVF_MAX_ROWS=` (empty) in `.env`, then `docker compose up -d`. With the default value, the sales
+   already in the warehouse are **replaced** by a truncated extract.
+2. Unpause the five domain DAGs. Each one starts right away for the last monthly slot.
+3. When they are all green, unpause `immomako_gold_refresh`: it builds and tests the dbt models.
+
+Keep the gold DAG paused during the first load: dbt fails while some `raw_*` tables do not exist yet.
+Measured on a laptop on 2026-12-16: about 10 minutes of loads, then 3 minutes for each refresh.
 
 ### Smoke test a single DAG
 

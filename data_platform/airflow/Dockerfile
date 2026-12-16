@@ -2,6 +2,7 @@
 #
 # Extends the official Airflow image with:
 #   * git + curl (dbt deps clones packages; loaders fetch over HTTPS),
+#   * up-to-date ca-certificates (the 2023 list of the base image rejects the ECB website),
 #   * the data_platform loader deps (psycopg, python-dotenv) in the Airflow env,
 #   * dbt-core/dbt-postgres in an ISOLATED venv (avoids clashing with Airflow's
 #     pinned deps) exposed on PATH so scripts/dbt.sh finds `dbt`.
@@ -9,7 +10,7 @@ FROM apache/airflow:2.9.3-python3.11
 
 USER root
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git curl \
+    && apt-get install -y --no-install-recommends git curl ca-certificates \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

@@ -2,8 +2,10 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
+import { assertJwtSecret } from './lib/jwt-secret';
 
 async function bootstrap() {
+  assertJwtSecret();
   const app = await NestFactory.create(AppModule);
   app.use(cookieParser());
   app.enableCors({

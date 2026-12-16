@@ -5,8 +5,9 @@
 # Then load the data once (see docs/deploiement_fr.md):
 #   the warehouse is empty until data_platform loaders + dbt have run against it.
 #
-# Override secrets/URLs via a .env file next to this compose or the shell:
-#   JWT_SECRET, POSTGRES_PASSWORD, NEXT_PUBLIC_API_URL, CORS_ORIGIN
+# Set these in a .env file next to this compose, or in the shell:
+#   required: JWT_SECRET, POSTGRES_PASSWORD
+#   optional: NEXT_PUBLIC_API_URL, CORS_ORIGIN
 
 services:
   postgres:
@@ -14,7 +15,7 @@ services:
     container_name: immomako-postgres-prod
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-immomako}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-immomako}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-immomako}
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -35,11 +36,11 @@ services:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       POSTGRES_USER: ${POSTGRES_USER:-immomako}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-immomako}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-immomako}
       POSTGRES_SSL: "false"
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
-      JWT_SECRET: ${JWT_SECRET:-change-me-in-prod}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
     depends_on:

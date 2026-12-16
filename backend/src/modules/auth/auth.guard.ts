@@ -7,6 +7,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Request } from 'express';
 import { AUTH_COOKIE_NAME, verifyAuthToken } from '../../lib/auth-token';
+import { DEV_JWT_SECRET } from '../../lib/jwt-secret';
 import { AuthService, type PublicUser } from './auth.service';
 
 export type AuthenticatedRequest = Request & { user?: PublicUser };
@@ -24,7 +25,7 @@ export class AuthGuard implements CanActivate {
     if (!token) throw new UnauthorizedException('Not authenticated');
 
     try {
-      const payload = verifyAuthToken(token, this.config.get<string>('JWT_SECRET', 'dev-only-change-me'));
+      const payload = verifyAuthToken(token, this.config.get<string>('JWT_SECRET', DEV_JWT_SECRET));
       const user = await this.auth.findUserById(payload.sub);
       if (!user) throw new UnauthorizedException('Not authenticated');
       req.user = user;

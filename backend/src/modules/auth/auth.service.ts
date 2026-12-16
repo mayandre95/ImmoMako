@@ -8,6 +8,7 @@ import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
 import { DbService } from '../db/db.service';
 import { signAuthToken } from '../../lib/auth-token';
+import { DEV_JWT_SECRET } from '../../lib/jwt-secret';
 
 const APP_USER_SCHEMA = `
 CREATE TABLE IF NOT EXISTS app_user (
@@ -93,7 +94,7 @@ export class AuthService implements OnModuleInit {
   }
 
   private jwtSecret(): string {
-    return this.config.get<string>('JWT_SECRET', 'dev-only-change-me');
+    return this.config.get<string>('JWT_SECRET', DEV_JWT_SECRET);
   }
 
   private jwtExpiresIn(): string {

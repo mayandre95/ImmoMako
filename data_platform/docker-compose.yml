@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: immomako-postgres
+    environment:
+      POSTGRES_USER: immomako
+      POSTGRES_PASSWORD: immomako
+      POSTGRES_DB: immomako
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init_postgres.sql:/docker-entrypoint-initdb.d/01_init_postgis.sql:ro
+      - ./sql/init_test_database.sh:/docker-entrypoint-initdb.d/02_init_test_database.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U immomako -d immomako"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

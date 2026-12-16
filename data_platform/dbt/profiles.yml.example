@@ -1,0 +1,13 @@
+# Copy to ~/.dbt/profiles.yml or set DBT_PROFILES_DIR to this directory and rename to profiles.yml.
+immomako:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: immomako
+      password: immomako
+      dbname: immomako
+      schema: public
+      threads: 4

@@ -1,0 +1,32 @@
+# Node
+node_modules/
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# dbt (artefacts + logs du CLI)
+target/
+dbt_packages/
+logs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Exécution locale (Airflow, notebooks)
+airflow.db
+.ipynb_checkpoints/
+
+.cursor/
+.claude/

@@ -1,0 +1,7 @@
+# Shell scripts must keep LF endings so they run inside Linux containers
+# (Airflow, Docker) regardless of the host's core.autocrlf setting.
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Shell helpers sourced without an extension.
+_common text eol=lf

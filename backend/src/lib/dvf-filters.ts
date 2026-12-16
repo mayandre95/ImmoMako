@@ -4,6 +4,12 @@ export const DVF_MIN_SURFACE_SQM = 10;
 export const DVF_MIN_PRICE_PER_SQM = 100;
 export const DVF_MAX_PRICE_PER_SQM = 30000;
 
+/** One sale can hold both a house and a flat: it then matches both types. */
+const PROPERTY_TYPE_COLUMNS: Record<string, string> = {
+  Maison: 'has_house',
+  Appartement: 'has_apartment',
+};
+
 export function buildMutationPriceWhere(
   alias: string,
   params: {
@@ -29,14 +35,8 @@ export function buildMutationPriceWhere(
   if (params.to) where.push(`${alias}.date_mutation <= ${add(params.to)}::date`);
 
   if (params.typeLocal) {
-    where.push(`EXISTS (
-      SELECT 1
-      FROM normalized_dvf_transaction n
-      WHERE n.id_mutation = ${alias}.id_mutation
-        AND n.code_commune = ${alias}.code_commune
-        AND n.type_local = ${add(params.typeLocal)}
-        AND n.type_local IN ('Maison', 'Appartement')
-    )`);
+    const column = PROPERTY_TYPE_COLUMNS[params.typeLocal];
+    where.push(column ? `${alias}.${column}` : 'FALSE');
   }
 
   return where;

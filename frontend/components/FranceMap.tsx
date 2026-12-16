@@ -38,6 +38,9 @@ import { useTheme } from "@/lib/theme-context";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
+/** Sales drawn for a commune, latest first (API limit). */
+const MAX_POINTS = 1000;
+const NO_FEATURES: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 const MAP_STYLE = "https://demotiles.maplibre.org/style.json";
 
 type Props = {
@@ -149,6 +152,7 @@ export function FranceMap({
   const [communesGeoFailed, setCommunesGeoFailed] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
   const [points, setPoints] = useState<MapTransactionPoint[]>([]);
+  const [morePoints, setMorePoints] = useState(false);
   const [txError, setTxError] = useState<string | null>(null);
   const [loadingTx, setLoadingTx] = useState(false);
   const [resolving, setResolving] = useState(false);
@@ -226,6 +230,7 @@ export function FranceMap({
     if (!deptGeo) return null;
     return enrichDepartmentsGeoJson(deptGeo, highlightDepartment, theme);
   }, [deptGeo, highlightDepartment, theme]);
+  const departmentsSettled = deptData != null || geoError != null;
 
   useEffect(() => {
     if (!selectedCommune) {
@@ -244,12 +249,13 @@ export function FranceMap({
       code_commune: selectedCommune,
       from,
       to,
-      limit: 1000,
+      limit: MAX_POINTS,
       include_location: false,
     })
       .then((rows) => {
         if (cancelled || id !== fetchId.current) return;
         setPoints(transactionsToMapPoints(rows));
+        setMorePoints(rows.length >= MAX_POINTS);
       })
       .catch((e) => {
         if (cancelled || id !== fetchId.current) return;
@@ -502,8 +508,9 @@ export function FranceMap({
               ) : null}
             </Source>
           ) : null}
-          {communeGeo && communeGeo.features.length > 0 ? (
-            <Source id="fr-communes" type="geojson" data={communeGeo}>
+          {/* Mounted before the sales, even empty: the map draws layers in the order they are added. */}
+          {departmentsSettled ? (
+            <Source id="fr-communes" type="geojson" data={communeGeo ?? NO_FEATURES}>
               <Layer
                 id="fr-communes-fill"
                 type="fill"
@@ -554,7 +561,7 @@ export function FranceMap({
               />
             </Source>
           ) : null}
-          {selectedCommune ? (
+          {selectedCommune && departmentsSettled ? (
             <Source id="dvf-points" type="geojson" data={pointData}>
               <Layer
                 id="dvf-points-circle"
@@ -630,7 +637,7 @@ export function FranceMap({
               ? t("map.loadingSales")
               : points.length === 1
                 ? t("map.saleOne", { count: points.length })
-                : t("map.saleMany", { count: points.length })
+                : t(morePoints ? "map.saleLatest" : "map.saleMany", { count: points.length })
             : focusedDepartment && departmentCommunes.length > 0
               ? departmentCommunes.length === 1
                 ? t("map.communeOne", { count: departmentCommunes.length })

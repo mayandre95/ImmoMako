@@ -125,3 +125,19 @@ models:
             combination_of_columns:
               - id_mutation
               - code_commune
+
+  - name: normalized_commune_density
+    description: INSEE density type of each commune, read from BPE.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - unique
+
+  - name: normalized_apl_commune
+    description: Latest accessibility to general practitioners (DREES APL) per commune.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+          - unique

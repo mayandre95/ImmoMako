@@ -20,6 +20,8 @@ export type CityEquipmentSummaryRow = {
   health_count: string;
   commerce_count: string;
   sport_culture_count: string;
+  /** Not part of equipment_total_count nor of the score. */
+  restaurant_count: string;
 };
 
 function buildCitySocialSummaryWhere(
@@ -65,18 +67,43 @@ const RANKING_SQL = {
 export type RankingMetric = keyof typeof RANKING_SQL;
 export const RANKING_METRICS = Object.keys(RANKING_SQL) as [RankingMetric, ...RankingMetric[]];
 
+/** INSEE density grid. Used to compare similar communes: the score itself is national. */
+export const DENSITY_TYPES = ['dense', 'intermediate', 'rural'] as const;
+export type DensityType = (typeof DENSITY_TYPES)[number];
+
+/** Share of other communes with a lower score, in France and among communes of the same type. */
+export type CommunePositionRow = {
+  density_type: DensityType | null;
+  national_count: number;
+  national_better_than_pct: number | null;
+  peer_count: number;
+  peer_better_than_pct: number | null;
+};
+
 export type CommuneRankingRow = {
   code_commune: string;
   nom_commune: string | null;
   value: string | null;
 };
 
+/** SQL of the score with the given weights, scaled so that they sum to 1. */
+function personalScoreSql(w: ScoreWeights, add: (val: unknown) => string): string {
+  const total = w.price + w.social + w.equipment + w.safety;
+  return `(
+          price_score * ${add(w.price / total)}::numeric
+        + social_mix_score * ${add(w.social / total)}::numeric
+        + equipment_score * ${add(w.equipment / total)}::numeric
+        + safety_score * ${add(w.safety / total)}::numeric
+      )`;
+}
+
 function rankingWhere(
   metric: RankingMetric,
-  budget: BudgetFilter | undefined,
+  { budget, density }: { budget?: BudgetFilter; density?: DensityType },
   add: (val: unknown) => string,
 ): string {
   const where: string[] = [RANKING_SQL[metric].where];
+  if (density) where.push(`density_type = ${add(density)}`);
   if (budget) {
     where.push(
       `price_median_per_sqm * ${add(budget.surface)}::numeric <= ${add(budget.maxPrice)}::numeric`,
@@ -123,6 +150,8 @@ export type OpportunityScoreRow = {
   csp_diversity_index: string | null;
   qpv_count: string | null;
   population: string | null;
+  density_type: DensityType | null;
+  gp_visits_per_inhabitant: string | null;
   equipment_count: string | null;
   equipment_per_1000: string | null;
   crime_rate_per_1000: string | null;
@@ -276,7 +305,8 @@ export class StatsService {
         education_count::text,
         health_count::text,
         commerce_count::text,
-        sport_culture_count::text
+        sport_culture_count::text,
+        restaurant_count::text
       FROM app_city_equipment_summary
       ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
       ORDER BY code_commune
@@ -418,6 +448,8 @@ export class StatsService {
         csp_diversity_index,
         qpv_count,
         population,
+        density_type,
+        gp_visits_per_inhabitant,
         equipment_count,
         equipment_per_1000,
         crime_rate_per_1000,
@@ -452,27 +484,21 @@ export class StatsService {
     offset: number;
     weights?: ScoreWeights;
     budget?: BudgetFilter;
+    density?: DensityType;
   }): Promise<CommuneRankingRow[]> {
     const values: unknown[] = [];
     const add = (val: unknown) => `$${values.push(val)}`;
 
     let value: string = RANKING_SQL[params.metric].value;
     if (params.metric === 'personalized') {
-      const w = params.weights ?? DEFAULT_WEIGHTS;
-      const total = w.price + w.social + w.equipment + w.safety;
-      value = `(
-          price_score * ${add(w.price / total)}::numeric
-        + social_mix_score * ${add(w.social / total)}::numeric
-        + equipment_score * ${add(w.equipment / total)}::numeric
-        + safety_score * ${add(w.safety / total)}::numeric
-      )`;
+      value = personalScoreSql(params.weights ?? DEFAULT_WEIGHTS, add);
     }
 
     const res = await this.db.query<CommuneRankingRow>(
       `
       SELECT code_commune, nom_commune, ${value}::text AS value
       FROM app_opportunity_score
-      WHERE ${rankingWhere(params.metric, params.budget, add)}
+      WHERE ${rankingWhere(params.metric, params, add)}
       ORDER BY ${value} ${params.order === 'asc' ? 'ASC' : 'DESC'}, code_commune
       LIMIT ${add(params.limit)}
       OFFSET ${add(params.offset)}
@@ -485,6 +511,7 @@ export class StatsService {
   async communeRankingCount(params: {
     metric: RankingMetric;
     budget?: BudgetFilter;
+    density?: DensityType;
   }): Promise<number> {
     const values: unknown[] = [];
     const add = (val: unknown) => `$${values.push(val)}`;
@@ -492,10 +519,60 @@ export class StatsService {
       `
       SELECT COUNT(*)::int AS count
       FROM app_opportunity_score
-      WHERE ${rankingWhere(params.metric, params.budget, add)}
+      WHERE ${rankingWhere(params.metric, params, add)}
       `,
       values,
     );
     return res.rows[0]?.count ?? 0;
+  }
+
+  /** Null when the commune is not ranked. */
+  async communePosition(params: {
+    codeCommune: string;
+    weights?: ScoreWeights;
+  }): Promise<CommunePositionRow | null> {
+    const values: unknown[] = [];
+    const add = (val: unknown) => `$${values.push(val)}`;
+    const res = await this.db.query<CommunePositionRow>(
+      `
+      WITH scored AS (
+        SELECT
+          code_commune,
+          density_type,
+          ${personalScoreSql(params.weights ?? DEFAULT_WEIGHTS, add)} AS score
+        FROM app_opportunity_score
+        WHERE is_ranked
+      ),
+      target AS (
+        SELECT * FROM scored WHERE code_commune = ${add(params.codeCommune)}
+      )
+      SELECT
+        t.density_type,
+        COUNT(*)::int AS national_count,
+        100.0::float * COUNT(*) FILTER (WHERE s.score < t.score) / NULLIF(COUNT(*) - 1, 0)
+          AS national_better_than_pct,
+        COUNT(*) FILTER (WHERE s.density_type = t.density_type)::int AS peer_count,
+        100.0::float * COUNT(*) FILTER (WHERE s.density_type = t.density_type AND s.score < t.score)
+          / NULLIF(COUNT(*) FILTER (WHERE s.density_type = t.density_type) - 1, 0)
+          AS peer_better_than_pct
+      FROM target t
+      CROSS JOIN scored s
+      GROUP BY t.density_type
+      `,
+      values,
+    );
+    return res.rows[0] ?? null;
+  }
+
+  /** First and last day with a usable sale price. */
+  async salesPeriod(): Promise<{ min_date: string | null; max_date: string | null }> {
+    const res = await this.db.query<{ min_date: string | null; max_date: string | null }>(
+      `
+      SELECT MIN(date_mutation)::text AS min_date, MAX(date_mutation)::text AS max_date
+      FROM dvf_mutation_price
+      WHERE price_per_sqm_built IS NOT NULL
+      `,
+    );
+    return res.rows[0] ?? { min_date: null, max_date: null };
   }
 }

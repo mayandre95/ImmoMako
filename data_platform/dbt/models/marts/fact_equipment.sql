@@ -17,9 +17,12 @@ SELECT
     e.millesime,
     e.typequ,
     e.equipment_category,
+    e.service_key,
     e.lambert_x,
     e.lambert_y,
     e.qualite_xy,
+    e.longitude,
+    e.latitude,
     e.source_file,
     e.ingested_at
 FROM {{ ref('normalized_bpe_equipement') }} e

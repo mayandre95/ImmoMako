@@ -107,3 +107,11 @@ models:
         tests:
           - not_null
           - unique
+
+  - name: stg_apl
+    description: DREES accessibility to general practitioners, one row per commune.
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique

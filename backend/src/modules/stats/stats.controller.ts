@@ -4,12 +4,33 @@ import { z } from 'zod';
 import { parseQuery } from '../../lib/http';
 import {
   DEFAULT_WEIGHTS,
+  DENSITY_TYPES,
   RANKING_METRICS,
   StatsService,
   type BudgetFilter,
+  type ScoreWeights,
 } from './stats.service';
 
 const weight = z.coerce.number().min(0).max(1).optional();
+const weightFields = { w_price: weight, w_social: weight, w_equipment: weight, w_safety: weight };
+
+/** No weight, or all at zero, means no preference: use the defaults. */
+function toWeights(q: {
+  w_price?: number;
+  w_social?: number;
+  w_equipment?: number;
+  w_safety?: number;
+}): ScoreWeights {
+  const weights = {
+    price: q.w_price ?? 0,
+    social: q.w_social ?? 0,
+    equipment: q.w_equipment ?? 0,
+    safety: q.w_safety ?? 0,
+  };
+  return Object.values(weights).some((w) => w > 0) ? weights : DEFAULT_WEIGHTS;
+}
+
+const density = z.enum(DENSITY_TYPES).optional();
 
 const budgetFields = {
   max_price: z.coerce.number().positive().optional(),
@@ -136,6 +157,7 @@ export class StatsController {
           health_count: { type: 'string' },
           commerce_count: { type: 'string' },
           sport_culture_count: { type: 'string' },
+          restaurant_count: { type: 'string', description: 'Not part of the total nor of the score' },
         },
         required: ['code_commune', 'equipment_total_count'],
       },
@@ -299,6 +321,8 @@ export class StatsController {
           csp_diversity_index: { nullable: true },
           qpv_count: { nullable: true },
           population: { nullable: true },
+          density_type: { type: 'string', nullable: true, enum: [...DENSITY_TYPES] },
+          gp_visits_per_inhabitant: { nullable: true },
           equipment_count: { nullable: true },
           equipment_per_1000: { nullable: true },
           crime_rate_per_1000: { nullable: true },
@@ -343,6 +367,7 @@ export class StatsController {
 
   @Get('commune-ranking/count')
   @ApiQuery({ name: 'metric', required: true, enum: RANKING_METRICS })
+  @ApiQuery({ name: 'density', required: false, enum: DENSITY_TYPES, description: 'Type of commune' })
   @ApiQuery({ name: 'max_price', required: false, description: 'Budget in euros, with surface' })
   @ApiQuery({ name: 'surface', required: false, description: 'Wanted surface in m², with max_price' })
   @ApiOkResponse({
@@ -355,12 +380,16 @@ export class StatsController {
   async communeRankingCount(@Query() query: unknown) {
     const q = parseQuery(
       z
-        .object({ metric: z.enum(RANKING_METRICS), ...budgetFields })
+        .object({ metric: z.enum(RANKING_METRICS), density, ...budgetFields })
         .refine(bothOrNeither, BUDGET_MESSAGE),
       query,
     );
 
-    const count = await this.stats.communeRankingCount({ metric: q.metric, budget: toBudget(q) });
+    const count = await this.stats.communeRankingCount({
+      metric: q.metric,
+      budget: toBudget(q),
+      density: q.density,
+    });
     return { count };
   }
 
@@ -373,6 +402,7 @@ export class StatsController {
   @ApiQuery({ name: 'w_social', required: false, description: 'Weight 0-1, metric=personalized only' })
   @ApiQuery({ name: 'w_equipment', required: false, description: 'Weight 0-1, metric=personalized only' })
   @ApiQuery({ name: 'w_safety', required: false, description: 'Weight 0-1, metric=personalized only' })
+  @ApiQuery({ name: 'density', required: false, enum: DENSITY_TYPES, description: 'Type of commune' })
   @ApiQuery({ name: 'max_price', required: false, description: 'Budget in euros, with surface' })
   @ApiQuery({ name: 'surface', required: false, description: 'Wanted surface in m², with max_price' })
   @ApiOkResponse({
@@ -397,32 +427,72 @@ export class StatsController {
           order: z.enum(['asc', 'desc']).default('desc'),
           limit: z.coerce.number().int().min(1).max(2000).default(500),
           offset: z.coerce.number().int().min(0).default(0),
-          w_price: weight,
-          w_social: weight,
-          w_equipment: weight,
-          w_safety: weight,
+          density,
+          ...weightFields,
           ...budgetFields,
         })
         .refine(bothOrNeither, BUDGET_MESSAGE),
       query,
     );
 
-    const weights = {
-      price: q.w_price ?? 0,
-      social: q.w_social ?? 0,
-      equipment: q.w_equipment ?? 0,
-      safety: q.w_safety ?? 0,
-    };
-    const hasWeights = Object.values(weights).some((w) => w > 0);
-
     return this.stats.communeRanking({
       metric: q.metric,
       order: q.order,
       limit: q.limit,
       offset: q.offset,
-      // No weight, or all at zero, means no preference: use the defaults.
-      weights: hasWeights ? weights : DEFAULT_WEIGHTS,
+      weights: toWeights(q),
       budget: toBudget(q),
+      density: q.density,
     });
+  }
+
+  @Get('commune-position')
+  @ApiQuery({ name: 'code_commune', required: true })
+  @ApiQuery({ name: 'w_price', required: false, description: 'Weight 0-1' })
+  @ApiQuery({ name: 'w_social', required: false, description: 'Weight 0-1' })
+  @ApiQuery({ name: 'w_equipment', required: false, description: 'Weight 0-1' })
+  @ApiQuery({ name: 'w_safety', required: false, description: 'Weight 0-1' })
+  @ApiOkResponse({
+    description: 'Share of other ranked communes with a lower score. Empty list when not ranked.',
+    schema: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          density_type: { type: 'string', nullable: true, enum: [...DENSITY_TYPES] },
+          national_count: { type: 'integer' },
+          national_better_than_pct: { type: 'number', nullable: true },
+          peer_count: { type: 'integer' },
+          peer_better_than_pct: { type: 'number', nullable: true },
+        },
+        required: ['national_count', 'peer_count'],
+      },
+    },
+  })
+  async communePosition(@Query() query: unknown) {
+    const q = parseQuery(
+      z.object({ code_commune: z.string().trim().min(1), ...weightFields }),
+      query,
+    );
+    const position = await this.stats.communePosition({
+      codeCommune: q.code_commune,
+      weights: toWeights(q),
+    });
+    return position ? [position] : [];
+  }
+
+  @Get('sales-period')
+  @ApiOkResponse({
+    description: 'First and last day with a usable sale price.',
+    schema: {
+      type: 'object',
+      properties: {
+        min_date: { type: 'string', nullable: true, format: 'date' },
+        max_date: { type: 'string', nullable: true, format: 'date' },
+      },
+    },
+  })
+  salesPeriod() {
+    return this.stats.salesPeriod();
   }
 }

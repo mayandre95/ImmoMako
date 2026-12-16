@@ -3,18 +3,20 @@
 import { DatasetCard } from "@/components/ui/DatasetCard";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { IconBuilding } from "@/components/ui/icons";
-import type { CityEquipmentSummaryRow } from "@/api";
+import type { CityEquipmentSummaryRow, OpportunityScoreRow } from "@/api";
 import { parseNumeric } from "@/lib/format";
 import { useFormat, useLocale } from "@/lib/locale-context";
 
 type Props = {
   row: CityEquipmentSummaryRow | null;
+  opportunity?: OpportunityScoreRow | null;
   loading?: boolean;
 };
 
-export function EquipmentStatCards({ row, loading }: Props) {
+export function EquipmentStatCards({ row, opportunity, loading }: Props) {
   const { t } = useLocale();
   const fmt = useFormat();
+  const gpVisits = parseNumeric(opportunity?.gp_visits_per_inhabitant);
 
   const items = [
     {
@@ -46,6 +48,24 @@ export function EquipmentStatCards({ row, loading }: Props) {
       value: loading ? t("common.ellipsis") : formatCount(row?.sport_culture_count, fmt),
       info: t("equipment.infoSportCulture"),
       hint: t("equipment.hintSportCulture"),
+    },
+    {
+      label: t("equipment.restaurants"),
+      value: loading ? t("common.ellipsis") : formatCount(row?.restaurant_count, fmt),
+      info: t("equipment.infoRestaurants"),
+      hint: t("equipment.hintNotScored"),
+    },
+    {
+      label: t("equipment.gpAccess"),
+      value: loading
+        ? t("common.ellipsis")
+        : gpVisits != null
+          ? t("equipment.gpVisits", {
+              count: fmt.formatFrNumber(gpVisits, { maximumFractionDigits: 1 }),
+            })
+          : t("common.emDash"),
+      info: t("equipment.infoGpAccess"),
+      hint: t("equipment.hintNotScored"),
     },
   ];
 

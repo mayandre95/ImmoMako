@@ -721,6 +721,9 @@ paths:
                       type: string
                     sport_culture_count:
                       type: string
+                    restaurant_count:
+                      type: string
+                      description: Not part of the total nor of the score
                   required:
                     - code_commune
                     - equipment_total_count
@@ -941,6 +944,15 @@ paths:
                       nullable: true
                     population:
                       nullable: true
+                    density_type:
+                      type: string
+                      nullable: true
+                      enum:
+                        - dense
+                        - intermediate
+                        - rural
+                    gp_visits_per_inhabitant:
+                      nullable: true
                     equipment_count:
                       nullable: true
                     equipment_per_1000:
@@ -997,6 +1009,16 @@ paths:
           in: query
           description: Budget in euros, with surface
           schema: {}
+        - name: density
+          required: false
+          in: query
+          description: Type of commune
+          schema:
+            enum:
+              - dense
+              - intermediate
+              - rural
+            type: string
         - name: metric
           required: true
           in: query
@@ -1037,6 +1059,16 @@ paths:
           in: query
           description: Budget in euros, with surface
           schema: {}
+        - name: density
+          required: false
+          in: query
+          description: Type of commune
+          schema:
+            enum:
+              - dense
+              - intermediate
+              - rural
+            type: string
         - name: w_safety
           required: false
           in: query
@@ -1109,6 +1141,87 @@ paths:
                       nullable: true
                   required:
                     - code_commune
+      tags: *a3
+  /stats/commune-position:
+    get:
+      operationId: StatsController_communePosition
+      parameters:
+        - name: w_safety
+          required: false
+          in: query
+          description: Weight 0-1
+          schema: {}
+        - name: w_equipment
+          required: false
+          in: query
+          description: Weight 0-1
+          schema: {}
+        - name: w_social
+          required: false
+          in: query
+          description: Weight 0-1
+          schema: {}
+        - name: w_price
+          required: false
+          in: query
+          description: Weight 0-1
+          schema: {}
+        - name: code_commune
+          required: true
+          in: query
+          schema: {}
+      responses:
+        "200":
+          description: Share of other ranked communes with a lower score. Empty list when
+            not ranked.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    density_type:
+                      type: string
+                      nullable: true
+                      enum:
+                        - dense
+                        - intermediate
+                        - rural
+                    national_count:
+                      type: integer
+                    national_better_than_pct:
+                      type: number
+                      nullable: true
+                    peer_count:
+                      type: integer
+                    peer_better_than_pct:
+                      type: number
+                      nullable: true
+                  required:
+                    - national_count
+                    - peer_count
+      tags: *a3
+  /stats/sales-period:
+    get:
+      operationId: StatsController_salesPeriod
+      parameters: []
+      responses:
+        "200":
+          description: First and last day with a usable sale price.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  min_date:
+                    type: string
+                    nullable: true
+                    format: date
+                  max_date:
+                    type: string
+                    nullable: true
+                    format: date
       tags: *a3
   /equipment:
     get:

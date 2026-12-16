@@ -33,7 +33,7 @@ Récapitulatif des tables par source (au-delà de DVF détaillé ci-dessus) :
 | Source | `raw_*` | `stg_*` | `normalized_*` / `dim_*` | Sert dans |
 |---|---|---|---|---|
 | COG (INSEE) | `raw_insee_cog_*` | `stg_cog__*` | `normalized_cog_*` → `dim_location/departement/region` | référentiel de jointure |
-| BPE (INSEE) | `raw_bpe_equipement` | `stg_bpe__equipement` | `normalized_bpe_equipement` → `fact_equipment` | `app_city_equipment_summary` |
+| BPE (INSEE) | `raw_bpe_equipement` | `stg_bpe__equipement` | `normalized_bpe_equipement` → `fact_equipment` ; `normalized_commune_density` | `app_city_equipment_summary`, `app_opportunity_score` (type de commune, hors score) |
 | FiLoSoFi (INSEE) | `raw_filosofi` | `stg_filosofi__indicator` | `normalized_filosofi_commune/iris` | `app_city_social_summary`, `app_iris_social_summary` |
 | **Taux crédit (BCE)** | `raw_interest_rate` | `stg_rates__interest_rate` | `normalized_interest_rate_monthly` | `app_opportunity_score` (capacité d'emprunt) |
 | **Taxe foncière (DGFiP)** | `raw_taxe_fonciere` | `stg_taxe_fonciere` | `normalized_taxe_fonciere_commune` | `app_opportunity_score` (charges) |
@@ -41,9 +41,11 @@ Récapitulatif des tables par source (au-delà de DVF détaillé ci-dessus) :
 | **RP-CSP (INSEE)** | `raw_rp_csp` | `stg_rp__csp` | `normalized_rp_csp_commune` | `app_opportunity_score` (diversité CSP) |
 | **Délinquance (SSMSI)** | `raw_delinquance` | `stg_delinquance` | `normalized_delinquance_commune` | `app_opportunity_score` (sécurité) |
 | **Codes postaux (La Poste)** | `raw_code_postal` | `stg_codes_postaux` | `dim_commune_postal` | recherche par code postal |
+| **Accès aux généralistes (DREES)** | `raw_apl` | `stg_apl` | `normalized_apl_commune` | `app_opportunity_score` (affiché, hors score) |
 
 > Le mart transversal `app_opportunity_score` (une ligne par commune) **combine** DVF, FiLoSoFi,
 > BPE, taux BCE, taxe foncière, QPV, RP-CSP et délinquance en un score composite pondérable.
+> Le type de commune et l'accès aux généralistes y sont joints sans entrer dans le score.
 > Détail du calcul : [`scores_explain_fr.md`](scores_explain_fr.md).
 
 ## Habitudes de conception

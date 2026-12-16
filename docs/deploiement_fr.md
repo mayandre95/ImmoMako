@@ -38,7 +38,7 @@ Publie temporairement le port Postgres pour charger depuis l'hôte, puis retire-
 # ajoute temporairement sous le service postgres :  ports: ["5432:5432"]
 cd data_platform
 ./scripts/bootstrap_venv.sh
-POSTGRES_PASSWORD="$POSTGRES_PASSWORD" ./scripts/load_all_default.sh        # DVF, COG, BPE, FiLoSoFi, taux, taxe, QPV, RP, délinquance, codes postaux + dbt
+POSTGRES_PASSWORD="$POSTGRES_PASSWORD" ./scripts/load_all_default.sh        # DVF, COG, BPE, FiLoSoFi, taux, taxe, QPV, RP, délinquance, codes postaux, APL + dbt
 ```
 Astuce essais rapides : `DVF_MAX_ROWS=50000 SKIP_DBT=1 ./scripts/load_all_default.sh`.
 
@@ -56,8 +56,3 @@ docker compose -f docker-compose.prod.yml up -d --build
 | **Postgres** | Neon / Supabase / Render Postgres (activer l'extension **PostGIS**) |
 
 Avec un Postgres managé, pointe `POSTGRES_*` de l'API dessus et exécute l'étape 4 contre lui.
-
-## Fichiers ajoutés
-- `backend/Dockerfile`, `backend/.dockerignore`
-- `frontend/Dockerfile`, `frontend/.dockerignore`
-- `docker-compose.prod.yml`

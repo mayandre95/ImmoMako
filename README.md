@@ -1,11 +1,42 @@
 # ImmoMako
 
+[![CI](https://github.com/mayandre95/ImmoMako/actions/workflows/ci.yml/badge.svg)](https://github.com/mayandre95/ImmoMako/actions/workflows/ci.yml)
+
 > Où acheter en France selon son budget réel, l'équilibre social et le cadre de vie ?
 
 ImmoMako croise des données publiques françaises (ventes immobilières, revenus, taux de crédit,
 équipements, sécurité) au niveau de la commune, et les expose dans une application cartographique.
+La chaîne est complète : ingestion, modélisation, tests, orchestration, API et interface.
 
-> 🚧 Projet en cours de refonte : le README complet (résultats, captures, limites) est à venir.
+**Technologies** : Python, SQL, dbt, PostgreSQL/PostGIS, Airflow, Docker, GitHub Actions, NestJS, Next.js.
+
+![Classement des communes selon le budget et les priorités](docs/images/classement.png)
+
+## Résultats
+
+Chargement national, ventes de 2021 à 2025 :
+
+- 20,4 millions de lignes DVF, pour 34 920 communes ;
+- 19 062 communes classées. La plupart des autres ont moins de 5 ventes sur un an ;
+- la note avantage les petites communes, moins chères et moins exposées à la délinquance :
+
+| Type de commune (INSEE) | Communes classées | Note médiane | Prix médian au m² |
+|---|---|---|---|
+| Urbain dense | 713 | 21,5 / 100 | 3 201 € |
+| Densité intermédiaire | 3 150 | 34,6 / 100 | 2 242 € |
+| Rural | 15 199 | 54,2 / 100 | 1 329 € |
+
+C'est pourquoi le classement se filtre par type de commune. Parmi les villes denses de plus de
+20 000 habitants, les mieux notées avec les réglages conseillés sont Montbéliard, Saint-Étienne,
+Belfort, Roanne et Perpignan. Toulouse dépasse seulement 4 % des communes de France, mais 44 % des
+communes denses.
+
+<details>
+<summary>Voir la fiche d'une commune</summary>
+
+![Fiche de Toulouse : ventes, indicateurs sociaux et services](docs/images/fiche-commune.png)
+
+</details>
 
 ## Architecture
 
@@ -19,10 +50,18 @@ flowchart LR
 
 | Dossier | Rôle |
 |---|---|
-| `data_platform/` | Ingestion Python, modèles dbt, DAGs Airflow, warehouse PostgreSQL |
-| `backend/` | API NestJS qui sert les marts (Swagger sur `/docs`) |
-| `frontend/` | Application Next.js (carte, classement, tableaux de bord) |
-| `docs/` | Flux de données, orchestration, indicateurs, déploiement |
+| [`data_platform/`](data_platform/) | Ingestion Python, modèles dbt, DAGs Airflow, warehouse PostgreSQL |
+| [`backend/`](backend/) | API NestJS qui sert les marts (Swagger sur `/docs`) |
+| [`frontend/`](frontend/) | Application Next.js (carte, classement, tableaux de bord) |
+| [`docs/`](docs/) | Flux de données, orchestration, indicateurs, déploiement |
+
+Quelques choix techniques :
+
+- **Chargements sûrs** : chaque source est remplacée dans une seule transaction. Si un téléchargement
+  échoue, les anciennes données restent en place.
+- **Volume** : les ventes sont chargées avec `COPY`, toutes les années dans la même transaction.
+- **Qualité** : 116 tests dbt et 109 tests Python, sur une base séparée.
+- **Intégration continue** : données, imports Airflow, API et application sont testés à chaque push sur `main`.
 
 ## Sources de données
 
@@ -32,6 +71,8 @@ flowchart LR
 | COG | INSEE | référentiel communes, départements, régions |
 | FiLoSoFi | INSEE | revenu médian, taux de pauvreté |
 | BPE | INSEE | services du quotidien (écoles, santé, commerces, sport, culture) |
+| Accès aux généralistes (APL) | DREES | consultations accessibles par habitant |
+| Grille de densité | INSEE, via la BPE | type de commune : dense, intermédiaire, rural |
 | Recensement, CSP | INSEE | diversité socioprofessionnelle |
 | QPV | ANCT | quartiers prioritaires |
 | Taux de crédit immobilier (MIR) | BCE | capacité d'emprunt |
@@ -41,6 +82,10 @@ flowchart LR
 
 URLs et provenance : [`data_platform/README.md`](data_platform/README.md) et
 [`data_platform/data/raw/SOURCES.md`](data_platform/data/raw/SOURCES.md).
+
+Les conditions d'utilisation des DVF interdisent d'identifier les personnes et d'indexer les ventes dans
+les moteurs de recherche. L'extrait fourni ne contient donc ni adresse ni numéro de parcelle, et
+l'application refuse l'indexation.
 
 ## Choix et limites
 
@@ -54,6 +99,28 @@ habitant (15 %) et sécurité (10 %).
 | La mixité sociale mesure seulement la diversité des catégories socioprofessionnelles | Noter le revenu ou la pauvreté ferait monter les communes riches, pas les communes mixtes. Ces chiffres sont affichés, sans compter dans le score. |
 | Une commune n'est classée que si ses quatre critères sont connus, avec au moins 5 ventes sur un an | Une note calculée sur des données manquantes serait trompeuse. L'application affiche la raison. |
 | Paris, Lyon et Marseille sont classées par arrondissement | Les prix varient trop dans ces villes pour une seule note. |
+| Le score utilise les 12 derniers mois de ventes, même si la période affichée change | Un acheteur paie le prix d'aujourd'hui, et les autres sources n'ont qu'une seule année. |
+| La note reste nationale, avec en plus une comparaison entre communes du même type | Des poids différents selon la taille donneraient des notes impossibles à comparer. |
+| Les restaurants sont affichés, mais ne comptent pas | Leur nombre suit surtout le tourisme, pas la vie quotidienne. |
+
+### Un biais corrigé : le comptage des soignants
+
+La base des équipements compte une école par lieu, mais les soignants libéraux un par un : un cabinet
+de cinq infirmiers pesait autant que cinq écoles. La santé représentait ainsi 44 % des équipements.
+Trois méthodes ont été comparées sur toute la France, pour les généralistes, dentistes, infirmiers et
+kinésithérapeutes :
+
+| Méthode | Unités comptées | Part de la santé | Défaut |
+|---|---|---|---|
+| Chaque soignant | 298 267 | 44 % | favorise les communes qui concentrent les cabinets |
+| **Une fois par métier et par adresse** (retenue) | 143 686 | 29 % | ignore la taille du cabinet |
+| Une fois par adresse | 121 968 | 27 % | une maison de santé avec médecin et dentiste ne compte que pour un |
+
+La méthode retenue mesure la variété des services proches. Elle ne dit pas s'il est facile d'obtenir un
+rendez-vous : la fiche affiche donc aussi l'accès aux généralistes calculé par la DREES, hors score. Un
+test dbt vérifie que chaque cabinet n'est compté qu'une fois.
+
+### Couverture et limites
 
 **Couverture.** Les 101 départements sont affichés, mais certaines données ne sont pas publiées partout :
 
@@ -71,18 +138,25 @@ communes touristiques sont pénalisées. Dans les petites communes, quelques ven
 
 Détail des calculs : [`docs/scores_explain_fr.md`](docs/scores_explain_fr.md).
 
-## Démarrage rapide (données d'exemple)
+## Essayer le projet
 
-Prérequis : Docker et Python 3.9+.
+Prérequis : Docker démarré, Python 3.9+ et `make`. Sous Windows, passer par WSL.
 
 ```bash
 make demo
 ```
 
 Cette commande démarre PostgreSQL, charge un extrait réel des sources (90 communes, 20 ventes au plus par
-commune), construit et teste les
-modèles dbt, puis lance l'application sur <http://localhost:3000> et l'API sur
-<http://localhost:3001/docs>. `make stop` arrête tout, `make help` liste les autres commandes.
+commune et par an), construit et teste les modèles dbt, puis lance l'application sur <http://localhost:3000> et l'API sur
+<http://localhost:3001/docs>. Il suffit ensuite de créer un compte local avec n'importe quelle adresse.
+`make stop` arrête tout, `make help` liste les autres commandes.
+
+Pour toute la France, `make data` télécharge et charge les sources complètes à la place de l'extrait
+(environ 15 minutes et 20 Go de disque), puis `make app` lance l'application.
+Si un site public est en panne, le message d'erreur donne la commande pour reprendre à la bonne étape.
+
+Les ventes s'arrêtent au 31 décembre 2025 : c'est la dernière version publiée avec les coordonnées GPS
+(vérifié en décembre 2026).
 
 Lancement étape par étape : [`docs/lancement_projet_fr.md`](docs/lancement_projet_fr.md).
 
@@ -93,6 +167,9 @@ make test      # loaders (pytest) et modèles dbt, sur une base isolée
 make test-app  # API (Jest) et application (Vitest), nécessite Node.js 20+
 ```
 
-## Origine du projet
+## Origine et licence
 
-Projet réalisé à l'origine en groupe, repris et finalisé individuellement.
+ImmoMako est parti d'un projet scolaire réalisé en groupe, que j'ai ensuite repris, corrigé et terminé seul.
+
+Le code est publié pour consultation, sans licence de réutilisation. Les données restent soumises aux
+conditions de leurs producteurs, Licence Ouverte pour la plupart.

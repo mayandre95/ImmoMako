@@ -1,7 +1,8 @@
 "use client";
 
-import type { MissingData, OpportunityScoreRow, ScoreWeights } from "@/api";
+import type { DensityType, MissingData, OpportunityScoreRow, ScoreWeights } from "@/api";
 import { MetricRow } from "@/components/ui/MetricRow";
+import { useCommunePosition } from "@/hooks/use-commune-position";
 import { parseNumeric } from "@/lib/format";
 import type { MessageKey } from "@/lib/i18n";
 import { useFormat, useLocale } from "@/lib/locale-context";
@@ -17,6 +18,12 @@ const MISSING_DATA_KEYS: Record<MissingData, MessageKey> = {
   safety: "missing.safety",
 };
 
+const PEERS_KEYS: Record<DensityType, MessageKey> = {
+  dense: "density.peersDense",
+  intermediate: "density.peersIntermediate",
+  rural: "density.peersRural",
+};
+
 type Props = {
   row: OpportunityScoreRow | null;
   loading?: boolean;
@@ -28,6 +35,8 @@ type Props = {
 export function ScoreRows({ row, loading, weights }: Props) {
   const { t } = useLocale();
   const fmt = useFormat();
+  const shares = normaliseWeights(weights ?? DEFAULT_WEIGHTS);
+  const position = useCommunePosition(row?.is_ranked ? row.code_commune : undefined, shares);
 
   if (!loading && row && !row.is_ranked) {
     const split = row.missing_data.includes("split_by_arrondissement");
@@ -46,7 +55,6 @@ export function ScoreRows({ row, loading, weights }: Props) {
     );
   }
 
-  const shares = normaliseWeights(weights ?? DEFAULT_WEIGHTS);
   const formatValue = (score: number | null) =>
     loading
       ? t("common.ellipsis")
@@ -70,6 +78,18 @@ export function ScoreRows({ row, loading, weights }: Props) {
         loading={loading}
         highlight
       />
+      {!loading && position?.density_type && position.peer_better_than_pct != null ? (
+        <MetricRow
+          label={t("density.similar")}
+          value={fmt.formatPercent(position.peer_better_than_pct, 0)}
+          info={t("density.infoSimilar", {
+            share: fmt.formatPercent(position.national_better_than_pct, 0),
+          })}
+          hint={t(PEERS_KEYS[position.density_type], {
+            count: fmt.formatFrNumber(position.peer_count),
+          })}
+        />
+      ) : null}
       <MetricRow
         label={t("weights.price")}
         value={formatValue(parseNumeric(row?.price_score))}

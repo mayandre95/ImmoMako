@@ -82,15 +82,17 @@ cd data_platform
 # Données d'EXEMPLE (`data/sample`) + dbt — pour le dev local
 ./scripts/load_sample_demo.sh
 
-# Données de PRODUCTION (URLs publiques par défaut) + dbt refresh
+# Données NATIONALES complètes (URLs publiques par défaut) + dbt. Équivalent : make data
 ./scripts/postgres_up.sh
 ./scripts/load_all_default.sh
-#   options : DVF_MAX_ROWS=100000  BPE_TYPEQU_FILTER=C101,C102,…  SKIP_DBT=1
+# Reprendre après une panne, à partir d'une étape : make data START_FROM=filosofi_iris
+#   options : DVF_YEARS="2024 2025"  DVF_MAX_ROWS=100000 (par année)  SKIP_DBT=1
 ```
 
 > `load_all_default.sh` charge désormais **toutes** les sources avec leurs URLs
 > par défaut (taux crédit BCE, taxe foncière, QPV,
-> RP-CSP, délinquance, codes postaux).
+> RP-CSP, délinquance, codes postaux, accès aux généralistes). Les ventes couvrent 2021 à 2025, un
+> fichier par an, chargés dans la même transaction. Chaque source est essayée cinq fois.
 
 Chargement d'**une** source à la main (chaque loader accepte `url` / `file` / `sample` ;
 `--help` sur chacun) :
@@ -124,6 +126,9 @@ sous-commandes `url` / `file` / `sample` :
 
 # Codes postaux — La Poste/Etalab → raw_code_postal
 ./scripts/load_codes_postaux.sh  url --url 'https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw' --truncate
+
+# Accès aux médecins généralistes (APL) — DREES, classeur Excel → raw_apl
+./scripts/load_apl.sh            url --url 'https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_medecins_generalistes_xlsx' --truncate
 ```
 
 ### Faire tourner dbt
@@ -143,7 +148,7 @@ Planifie les ingestions + le refresh dbt. Détails et schémas : `docs/airflow_p
 > Les DAGs de domaine sont maintenant **5** — `immomako_referentiels` (COG,
 > BPE, **codes postaux**), `immomako_logement`, `immomako_demo` (Filosofi,
 > **QPV**, **RP-CSP**), `immomako_emprunt` (**taux crédit BCE**, **taxe
-> foncière**, schedule `0 6 1 * *`) et `immomako_cadre_vie` (**délinquance**,
+> foncière**, schedule `0 6 1 * *`) et `immomako_cadre_vie` (**délinquance**, **accès aux généralistes**,
 > schedule `0 7 1 * *`) — plus le DAG terminal `gold_refresh`. Chaque
 > source suit `check_source → load_* → trigger_gold_refresh`.
 > Les URLs sont centralisées dans le dict `SOURCES` de

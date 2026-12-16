@@ -27,13 +27,17 @@ export function formatEuro(
   return `${formatFrNumber(Math.round(n), undefined, locale)} €`;
 }
 
-const SHORT_MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
+const SHORT_MONTHS: Record<Locale, string[]> = {
+  fr: [
+    "janv.", "févr.", "mars", "avr.", "mai", "juin",
+    "juil.", "août", "sept.", "oct.", "nov.", "déc.",
+  ],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
 
 /**
- * 30-01-2025 in French, 30 Jan 2025 in English: British and American readers order numeric dates
- * differently. Reads the calendar day as is, without any time zone conversion.
+ * 30 janv. 2025 in French, 30 Jan 2025 in English: the month in letters cannot be mistaken for the
+ * day. Reads the calendar day as is, without any time zone conversion.
  */
 export function formatDate(
   iso: string | null | undefined,
@@ -42,9 +46,7 @@ export function formatDate(
   const match = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return getMessages(locale).common.emDash;
   const [, year, month, day] = match;
-  return locale === "fr"
-    ? `${day}-${month}-${year}`
-    : `${Number(day)} ${SHORT_MONTHS[Number(month) - 1]} ${year}`;
+  return `${Number(day)} ${SHORT_MONTHS[locale][Number(month) - 1]} ${year}`;
 }
 
 /** First and last day, one per line so that a date is never cut in two. */

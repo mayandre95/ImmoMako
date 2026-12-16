@@ -1,54 +1,55 @@
-typequ,label,equipment_category
-C107,École maternelle,education
-C108,École primaire,education
-C109,École élémentaire,education
-C201,Collège,education
-C301,Lycée d'enseignement général et/ou technologique,education
-C302,Lycée d'enseignement professionnel,education
-C303,Lycée d'enseignement technique et/ou professionnel agricole,education
-D101,Établissement de soins de courte durée,health
-D106,Urgences,health
-D107,Maternité,health
-D108,Centre de santé,health
-D113,Maison de santé pluridisciplinaire,health
-D265,Médecin généraliste,health
-D277,Chirurgien dentiste,health
-D279,Masseur kinésithérapeute,health
-D281,Infirmier,health
-D302,Laboratoire d'analyses et de biologie médicale,health
-D307,Pharmacie,health
-A206,Bureau de poste,commerce
-A207,Relais poste,commerce
-A208,Agence postale,commerce
-B104,Hypermarché et grand magasin,commerce
-B105,Supermarché et magasin multi-commerce,commerce
-B201,Supérette,commerce
-B202,Épicerie,commerce
-B204,Boucherie charcuterie,commerce
-B205,Produits surgelés,commerce
-B206,Poissonnerie,commerce
-B207,Boulangerie-pâtisserie,commerce
-B208,Commerce spécialisé en fruits et légumes,commerce
-B209,Commerce de boissons,commerce
-B210,Autres commerces alimentaires,commerce
-B325,Papeterie et presse,commerce
-F101,Bassin de natation,sport_culture
-F102,Boulodrome,sport_culture
-F103,Tennis,sport_culture
-F107,Athlétisme,sport_culture
-F109,Parcours sportif/santé,sport_culture
-F111,Plateaux et terrains de jeux extérieurs,sport_culture
-F113,Terrains de grands jeux,sport_culture
-F114,Salles de combat,sport_culture
-F116,Salles non spécialisées,sport_culture
-F120,Salles de remise en forme,sport_culture
-F121,"Salles multisports, gymnases",sport_culture
-F127,Structure artificielle d'escalade,sport_culture
-F128,Équipements de cyclisme,sport_culture
-F129,Salles spécialisées,sport_culture
-F130,Skatepark & vélo-freestyle,sport_culture
-F303,Cinéma,sport_culture
-F305,Conservatoire,sport_culture
-F307,Bibliothèque,sport_culture
-F312,Exposition et médiation culturelle,sport_culture
-F315,Arts du spectacle,sport_culture
+typequ,label,equipment_category,count_once_per_address
+C107,École maternelle,education,false
+C108,École primaire,education,false
+C109,École élémentaire,education,false
+C201,Collège,education,false
+C301,Lycée d'enseignement général et/ou technologique,education,false
+C302,Lycée d'enseignement professionnel,education,false
+C303,Lycée d'enseignement technique et/ou professionnel agricole,education,false
+D101,Établissement de soins de courte durée,health,false
+D106,Urgences,health,false
+D107,Maternité,health,false
+D108,Centre de santé,health,false
+D113,Maison de santé pluridisciplinaire,health,false
+D265,Médecin généraliste,health,true
+D277,Chirurgien dentiste,health,true
+D279,Masseur kinésithérapeute,health,true
+D281,Infirmier,health,true
+D302,Laboratoire d'analyses et de biologie médicale,health,false
+D307,Pharmacie,health,false
+A206,Bureau de poste,commerce,false
+A207,Relais poste,commerce,false
+A208,Agence postale,commerce,false
+B104,Hypermarché et grand magasin,commerce,false
+B105,Supermarché et magasin multi-commerce,commerce,false
+B201,Supérette,commerce,false
+B202,Épicerie,commerce,false
+B204,Boucherie charcuterie,commerce,false
+B205,Produits surgelés,commerce,false
+B206,Poissonnerie,commerce,false
+B207,Boulangerie-pâtisserie,commerce,false
+B208,Commerce spécialisé en fruits et légumes,commerce,false
+B209,Commerce de boissons,commerce,false
+B210,Autres commerces alimentaires,commerce,false
+B325,Papeterie et presse,commerce,false
+F101,Bassin de natation,sport_culture,false
+F102,Boulodrome,sport_culture,false
+F103,Tennis,sport_culture,false
+F107,Athlétisme,sport_culture,false
+F109,Parcours sportif/santé,sport_culture,false
+F111,Plateaux et terrains de jeux extérieurs,sport_culture,false
+F113,Terrains de grands jeux,sport_culture,false
+F114,Salles de combat,sport_culture,false
+F116,Salles non spécialisées,sport_culture,false
+F120,Salles de remise en forme,sport_culture,false
+F121,"Salles multisports, gymnases",sport_culture,false
+F127,Structure artificielle d'escalade,sport_culture,false
+F128,Équipements de cyclisme,sport_culture,false
+F129,Salles spécialisées,sport_culture,false
+F130,Skatepark & vélo-freestyle,sport_culture,false
+F303,Cinéma,sport_culture,false
+F305,Conservatoire,sport_culture,false
+F307,Bibliothèque,sport_culture,false
+F312,Exposition et médiation culturelle,sport_culture,false
+F315,Arts du spectacle,sport_culture,false
+A504,Restaurant,restaurant,false

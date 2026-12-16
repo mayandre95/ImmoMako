@@ -117,7 +117,7 @@ export function DatasetCard({
           ) : null}
         </div>
         {toolbar ? <div className="mt-3">{toolbar}</div> : null}
-        <div className="mt-4 grid flex-1 grid-cols-2 gap-x-3 gap-y-3">{children}</div>
+        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3">{children}</div>
       </div>
     </article>
   );

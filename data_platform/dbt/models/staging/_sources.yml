@@ -87,3 +87,10 @@ sources:
             description: Commune INSEE code (5 chars).
           - name: code_postal
             description: 5-digit postal code.
+      - name: raw_apl
+        description: DREES accessibility to general practitioners (APL), one row per commune.
+        columns:
+          - name: raw_id
+            description: Surrogate key for one landed row.
+          - name: codgeo
+            description: Commune INSEE code (arrondissements for Paris, Lyon and Marseille).

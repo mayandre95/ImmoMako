@@ -43,17 +43,16 @@ describe('dvf-filters', () => {
     expect(values).toEqual(['75056', '75', '2020-01-01', '2020-12-31']);
   });
 
-  it('buildMutationPriceWhere uses EXISTS for type_local', () => {
+  it.each([
+    ['Appartement', 'm.has_apartment'],
+    ['Maison', 'm.has_house'],
+    ['Local industriel', 'FALSE'],
+  ])('buildMutationPriceWhere filters %s sales', (typeLocal, condition) => {
     const values: unknown[] = [];
-    const where = buildMutationPriceWhere(
-      'm',
-      { typeLocal: 'Appartement' },
-      collect(values),
-    );
+    const where = buildMutationPriceWhere('m', { typeLocal }, collect(values));
 
-    expect(where.join(' ')).toContain('EXISTS');
-    expect(where.join(' ')).toContain('normalized_dvf_transaction');
-    expect(values).toEqual(['Appartement']);
+    expect(where).toContain(condition);
+    expect(values).toEqual([]);
   });
 
   it('buildDwellingLineWhere defaults to Vente and dwelling types', () => {

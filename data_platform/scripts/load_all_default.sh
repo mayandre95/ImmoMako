@@ -3,8 +3,9 @@
 # Override any URL via environment variables (see below).
 # Assumes Postgres is up (scripts/postgres_up.sh).
 #
-# Warning: DVF national full.csv.gz is large (~500 MB compressed, long download/load).
-# Set SKIP_DBT=1 to only load raw tables; DVF_MAX_ROWS to cap ingestion for trials.
+# Warning: five years of national sales are large (~540 MB to download, 20 million lines).
+# After a failure, START_FROM=<step> resumes without loading everything again.
+# Set SKIP_DBT=1 to only load raw tables; DVF_MAX_ROWS to cap the lines of each year for trials.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=/dev/null
@@ -14,8 +15,15 @@ immomako_require_venv_python
 immomako_activate_venv
 
 # --- Default public URLs (override with env vars) ---
-# DVF: geo-DVF April 2026 release (transactions through 2025).
-: "${DVF_CSV_URL:=https://files.data.gouv.fr/geo-dvf/latest/csv/2025/full.csv.gz}"
+# DVF: one geo-DVF file per year. The source keeps five years: adjust DVF_YEARS after a release.
+: "${DVF_YEARS:=2021 2022 2023 2024 2025}"
+DVF_URLS=()
+for year in $DVF_YEARS; do
+  DVF_URLS+=("https://files.data.gouv.fr/geo-dvf/latest/csv/${year}/full.csv.gz")
+done
+if [[ -n "${DVF_CSV_URL:-}" ]]; then
+  read -r -a DVF_URLS <<<"$DVF_CSV_URL"  # one or several URLs, separated by spaces
+fi
 # COG: Code officiel géographique au 1er janvier 2026.
 : "${COG_COMMUNE_URL:=https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv}"
 : "${COG_DEPARTEMENT_URL:=https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv}"
@@ -41,6 +49,8 @@ immomako_activate_venv
 : "${DELINQUANCE_URL:=https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260326-124144/donnee-data.gouv-2025-geographie2025-produit-le2026-02-03.csv.gz}"
 # La Poste base officielle des codes postaux (commune INSEE <-> code postal).
 : "${CODE_POSTAL_URL:=https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw}"
+# DREES: access to general practitioners (APL), shown next to the score.
+: "${APL_URL:=https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_medecins_generalistes_xlsx}"
 
 # Optional: limit DVF rows during trials (unset = full file)
 # ${arr[@]+...} below: macOS ships Bash 3.2, where expanding an empty array fails under set -u.
@@ -55,65 +65,62 @@ if [[ -n "${BPE_TYPEQU_FILTER:-}" ]]; then
   BPE_EXTRA+=(--typequ-filter "$BPE_TYPEQU_FILTER")
 fi
 
-echo "==> DVF (geo-DVF national)"
-echo "    $DVF_CSV_URL"
-"$SCRIPT_DIR/load_dvf.sh" url --url "$DVF_CSV_URL" --truncate ${DVF_EXTRA[@]+"${DVF_EXTRA[@]}"}
+# Steps in order. START_FROM=<step> skips the steps before it, to resume after a failure.
+STEPS="dvf cog_communes cog_departements cog_regions bpe filosofi_communes filosofi_legacy filosofi_iris
+rates taxe_fonciere qpv rp_csp delinquance codes_postaux apl dbt"
+: "${START_FROM:=dvf}"
+if [[ " $(echo $STEPS) " != *" $START_FROM "* ]]; then
+  echo "error: unknown START_FROM '$START_FROM'. Steps:" $STEPS >&2
+  exit 1
+fi
+: "${RETRY_DELAY:=15}"  # seconds before the second attempt, doubled each time
+started=0
 
-echo "==> COG communes"
-echo "    $COG_COMMUNE_URL"
-"$SCRIPT_DIR/load_cog.sh" url --url "$COG_COMMUNE_URL" --truncate
+# run_step <step> <title> <script> <args...>
+# Public sites fail now and then: try five times over about four minutes. A failed load changes nothing.
+run_step() {
+  local step=$1 title=$2 script=$3 attempt delay=$RETRY_DELAY
+  shift 3
+  if [[ "$step" == "$START_FROM" ]]; then started=1; fi
+  if ((!started)); then
+    echo "==> $title: skipped (START_FROM=$START_FROM)"
+    return 0
+  fi
+  echo "==> $title"
+  for attempt in 1 2 3 4 5; do
+    if "$SCRIPT_DIR/$script" "$@"; then return 0; fi
+    if ((attempt < 5)); then
+      echo "warning: $title failed, new attempt in $delay s" >&2
+      sleep "$delay"
+      delay=$((delay * 2))
+    fi
+  done
+  echo "error: $title failed five times. The steps before it are loaded." >&2
+  echo "Try again later from this step: make data START_FROM=$step" >&2
+  return 1
+}
 
-echo "==> COG départements"
-echo "    $COG_DEPARTEMENT_URL"
-"$SCRIPT_DIR/load_cog.sh" url --url "$COG_DEPARTEMENT_URL" --truncate
-
-echo "==> COG régions"
-echo "    $COG_REGION_URL"
-"$SCRIPT_DIR/load_cog.sh" url --url "$COG_REGION_URL" --truncate
-
-echo "==> BPE (équipements)"
-echo "    $BPE_URL"
-"$SCRIPT_DIR/load_bpe.sh" url --url "$BPE_URL" --truncate "${BPE_EXTRA[@]}"
-
-echo "==> FiLoSoFi communes (Filosofi 2, tidy)"
-echo "    $FILOSOFI_COMMUNE_URL"
-"$SCRIPT_DIR/load_filosofi.sh" url-v2 --url "$FILOSOFI_COMMUNE_URL" --truncate
-
+run_step dvf "DVF (geo-DVF national)" load_dvf.sh url --url "${DVF_URLS[@]}" --truncate ${DVF_EXTRA[@]+"${DVF_EXTRA[@]}"}
+run_step cog_communes "COG communes" load_cog.sh url --url "$COG_COMMUNE_URL" --truncate
+run_step cog_departements "COG départements" load_cog.sh url --url "$COG_DEPARTEMENT_URL" --truncate
+run_step cog_regions "COG régions" load_cog.sh url --url "$COG_REGION_URL" --truncate
+run_step bpe "BPE (équipements)" load_bpe.sh url --url "$BPE_URL" --truncate "${BPE_EXTRA[@]}"
+run_step filosofi_communes "FiLoSoFi communes (Filosofi 2, tidy)" load_filosofi.sh url-v2 --url "$FILOSOFI_COMMUNE_URL" --truncate
+if [[ "$START_FROM" == filosofi_legacy ]]; then started=1; fi
 if [[ -n "${FILOSOFI_LEGACY_COMMUNE_URL:-}" ]]; then
-  echo "==> FiLoSoFi communes (legacy wide)"
-  echo "    $FILOSOFI_LEGACY_COMMUNE_URL"
-  "$SCRIPT_DIR/load_filosofi.sh" url-wide --url "$FILOSOFI_LEGACY_COMMUNE_URL" --truncate
+  run_step filosofi_legacy "FiLoSoFi communes (legacy wide)" load_filosofi.sh url-wide --url "$FILOSOFI_LEGACY_COMMUNE_URL" --truncate
 fi
-
+if [[ "$START_FROM" == filosofi_iris ]]; then started=1; fi
 if [[ -n "${FILOSOFI_IRIS_URL:-}" ]]; then
-  echo "==> FiLoSoFi IRIS (legacy wide)"
-  echo "    $FILOSOFI_IRIS_URL"
-  "$SCRIPT_DIR/load_filosofi.sh" url-wide --url "$FILOSOFI_IRIS_URL" --truncate
+  run_step filosofi_iris "FiLoSoFi IRIS (legacy wide)" load_filosofi.sh url-wide --url "$FILOSOFI_IRIS_URL" --truncate
 fi
-
-echo "==> Taux de crédit immobilier (BCE MIR)"
-echo "    $RATES_CSV_URL"
-"$SCRIPT_DIR/load_rates.sh" url --url "$RATES_CSV_URL" --truncate
-
-echo "==> Taxe foncière (DGFiP)"
-echo "    $TAXE_FONCIERE_URL"
-"$SCRIPT_DIR/load_taxe_fonciere.sh" url --url "$TAXE_FONCIERE_URL" --truncate
-
-echo "==> QPV (ANCT)"
-echo "    $QPV_URL"
-"$SCRIPT_DIR/load_qpv.sh" url --url "$QPV_URL" --truncate
-
-echo "==> INSEE RP — CSP (activité des résidents)"
-echo "    $RP_CSP_URL"
-"$SCRIPT_DIR/load_rp_csp.sh" url --url "$RP_CSP_URL" --truncate
-
-echo "==> Délinquance communale (SSMSI)"
-echo "    $DELINQUANCE_URL"
-"$SCRIPT_DIR/load_delinquance.sh" url --url "$DELINQUANCE_URL" --truncate
-
-echo "==> Codes postaux (La Poste)"
-echo "    $CODE_POSTAL_URL"
-"$SCRIPT_DIR/load_codes_postaux.sh" url --url "$CODE_POSTAL_URL" --truncate
+run_step rates "Taux de crédit immobilier (BCE MIR)" load_rates.sh url --url "$RATES_CSV_URL" --truncate
+run_step taxe_fonciere "Taxe foncière (DGFiP)" load_taxe_fonciere.sh url --url "$TAXE_FONCIERE_URL" --truncate
+run_step qpv "QPV (ANCT)" load_qpv.sh url --url "$QPV_URL" --truncate
+run_step rp_csp "INSEE RP — CSP (activité des résidents)" load_rp_csp.sh url --url "$RP_CSP_URL" --truncate
+run_step delinquance "Délinquance communale (SSMSI)" load_delinquance.sh url --url "$DELINQUANCE_URL" --truncate
+run_step codes_postaux "Codes postaux (La Poste)" load_codes_postaux.sh url --url "$CODE_POSTAL_URL" --truncate
+run_step apl "Accès aux médecins généralistes (DREES)" load_apl.sh url --url "$APL_URL" --truncate
 
 if [[ "${SKIP_DBT:-}" == "1" ]]; then
   echo "done: production sources loaded (SKIP_DBT=1, dbt skipped)."

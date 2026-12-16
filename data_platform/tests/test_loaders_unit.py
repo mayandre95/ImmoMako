@@ -130,6 +130,15 @@ class TestBpeUnit:
         assert tup[3] == "2022"
         assert tup[7] == "C101"
         assert tup[10] == "Bonne"
+        assert tup[11:] == (None,) * 7  # older files have no address, position nor density
+
+    def test_row_tuple_keeps_address_position_and_density(self, bpe_loader):
+        row = {
+            "TYPEQU": "D265", "NUMVOIE": "12", "INDREP": "B", "TYPVOIE": "RUE", "LIBVOIE": "DU PORT",
+            "LONGITUDE": "1.44", "LATITUDE": "43.6", "DENS3": "1",
+        }
+        tup = bpe_loader._row_tuple("bpe.csv", 1, 2025, row)
+        assert tup[11:] == ("12", "B", "RUE", "DU PORT", "1.44", "43.6", "1")
 
     def test_open_csv_stream_reads_semicolon_fixture(self, bpe_loader):
         path = FIXTURES / "bpe_sample.csv"
@@ -157,6 +166,47 @@ class TestBpeUnit:
             assert rows[0]["TYPEQU"] == "C101"
         finally:
             handle.close()
+
+
+class TestAplUnit:
+    MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
+    def workbook(self, *sheet_names: str, title: str = "APL aux médecins généralistes") -> bytes:
+        strings = ["Code commune", "Commune", title, "01001", "L'Abergement", "nb / habitant"]
+        sheet = (
+            f'<worksheet xmlns="{self.MAIN}"><sheetData>'
+            '<row><c r="A8" t="s"><v>0</v></c><c r="B8" t="s"><v>1</v></c><c r="C8" t="s"><v>2</v></c></row>'
+            '<row><c r="C9" t="s"><v>5</v></c></row>'
+            '<row><c r="A10" t="s"><v>3</v></c><c r="B10" t="s"><v>4</v></c><c r="C10"><v>{value}</v></c></row>'
+            "</sheetData></worksheet>"
+        )
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as zf:
+            zf.writestr("xl/workbook.xml", f'<workbook xmlns="{self.MAIN}" xmlns:r="{self.REL}"><sheets>' + "".join(
+                f'<sheet name="{name}" r:id="r{i}"/>' for i, name in enumerate(sheet_names)
+            ) + "</sheets></workbook>")
+            zf.writestr("xl/_rels/workbook.xml.rels", "<Relationships>" + "".join(
+                f'<Relationship Id="r{i}" Target="worksheets/sheet{i}.xml"/>' for i in range(len(sheet_names))
+            ) + "</Relationships>")
+            zf.writestr("xl/sharedStrings.xml", f'<sst xmlns="{self.MAIN}">' + "".join(
+                f"<si><t>{s}</t></si>" for s in strings
+            ) + "</sst>")
+            for i in range(len(sheet_names)):
+                zf.writestr(f"xl/worksheets/sheet{i}.xml", sheet.replace("{value}", str(i)))
+        return buffer.getvalue()
+
+    def test_reads_the_latest_year(self, apl_loader):
+        rows = list(apl_loader.read_rows(self.workbook("Paramètres", "APL 2023", "APL 2024", "APL 2022")))
+        assert rows == [
+            {"annee": "2024", "codgeo": "01001", "nom_commune": "L'Abergement", "apl_generaliste": "2"}
+        ]
+
+    def test_rejects_an_unexpected_workbook(self, apl_loader):
+        with pytest.raises(ValueError, match="no 'APL <year>' sheet"):
+            list(apl_loader.read_rows(self.workbook("Paramètres")))
+        with pytest.raises(ValueError, match="column C"):
+            list(apl_loader.read_rows(self.workbook("APL 2024", title="APL aux dentistes")))
 
 
 class TestFilosofiUnit:

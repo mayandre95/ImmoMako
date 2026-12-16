@@ -4,9 +4,12 @@ import type {
   CityEquipmentSummaryRow,
   CityHousingSummaryRow,
   CitySocialSummaryRow,
+  CommunePosition,
   CommuneRankingRow,
+  DensityType,
   IrisSocialSummaryRow,
   OpportunityScoreRow,
+  SalesPeriod,
   TransactionSummary,
 } from "./types";
 
@@ -73,6 +76,7 @@ type RankingQuery = {
   /** Budget in euros for a home of `surface` m². Both or neither. */
   max_price?: number;
   surface?: number;
+  density?: DensityType;
 };
 
 export function fetchCommuneRanking(
@@ -92,4 +96,19 @@ export function fetchCommuneRanking(
 
 export function fetchCommuneRankingCount(params: RankingQuery): Promise<{ count: number }> {
   return apiGet<{ count: number }>("/stats/commune-ranking/count", params);
+}
+
+/** Empty when the commune is not ranked. */
+export function fetchCommunePosition(params: {
+  code_commune: string;
+  w_price?: number;
+  w_social?: number;
+  w_equipment?: number;
+  w_safety?: number;
+}): Promise<CommunePosition[]> {
+  return apiGet<CommunePosition[]>("/stats/commune-position", params);
+}
+
+export function fetchSalesPeriod(): Promise<SalesPeriod> {
+  return apiGet<SalesPeriod>("/stats/sales-period");
 }

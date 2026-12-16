@@ -2,7 +2,7 @@
 
 Ce document explique **ce qu'est Airflow**, **comment il fonctionne**, et **la pipeline
 mise en place** pour ImmoMako : la planification automatique des jobs d'ingestion
-(DVF, COG, BPE, FiLoSoFi, taux, taxe foncière, QPV, CSP, délinquance, codes postaux) suivie du rafraîchissement dbt.
+(DVF, COG, BPE, FiLoSoFi, taux, taxe foncière, QPV, CSP, délinquance, codes postaux, accès aux généralistes) suivie du rafraîchissement dbt.
 
 > Code : [`data_platform/airflow/`](../data_platform/airflow/) · Guide opérationnel court :
 > [`data_platform/airflow/README.md`](../data_platform/airflow/README.md)
@@ -141,10 +141,10 @@ profite sans modification.
 | DAG | Planning | Charge | Tables `raw_*` |
 |---|---|---|---|
 | `immomako_referentiels` | `0 3 1 * *` (mensuel) | COG commune / dpt / région **+ codes postaux (La Poste)** | `raw_insee_cog_*`, `raw_code_postal` |
-| `immomako_logement` | `0 4 1 * *` (mensuel) | geo-DVF | `raw_dvf_transaction` |
+| `immomako_logement` | `0 4 1 * *` (mensuel) | geo-DVF, 5 années | `raw_dvf_transaction` |
 | `immomako_demo` | `0 5 1 * *` (mensuel) | BPE + FiLoSoFi **+ QPV (ANCT) + RP-CSP (INSEE)** | `raw_bpe_equipement`, `raw_filosofi`, `raw_qpv`, `raw_rp_csp` |
 | `immomako_emprunt` | `0 6 1 * *` (mensuel) | **taux crédit (BCE) + taxe foncière (DGFiP)** | `raw_interest_rate`, `raw_taxe_fonciere` |
-| `immomako_cadre_vie` | `0 7 1 * *` (mensuel) | **délinquance (SSMSI)** | `raw_delinquance` |
+| `immomako_cadre_vie` | `0 7 1 * *` (mensuel) | **délinquance (SSMSI) + accès aux généralistes (DREES)** | `raw_delinquance`, `raw_apl` |
 | `immomako_gold_refresh` | déclenché | `dbt deps`, `dbt build`, `dbt source freshness` | construit `stg_* → app_*` |
 
 ### Sources et DAG cible
@@ -160,6 +160,7 @@ Chaque source s'attache à son DAG de domaine par un couple
 | RP-CSP (INSEE) | `load_rp_csp.sh` | `raw_rp_csp` | `immomako_demo` | annuelle |
 | Délinquance (SSMSI) | `load_delinquance.sh` | `raw_delinquance` | `immomako_cadre_vie` | annuelle |
 | Codes postaux (La Poste) | `load_codes_postaux.sh` | `raw_code_postal` | `immomako_referentiels` | trimestrielle |
+| Accès aux généralistes (DREES) | `load_apl.sh` | `raw_apl` | `immomako_cadre_vie` | annuelle |
 
 Les URLs par défaut de ces sources sont centralisées dans `dags/immomako.py` (dict `SOURCES`),
 surchargeables par variable d'environnement — même contrat que `scripts/load_all_default.sh`.
@@ -196,8 +197,8 @@ même fenêtre, leurs déclenchements se **sérialisent** au lieu de se marcher 
 
 ```
   referentiels        logement       demo              emprunt         cadre_vie
-  (COG + codes        (DVF)          (BPE + FiLoSoFi   (taux BCE +     (délinquance)
-   postaux)                           + QPV + RP-CSP)   taxe foncière)
+  (COG + codes        (DVF)          (BPE + FiLoSoFi   (taux BCE +     (délinquance
+   postaux)                           + QPV + RP-CSP)   taxe foncière)   + APL)
        │                 │               │                 │               │
        └─────────────────┴───────────────┼─────────────────┴───────────────┘
                                           ▼  trigger
@@ -217,8 +218,8 @@ Tout est surchargeable par variable d'environnement (fichier `.env`), sans touch
 au code des DAGs :
 - **URLs sources** : `DVF_CSV_URL`, `COG_COMMUNE_URL`, `BPE_URL`, … (défauts =
   ceux de `scripts/load_all_default.sh`). Une valeur vide retombe sur le défaut.
-- **`DVF_MAX_ROWS`** : plafonne l'ingestion DVF (le fichier national fait ~500 Mo /
-  ~5 M lignes) — utile en dev. Le `.env.example` le fixe à `100000`.
+- **`DVF_MAX_ROWS`** : plafonne chaque année de ventes (~100 Mo et ~4 M lignes par
+  fichier, 5 fichiers) — utile en dev. Le `.env.example` le fixe à `100000`.
 - **`BPE_TYPEQU_FILTER`** : ne garde que certains types d'équipements.
 - **`SLACK_WEBHOOK_URL`** : si défini, chaque échec de tâche envoie une notification.
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import stat
+import subprocess
 
 import pytest
 
@@ -19,6 +20,7 @@ LOAD_SCRIPTS = [
     "load_rp_csp.sh",
     "load_delinquance.sh",
     "load_codes_postaux.sh",
+    "load_apl.sh",
 ]
 
 
@@ -144,3 +146,63 @@ class TestLoadScriptErrors:
         result = run_load_script("load_bpe.sh")
         assert result.returncode == 1
         assert "requires a subcommand" in result.stderr
+
+
+class TestLoadAllResume:
+    """load_all_default.sh with fake loaders: no network, no database."""
+
+    @pytest.fixture
+    def load_all(self, tmp_path):
+        for name in LOAD_SCRIPTS:
+            fake = tmp_path / name
+            fake.write_text(
+                '#!/usr/bin/env bash\necho "$(basename "$0")" >> "$CALLS"\n'
+                '[[ "$(basename "$0")" != "${BROKEN:-}" ]]\n'
+            )
+            fake.chmod(0o755)
+        (tmp_path / "_common.sh").write_text(
+            "immomako_use_dev_db() { :; }\nimmomako_require_venv_python() { :; }\nimmomako_activate_venv() { :; }\n"
+        )
+        script = tmp_path / "load_all_default.sh"
+        script.write_text((SCRIPTS / "load_all_default.sh").read_text())
+
+        def run(**env):
+            calls = tmp_path / "calls"
+            calls.write_text("")
+            result = subprocess.run(
+                ["bash", str(script)],
+                env={**os.environ, "CALLS": str(calls), "SKIP_DBT": "1", "RETRY_DELAY": "0", **env},
+                capture_output=True,
+                text=True,
+            )
+            return result, calls.read_text().split()
+
+        return run
+
+    def test_loads_every_source(self, load_all):
+        result, calls = load_all()
+        assert result.returncode == 0, result.stderr
+        assert set(calls) == set(LOAD_SCRIPTS)
+
+    def test_failure_retries_then_gives_the_resume_command(self, load_all):
+        result, calls = load_all(BROKEN="load_qpv.sh")
+        assert result.returncode == 1
+        assert calls.count("load_qpv.sh") == 5
+        assert "load_rp_csp.sh" not in calls
+        assert "make data START_FROM=qpv" in result.stderr
+
+    def test_start_from_skips_previous_steps(self, load_all):
+        result, calls = load_all(START_FROM="filosofi_iris")
+        assert result.returncode == 0, result.stderr
+        assert calls[:2] == ["load_filosofi.sh", "load_rates.sh"]
+        assert "load_dvf.sh" not in calls
+
+    def test_start_from_dbt_loads_nothing(self, load_all):
+        result, calls = load_all(START_FROM="dbt")
+        assert result.returncode == 0, result.stderr
+        assert calls == []
+
+    def test_unknown_step_is_refused(self, load_all):
+        result, calls = load_all(START_FROM="nope")
+        assert result.returncode == 1
+        assert calls == []

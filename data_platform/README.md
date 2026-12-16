@@ -34,6 +34,7 @@ Ingestion loaders land public datasets into Postgres `raw_*` tables, then **dbt*
 | `load_cog.sh` | COG → `raw_insee_cog_*`. |
 | `load_bpe.sh` | BPE → `raw_bpe_equipement`. |
 | `load_filosofi.sh` | FiLoSoFi → `raw_filosofi`. |
+| `load_apl.sh` | Access to general practitioners (DREES) → `raw_apl`. |
 | `dbt.sh` | `dbt` with `DBT_PROFILES_DIR` (e.g. `run`, `deps`). |
 | `ingestion_test.sh` | `pytest` for loaders + `load_*.sh` (integration tests need Postgres). |
 | `dbt_test.sh` | `dbt test` on **`immomako_test`** (forwards args). |
@@ -96,9 +97,12 @@ Extra loader flags are forwarded as-is (`--truncate`, `--max-rows`, …). Each l
 
 ```bash
 ./scripts/load_dvf.sh url --url 'https://…/dvf.csv.gz' --truncate --max-rows 100000
+./scripts/load_dvf.sh url --url 'https://…/2024/full.csv.gz' 'https://…/2025/full.csv.gz' --truncate
 ```
 
-- Env: `DVF_CSV_URL`
+- One file per year. Several URLs load in one transaction: all years or none.
+- Loaded with `COPY`: about 30 seconds per year of 4 million lines.
+- Env: `DVF_CSV_URL` (several URLs separated by spaces)
 - Format: comma-separated geo-DVF CSV ([README-CSV](https://github.com/datagouv/dvf/blob/master/README-CSV.md))
 - `--truncate`: `TRUNCATE` the whole `raw_dvf_transaction` table
 
@@ -162,14 +166,18 @@ Default URLs (override via env):
 
 | Variable | Source |
 |----------|--------|
-| `DVF_CSV_URL` | geo-DVF national `full.csv.gz` (data.gouv, 2025 release) |
+| `DVF_YEARS` | geo-DVF national files to load, default `2021 2022 2023 2024 2025` |
+| `DVF_CSV_URL` | Replaces them with your own URLs, separated by spaces |
 | `COG_COMMUNE_URL` / `COG_DEPARTEMENT_URL` / `COG_REGION_URL` | INSEE COG 2026 |
 | `BPE_URL` / `BPE_MILLESIME` | INSEE BPE 2025 (`BPE25.zip`, millésime 2025) |
 | `FILOSOFI_COMMUNE_URL` | FiLoSoFi 2 communes (`FILOSOFI_CC_csv.zip`, loaded via `url-v2`) |
 | `FILOSOFI_LEGACY_COMMUNE_URL` | Optional Filosofi 1 wide commune zip (`url-wide`) |
 | `FILOSOFI_IRIS_URL` | Filosofi 1 wide IRIS (`BASE_TD_FILO_IRIS_2021_DISP_CSV.zip`, `url-wide`) |
+| `APL_URL` | DREES access to general practitioners (Excel workbook, latest year sheet) |
 
-Optional: `DVF_MAX_ROWS=100000` (trial cap), `BPE_TYPEQU_FILTER=C107,C108,…`, `SKIP_DBT=1` (raw load only).
+Each source is tried three times: public sites fail now and then.
+
+Optional: `DVF_MAX_ROWS=100000` (trial cap per year), `BPE_TYPEQU_FILTER=C107,C108,…`, `SKIP_DBT=1` (raw load only).
 
 Manual equivalent:
 
@@ -186,7 +194,8 @@ Manual equivalent:
 |--------|----------|-------|
 | DVF | `stg_dvf__transaction` → `normalized_dvf_transaction` | `fact_transaction`, `app_city_housing_summary` |
 | COG | `stg_cog__*` → `normalized_cog_*` | `dim_location`, `dim_departement`, `dim_region` |
-| BPE | `stg_bpe__equipement` → `normalized_bpe_equipement` | `fact_equipment`, `app_city_equipment_summary` |
+| BPE | `stg_bpe__equipement` → `normalized_bpe_equipement`, `normalized_commune_density` | `fact_equipment`, `app_city_equipment_summary` |
+| APL (DREES) | `stg_apl` → `normalized_apl_commune` | `app_opportunity_score` (shown, not scored) |
 | FiLoSoFi | `stg_filosofi__indicator` → `normalized_filosofi_*` | `app_city_social_summary`, `app_iris_social_summary` |
 
 Composite: `app_opportunity_score`, one row per commune: price (DVF), socio-professional diversity (RP), facilities per inhabitant (BPE) and safety (SSMSI). See [`docs/scores_explain_fr.md`](../docs/scores_explain_fr.md).

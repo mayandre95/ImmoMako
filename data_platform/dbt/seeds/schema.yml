@@ -5,7 +5,8 @@ seeds:
     description: >
       Facility types counted as everyday services, with the labels of the BPE 2025 nomenclature
       (https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv). Every other type
-      (taxis, building trades, estate agencies, restaurants, specialists...) is loaded but not counted.
+      (taxis, building trades, estate agencies, specialists...) is loaded but not counted.
+      Restaurants are counted apart and never scored: they follow tourism more than daily needs.
     columns:
       - name: typequ
         tests:
@@ -15,4 +16,10 @@ seeds:
         tests:
           - accepted_values:
               arguments:
-                values: [education, health, commerce, sport_culture]
+                values: [education, health, commerce, sport_culture, restaurant]
+      - name: count_once_per_address
+        description: >
+          True for self-employed health professions. BPE has one row per practitioner for them but one
+          row per place for the rest: a practice of five doctors counts once, like a school.
+        tests:
+          - not_null

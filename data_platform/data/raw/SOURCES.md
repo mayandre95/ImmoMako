@@ -13,6 +13,7 @@ Récupéré le 2026-07-04.
 | `insee_rp_activite_2021_csv.zip` | INSEE — RP 2021, activité des résidents IRIS (CSP `C21_ACT1564_CS1..6`) | `https://www.insee.fr/fr/statistiques/fichier/8268843/base-ic-activite-residents-2021_csv.zip` | `social_mix_score` (indice de Simpson) | 🟠 Mixité sociale |
 | `delinquance_communale_2025.csv.gz` | SSMSI/Min. Intérieur — délinquance enregistrée base communale | `https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260326-124144/donnee-data.gouv-2025-geographie2025-produit-le2026-02-03.csv.gz` | `safety_score` | 🟡 Qualité de vie |
 | `codes_postaux.csv` | La Poste / Etalab — Base officielle des codes postaux | `https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw` | `dim_commune_postal` (recherche par code postal) | 🔎 Recherche |
+| `apl.xlsx` | DREES — Accessibilité potentielle localisée aux médecins généralistes 2024 | `https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_medecins_generalistes_xlsx` | `gp_visits_per_inhabitant` (affiché, hors score) | 🟡 Qualité de vie |
 
 ## Non récupéré
 

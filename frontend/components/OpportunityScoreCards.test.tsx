@@ -1,9 +1,39 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as api from "@/api";
 import { fixtureOpportunityScore } from "@/test/fixtures/api";
 import { OpportunityScoreCards } from "./OpportunityScoreCards";
 
 describe("OpportunityScoreCards", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("compares the commune with similar ones, using the same weights", async () => {
+    const fetchPosition = vi.spyOn(api, "fetchCommunePosition").mockResolvedValue([
+      {
+        density_type: "dense",
+        national_count: 28472,
+        national_better_than_pct: 33.6,
+        peer_count: 741,
+        peer_better_than_pct: 62.9,
+      },
+    ]);
+    render(
+      <OpportunityScoreCards
+        row={fixtureOpportunityScore}
+        weights={{ price: 1, social: 1, equipment: 0, safety: 0 }}
+      />,
+    );
+    expect(await screen.findByText("63 %")).toBeInTheDocument();
+    expect(screen.getByText(/741 ranked dense urban communes/)).toBeInTheDocument();
+    expect(fetchPosition).toHaveBeenCalledWith({
+      code_commune: "75101",
+      w_price: 0.5,
+      w_social: 0.5,
+      w_equipment: 0,
+      w_safety: 0,
+    });
+  });
+
   it("shows the default score and the share of each criterion", () => {
     render(<OpportunityScoreCards row={fixtureOpportunityScore} />);
     // 40 * 0.50 + 60 * 0.25 + 80 * 0.15 + 20 * 0.10

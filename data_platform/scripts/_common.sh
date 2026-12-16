@@ -66,7 +66,7 @@ immomako_load_samples() {
   "$scripts/load_bpe.sh" file "$data/bpe.csv.gz" --truncate --millesime 2025
   "$scripts/load_filosofi.sh" file "$data/filosofi_commune.csv" --format v2 --truncate
   "$scripts/load_filosofi.sh" file "$data/filosofi_iris.csv" --format wide --truncate
-  for source in rates taxe_fonciere qpv rp_csp delinquance codes_postaux; do
+  for source in rates taxe_fonciere qpv rp_csp delinquance codes_postaux apl; do
     "$scripts/load_${source}.sh" file "$data/${source}.csv" --truncate
   done
 }
@@ -114,6 +114,7 @@ schema_files = (
     "ingestion/rp/schema.sql",
     "ingestion/securite/schema.sql",
     "ingestion/laposte/schema.sql",
+    "ingestion/drees/schema.sql",
 )
 
 with psycopg.connect(database_url) as conn:

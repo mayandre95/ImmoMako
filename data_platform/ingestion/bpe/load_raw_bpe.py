@@ -35,13 +35,20 @@ log = logging.getLogger("load_raw_bpe")
 
 EXPECTED_FIELDS = ["AN", "DCIRIS", "DEP", "REG", "TYPEQU", "LAMBERT_X", "LAMBERT_Y", "QUALITE_XY"]
 
+# Absent from older files: address (to count a practice once), GPS position, commune density.
+OPTIONAL_FIELDS = [
+    "NUMVOIE", "INDREP", "TYPVOIE", "LIBVOIE", "LONGITUDE", "LATITUDE", "DENS3",
+]
+
 INSERT_SQL = """
 INSERT INTO raw_bpe_equipement (
     source_file, source_row_number, millesime,
-    an, dciris, dep, reg, typequ, lambert_x, lambert_y, qualite_xy
+    an, dciris, dep, reg, typequ, lambert_x, lambert_y, qualite_xy,
+    numvoie, indrep, typvoie, libvoie, longitude, latitude, dens3
 ) VALUES (
     %s, %s, %s,
-    %s, %s, %s, %s, %s, %s, %s, %s
+    %s, %s, %s, %s, %s, %s, %s, %s,
+    %s, %s, %s, %s, %s, %s, %s
 )
 """
 
@@ -137,8 +144,7 @@ def _row_tuple(
 
     return (
         source_file, row_num, millesime,
-        g("AN"), g("DCIRIS"), g("DEP"), g("REG"),
-        g("TYPEQU"), g("LAMBERT_X"), g("LAMBERT_Y"), g("QUALITE_XY"),
+        *(g(field) for field in EXPECTED_FIELDS + OPTIONAL_FIELDS),
     )
 
 
@@ -215,7 +221,7 @@ def main() -> int:
     parser.add_argument("--delimiter", default=";",
                         help="CSV delimiter (default: ;)")
     parser.add_argument("--typequ-filter", default=None,
-                        help="Comma-separated list of TYPEQU codes to keep (e.g. C101,C102,D101). "
+                        help="Comma-separated list of TYPEQU codes to keep (e.g. C107,C108,D265). "
                              "Loads all equipment types if omitted.")
     parser.add_argument("--max-rows", type=int, default=None,
                         help="Stop after N source rows (before TYPEQU filter); for dev sampling")

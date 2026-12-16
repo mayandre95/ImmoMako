@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Load geo-DVF CSV (gzip or plain) into raw_dvf_transaction.
+Load geo-DVF CSV files (gzip or plain) into raw_dvf_transaction.
 
-Default public file (large ~500MB compressed): set DVF_CSV_URL or pass --url/--file.
+The public source has one file per year (~100 MB compressed, ~4 million lines): pass several
+--url to load several years at once, all or nothing.
 For local development use tests/fixtures/dvf_sample.csv with --file.
 
 Environment:
@@ -70,35 +71,11 @@ EXPECTED_FIELDS = [
     "latitude",
 ]
 
-INSERT_SQL = """
-INSERT INTO raw_dvf_transaction (
-    source_file, source_row_number,
-    id_mutation, date_mutation, numero_disposition, nature_mutation, valeur_fonciere,
-    adresse_numero, adresse_suffixe, adresse_nom_voie, adresse_code_voie,
-    code_postal, code_commune, nom_commune, code_departement,
-    ancien_code_commune, ancien_nom_commune,
-    id_parcelle, ancien_id_parcelle, numero_volume,
-    lot1_numero, lot1_surface_carrez, lot2_numero, lot2_surface_carrez,
-    lot3_numero, lot3_surface_carrez, lot4_numero, lot4_surface_carrez,
-    lot5_numero, lot5_surface_carrez,
-    nombre_lots, code_type_local, type_local, surface_reelle_bati, nombre_pieces_principales,
-    code_nature_culture, nature_culture, code_nature_culture_speciale, nature_culture_speciale,
-    surface_terrain, longitude, latitude
-) VALUES (
-    %s, %s,
-    %s, %s, %s, %s, %s,
-    %s, %s, %s, %s,
-    %s, %s, %s, %s,
-    %s, %s,
-    %s, %s, %s,
-    %s, %s, %s, %s,
-    %s, %s, %s, %s,
-    %s, %s,
-    %s, %s, %s, %s, %s,
-    %s, %s, %s, %s,
-    %s, %s, %s
+COPY_SQL = (
+    "COPY raw_dvf_transaction (source_file, source_row_number, "
+    + ", ".join(EXPECTED_FIELDS)
+    + ") FROM STDIN"
 )
-"""
 
 
 def _open_csv_stream(
@@ -164,14 +141,13 @@ def load_rows(
     source_label: str,
     rows: Iterable[dict[str, str]],
     max_rows: int | None,
-    batch_size: int,
 ) -> int:
+    """Copy rows into the table. The caller commits."""
     header_checked = False
-    buffer: list[tuple] = []
-    total = 0
     row_num = 0
 
-    with conn.cursor() as cur:
+    # COPY is the only realistic way to load 20 million lines.
+    with conn.cursor() as cur, cur.copy(COPY_SQL) as copy:
         for row in rows:
             row_num += 1
             if not header_checked:
@@ -183,24 +159,15 @@ def load_rows(
                     )
                 header_checked = True
 
-            buffer.append(_row_tuple(source_label, row_num, row))
-            if len(buffer) >= batch_size:
-                cur.executemany(INSERT_SQL, buffer)
-                total += len(buffer)
-                buffer.clear()
+            copy.write_row(_row_tuple(source_label, row_num, row))
 
             if max_rows is not None and row_num >= max_rows:
                 break
 
-        if buffer:
-            cur.executemany(INSERT_SQL, buffer)
-            total += len(buffer)
-
-    if total == 0:
+    if row_num == 0:
         # Raising rolls back the pending delete, so an empty file never wipes the table.
         raise ValueError("no rows to load, existing data kept")
-    conn.commit()
-    return total
+    return row_num
 
 
 def main() -> int:
@@ -219,24 +186,20 @@ def main() -> int:
     )
     parser.add_argument(
         "--url",
-        default=os.environ.get("DVF_CSV_URL"),
-        help="Remote CSV or CSV.gz URL (or set DVF_CSV_URL)",
+        nargs="+",
+        default=os.environ.get("DVF_CSV_URL", "").split(),
+        help="Remote CSV or CSV.gz URLs, one per year (or set DVF_CSV_URL, separated by spaces)",
     )
     parser.add_argument(
         "--max-rows",
         type=int,
         default=None,
-        help="Stop after N data rows (excluding header); for dev sampling",
+        help="Stop after N data rows per file (excluding header); for dev sampling",
     )
     parser.add_argument(
         "--truncate",
         action="store_true",
         help="DELETE all rows from raw_dvf_transaction before load",
-    )
-    parser.add_argument(
-        "--batch-size",
-        type=int,
-        default=2000,
     )
     parser.add_argument(
         "--schema-file",
@@ -254,21 +217,21 @@ def main() -> int:
         log.error("Provide --file or --url (or set DVF_CSV_URL)")
         return 1
 
-    text_io: TextIO | None = None
+    sources = [(args.file, None)] if args.file else [(None, url) for url in args.url]
     try:
-        label, reader, text_io = _open_csv_stream(args.file, args.url)
         with psycopg.connect(args.database_url) as conn:
             ensure_schema(conn, args.schema_file)
             if args.truncate:
                 conn.execute("TRUNCATE TABLE raw_dvf_transaction RESTART IDENTITY")
-            inserted = load_rows(conn, label, reader, args.max_rows, args.batch_size)
-        log.info(f"Loaded {inserted} rows into raw_dvf_transaction from {label}")
+            for path, url in sources:
+                label, reader, text_io = _open_csv_stream(path, url)
+                with text_io:
+                    inserted = load_rows(conn, label, reader, args.max_rows)
+                log.info(f"Loaded {inserted} rows into raw_dvf_transaction from {label}")
+            conn.commit()
     except Exception:
         log.exception("Load failed, transaction rolled back")
         return 1
-    finally:
-        if text_io is not None:
-            text_io.close()
 
     return 0
 

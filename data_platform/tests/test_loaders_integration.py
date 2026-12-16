@@ -71,6 +71,22 @@ class TestDvfIntegration:
         assert row[1] == "01001"
         assert row[2] == "L'Abergement-Clémenciat"
 
+    def test_several_years_load_together_or_not_at_all(self, loader_db: str, db_conn, tmp_path: Path):
+        good = (FIXTURES / "dvf_sample.csv").as_uri()
+        result = run_loader(
+            "dvf/load_raw_dvf.py", loader_db, extra_args=["--url", good, good, "--truncate"]
+        )
+        assert result.returncode == 0, result.stderr
+        assert table_count(db_conn, "raw_dvf_transaction") == 2 * self.EXPECTED_ROWS
+        db_conn.commit()  # release the read lock so the loader can truncate
+
+        missing = (tmp_path / "missing.csv").as_uri()
+        result = run_loader(
+            "dvf/load_raw_dvf.py", loader_db, extra_args=["--url", good, missing, "--truncate"]
+        )
+        assert result.returncode == 1
+        assert table_count(db_conn, "raw_dvf_transaction") == 2 * self.EXPECTED_ROWS
+
 
 class TestCogIntegration:
     def test_load_commune_fixture(self, loader_db: str, db_conn):
@@ -334,6 +350,7 @@ class TestFailedReloadKeepsData:
         ("rp/load_raw_rp_csp.py", "rp_csp_sample.csv", "raw_rp_csp"),
         ("securite/load_raw_delinquance.py", "delinquance_sample.csv", "raw_delinquance"),
         ("laposte/load_raw_codes_postaux.py", "codes_postaux_sample.csv", "raw_code_postal"),
+        ("drees/load_raw_apl.py", "apl_sample.csv", "raw_apl"),
     ]
 
     @pytest.mark.parametrize(("loader", "fixture", "table"), LOADERS)
@@ -352,7 +369,8 @@ class TestFailedReloadKeepsData:
         if failure == "interrupted":
             # Invalid bytes far enough in the file to fail after the delete and first inserts.
             content = content + content.split(b"\n", 1)[1] * 400 + b"\xff\xfe\x00broken\n"
-            extra = ["--batch-size", "1000"]
+            # These two loaders do not insert by batch.
+            extra = [] if table in ("raw_dvf_transaction", "raw_apl") else ["--batch-size", "1000"]
         else:
             content = content.split(b"\n", 1)[0] + b"\n"
             extra = []

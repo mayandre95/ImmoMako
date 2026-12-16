@@ -81,12 +81,18 @@ models:
           - unique
 
   - name: app_city_equipment_summary
-    description: Everyday services per commune (BPE), by category.
+    description: >
+      Everyday services per commune (BPE), by category. Health practices count once per profession and
+      address. Restaurants are counted apart, outside the total.
     columns:
       - name: code_commune
         tests:
           - not_null
           - unique
+    tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "equipment_total_count = education_count + health_count + commerce_count + sport_culture_count"
 
   - name: app_iris_social_summary
     description: FiLoSoFi social indicators per IRIS (latest millésime).
@@ -116,6 +122,16 @@ models:
         description: Number of priority districts (QPV). NULL for arrondissements, where it is not published.
       - name: equipment_per_1000
         description: Everyday services (BPE) per 1,000 inhabitants.
+      - name: density_type
+        description: INSEE density grid. Used to compare similar communes, never scored.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [dense, intermediate, rural]
+      - name: gp_visits_per_inhabitant
+        description: >
+          DREES accessibility (APL): general practitioner visits available per year and inhabitant,
+          neighbouring communes included. Shown, never scored.
       - name: crime_rate_per_1000
         description: Recorded crimes per 1,000 inhabitants, with the SSMSI estimate for confidential counts.
       - name: property_tax_rate_pct

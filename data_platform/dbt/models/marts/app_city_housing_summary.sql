@@ -1,6 +1,7 @@
 {{
   config(
     materialized='table',
+    indexes=[{'columns': ['code_commune', 'period_month']}],
     tags=['dvf', 'app'],
   )
 }}

@@ -20,6 +20,13 @@ SELECT
     NULLIF(TRIM(lambert_x), '')::double precision AS lambert_x,
     NULLIF(TRIM(lambert_y), '')::double precision AS lambert_y,
     NULLIF(TRIM(qualite_xy), '') AS qualite_xy,
+    NULLIF(TRIM(numvoie), '') AS numvoie,
+    NULLIF(TRIM(indrep), '') AS indrep,
+    NULLIF(TRIM(typvoie), '') AS typvoie,
+    NULLIF(TRIM(libvoie), '') AS libvoie,
+    NULLIF(TRIM(longitude), '')::double precision AS longitude,
+    NULLIF(TRIM(latitude), '')::double precision AS latitude,
+    CASE WHEN TRIM(dens3) IN ('1', '2', '3') THEN TRIM(dens3)::int END AS density_level,
     CASE
         WHEN NULLIF(TRIM(dciris), '') IS NULL THEN NULL
         WHEN LENGTH(TRIM(dciris)) >= 5 THEN LEFT(TRIM(dciris), 5)

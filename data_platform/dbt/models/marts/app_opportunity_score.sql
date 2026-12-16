@@ -13,12 +13,15 @@
     - price_score       median €/m² over the last 12 months of sales (DVF), cheaper = higher
     - social_mix_score  diversity of the 6 socio-professional categories (RP). Income, poverty
                         and priority districts are shown to users but never scored.
-    - equipment_score   facilities per 1,000 inhabitants (BPE)
+    - equipment_score   everyday services per 1,000 inhabitants (BPE)
     - safety_score      recorded-crime rate (SSMSI), lower rate = higher score
 
   A commune is ranked only when its four criteria are known: missing_data lists the reasons
   otherwise and its scores stay NULL. Income is not one of them, so overseas departments without
-  published income are ranked too. The API applies each user's own weights; composite_score uses the
+  published income are ranked too.
+
+  density_type and gp_visits_per_inhabitant describe the commune and are never scored: users can
+  compare communes of the same type, but the national score is the same for everyone. The API applies each user's own weights; composite_score uses the
   defaults below, which can be overridden:
     dbt run --vars '{w_price: 0.4, w_social: 0.3, w_equipment: 0.2, w_safety: 0.1}'
 */
@@ -98,6 +101,8 @@ indicators AS (
         -- Priority districts are published for the whole city only: unknown, not zero.
         CASE WHEN c.type_commune = 'ARM' THEN NULL ELSE COALESCE(qpv.qpv_count, 0) END AS qpv_count,
         crime.population,
+        density.density_type,
+        apl.gp_visits_per_inhabitant,
         -- BPE is exhaustive, so no row means no facility. Whole cities are counted by arrondissement.
         CASE WHEN NOT c.has_arrondissements THEN COALESCE(eq.equipment_total_count, 0) END AS equipment_count,
         CASE
@@ -122,6 +127,8 @@ indicators AS (
     LEFT JOIN {{ ref('normalized_qpv_commune') }} qpv ON qpv.code_commune = c.code_commune
     LEFT JOIN {{ ref('app_city_equipment_summary') }} eq ON eq.code_commune = c.code_commune
     LEFT JOIN {{ ref('normalized_delinquance_commune') }} crime ON crime.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_commune_density') }} density ON density.code_commune = c.code_commune
+    LEFT JOIN {{ ref('normalized_apl_commune') }} apl ON apl.code_commune = c.code_commune
     LEFT JOIN {{ ref('normalized_taxe_fonciere_commune') }} tax ON tax.code_commune = c.code_commune
     LEFT JOIN {{ ref('normalized_taxe_fonciere_commune') }} city_tax ON city_tax.code_commune = c.code_commune_parent
 ),
@@ -172,6 +179,8 @@ SELECT
     c.csp_diversity_index,
     c.qpv_count,
     c.population,
+    c.density_type,
+    c.gp_visits_per_inhabitant,
     c.equipment_count,
     c.equipment_per_1000,
     c.crime_rate_per_1000,

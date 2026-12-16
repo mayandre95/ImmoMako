@@ -9,7 +9,7 @@ scripts used for manual loads — no duplicated ingestion logic.
 | DAG id | Schedule | Loads | Raw tables |
 |--------|----------|-------|------------|
 | `immomako_referentiels` | `0 3 1 * *` (monthly) | COG commune / département / région | `raw_insee_cog_*` |
-| `immomako_logement` | `0 4 1 * *` (monthly) | geo-DVF | `raw_dvf_transaction` |
+| `immomako_logement` | `0 4 1 * *` (monthly) | geo-DVF, five yearly files | `raw_dvf_transaction` |
 | `immomako_demo` | `0 5 1 * *` (monthly) | BPE + FiLoSoFi (communes & IRIS) | `raw_bpe_equipement`, `raw_filosofi` |
 | `immomako_gold_refresh` | triggered | `dbt deps`, `dbt build`, `dbt source freshness` | builds `stg_*` → `app_*` |
 
@@ -45,8 +45,8 @@ docker compose up -d --build  # first build installs loaders + dbt into the imag
   Desktop, and Linux via the `host-gateway` mapping in `docker-compose.yml`).
 
 Trial-friendly defaults: `.env.example` sets `DVF_MAX_ROWS=100000` so a manual
-trigger of `immomako_logement` finishes quickly instead of pulling the full
-~500 MB national DVF file.
+trigger of `immomako_logement` finishes quickly instead of loading 20 million
+lines.
 
 ### Smoke test a single DAG
 

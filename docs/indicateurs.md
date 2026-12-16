@@ -1,5 +1,8 @@
 # ImmoMako — Spécification des indicateurs
 
+> Document de conception : il liste aussi des idées non réalisées (transports, chômage, université…).
+> Les indicateurs réellement calculés sont décrits dans [`scores_explain_fr.md`](scores_explain_fr.md).
+
 ## Contexte et problématique
 
 L'application vise à répondre à la question : **« Où acheter en France selon son budget réel, l'équilibre social et le cadre de vie ? »**
@@ -64,7 +67,7 @@ Toutes les tables utilisent le **code INSEE commune** (`code_commune`) comme cl�
 | Indicateur | Source | Granularité |
 |---|---|---|
 | Population totale | INSEE RP | commune |
-| Densité (habitants / km²) | INSEE RP + IGN | commune |
+| Type de densité (dense, intermédiaire, rural) : **implémenté**, `normalized_commune_density` | INSEE, grille lue dans la BPE | commune |
 | Évolution de la population sur 5 ans (%) | INSEE RP | commune |
 | Répartition par tranches d'âge (0-14 / 15-29 / 30-44 / 45-59 / 60-74 / 75+) | INSEE RP | commune + IRIS (>20k hab) |
 | Âge médian | INSEE RP | commune |
@@ -118,7 +121,7 @@ Toutes les tables utilisent le **code INSEE commune** (`code_commune`) comme cl�
 | Indicateur | Granularité | Notes |
 |---|---|---|
 | Nb médecins généralistes pour 1 000 hab | commune | Ratio normalisé |
-| Désert médical (seuil < 2 MG / 1 000 hab) | commune | Booléen |
+| Accès aux généralistes (APL, DREES) | commune | **Implémenté** (`raw_apl` → `normalized_apl_commune`, DAG `immomako_cadre_vie`) : affiché sur la fiche, hors score |
 | Présence d'un hôpital / urgences + distance (km) | commune | Distance à vol d'oiseau ou isochrone |
 | Nb de pharmacies | commune | Ratio ou comptage |
 

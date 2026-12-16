@@ -56,11 +56,16 @@ def _env(key: str, default: str) -> str:
     return os.environ.get(key, "").strip() or default
 
 
-SOURCES = {
-    "DVF_CSV_URL": _env(
-        "DVF_CSV_URL",
-        "https://files.data.gouv.fr/geo-dvf/latest/csv/2025/full.csv.gz",
+# One geo-DVF file per year, loaded together. Override: one or several URLs separated by spaces.
+DVF_CSV_URLS = _env(
+    "DVF_CSV_URL",
+    " ".join(
+        f"https://files.data.gouv.fr/geo-dvf/latest/csv/{year}/full.csv.gz"
+        for year in range(2021, 2026)
     ),
+).split()
+
+SOURCES = {
     "COG_COMMUNE_URL": _env(
         "COG_COMMUNE_URL",
         "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv",
@@ -114,9 +119,14 @@ SOURCES = {
         "CODE_POSTAL_URL",
         "https://data.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw",
     ),
+    # Cadre de vie: accès aux médecins généralistes (DREES).
+    "APL_URL": _env(
+        "APL_URL",
+        "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_medecins_generalistes_xlsx",
+    ),
 }
 
-# Optional trial cap on DVF rows (the national file is ~5M rows / ~500 MB).
+# Optional trial cap on the rows of each yearly DVF file (~4M rows / ~100 MB each).
 DVF_MAX_ROWS = os.environ.get("DVF_MAX_ROWS", "").strip()
 # Optional BPE equipment-type filter (proximity equipments only).
 BPE_TYPEQU_FILTER = os.environ.get("BPE_TYPEQU_FILTER", "").strip()

@@ -5,7 +5,8 @@ import { MetricRow } from "@/components/ui/MetricRow";
 import { IconBuilding } from "@/components/ui/icons";
 import type { OpportunityScoreRow, SearchPreferences } from "@/api";
 import { parseNumeric } from "@/lib/format";
-import { useFormat } from "@/lib/locale-context";
+import type { MessageKey } from "@/lib/i18n";
+import { useFormat, useLocale } from "@/lib/locale-context";
 import { personalBorrowingCapacity } from "@/lib/preferences";
 
 type Props = {
@@ -15,13 +16,20 @@ type Props = {
   preferences?: SearchPreferences | null;
 };
 
+const VERDICT_HINTS: Record<"affordable" | "tight" | "outOfReach", MessageKey> = {
+  affordable: "affordability.hintAffordable",
+  tight: "affordability.hintTight",
+  outOfReach: "affordability.hintOutOfReach",
+};
+
 /**
- * Affordability card — the heart of the problématique: can the buyer afford to
+ * Affordability card, the heart of the project: can the buyer afford to
  * buy here? When the user set a borrowing profile at onboarding, the capacity
  * and ratio are computed for THEM (income × DTI + down payment, at the real
  * ECB/BdF monthly rate); otherwise it falls back to the local-median estimate.
  */
 export function AffordabilityCard({ row, loading, preferences }: Props) {
+  const { t } = useLocale();
   const fmt = useFormat();
   const rate = parseNumeric(row?.assumed_interest_rate); // fraction, e.g. 0.031
   const medianSale = parseNumeric(row?.median_valeur_fonciere);
@@ -54,56 +62,56 @@ export function AffordabilityCard({ row, loading, preferences }: Props) {
     ? (preferences as SearchPreferences).maxDti
     : parseNumeric(row?.assumed_max_dti);
 
-  const verdict = ratioVerdict(ratio, personal, fmt.formatScore);
-
-  const rateHint =
-    rate != null
-      ? `${personal ? "Votre profil" : "Taux réel"} · ${fmt.formatPercent(rate * 100, 2)}` +
-        (termYears != null ? ` · ${termYears} ans` : "") +
-        (dti != null ? ` · ${fmt.formatPercent(dti * 100, 0)} d'endettement` : "")
-      : personal
-        ? "Selon votre profil d'emprunt"
-        : "Capacité au revenu médian local";
+  const verdict =
+    ratio == null ? null : ratio <= 1 ? "affordable" : ratio <= 1.5 ? "tight" : "outOfReach";
 
   const items = [
     {
-      label: "Accessibilité",
+      label: t("affordability.ratio"),
       value: loading
-        ? "…"
+        ? t("common.ellipsis")
         : ratio != null
           ? `${fmt.formatScore(ratio)}×`
-          : "—",
-      hint: verdict.label,
+          : t("common.emDash"),
+      hint: t(verdict ? VERDICT_HINTS[verdict] : "affordability.hintUnknown"),
       highlight: true,
     },
     {
-      label: personal ? "Votre capacité d'emprunt" : "Capacité d'emprunt",
-      value: loading ? "…" : fmt.formatEuro(capacity),
-      hint: rateHint,
+      label: t(personal ? "affordability.capacityPersonal" : "affordability.capacity"),
+      value: loading ? t("common.ellipsis") : fmt.formatEuro(capacity),
+      hint:
+        rate != null && termYears != null && dti != null
+          ? t("affordability.hintRate", {
+              who: t(personal ? "affordability.whoPersonal" : "affordability.whoLocal"),
+              rate: fmt.formatPercent(rate * 100, 2),
+              years: termYears,
+              dti: fmt.formatPercent(dti * 100, 0),
+            })
+          : t("affordability.hintNoRate"),
     },
     {
-      label: personal ? `Prix estimé pour ${preferences?.surfaceM2} m²` : "Prix médian de vente",
-      value: loading ? "…" : fmt.formatEuro(personal ? targetPrice : medianSale),
-      hint: personal ? "Surface voulue × prix médian au m² (DVF)" : "Bien médian vendu (DVF)",
+      label: personal
+        ? t("affordability.targetPrice", { surface: preferences?.surfaceM2 ?? 0 })
+        : t("affordability.medianPrice"),
+      value: loading ? t("common.ellipsis") : fmt.formatEuro(personal ? targetPrice : medianSale),
+      hint: t(personal ? "affordability.hintTargetPrice" : "affordability.hintMedianPrice"),
     },
     {
-      label: "Taxe foncière",
-      value: loading ? "…" : fmt.formatPercent(parseNumeric(row?.property_tax_rate_pct), 2),
-      hint: "Taux global bâti (DGFiP) — charge annuelle récurrente",
+      label: t("affordability.propertyTax"),
+      value: loading
+        ? t("common.ellipsis")
+        : fmt.formatPercent(parseNumeric(row?.property_tax_rate_pct), 2),
+      hint: t("affordability.hintPropertyTax"),
     },
   ];
 
   return (
     <DatasetCard
-      title="Accessibilité"
-      description={
-        personal
-          ? "Votre capacité d'emprunt vs prix — profil personnalisé"
-          : "Capacité d'emprunt réelle vs prix — au taux BCE/BdF du mois"
-      }
+      title={t("affordability.title")}
+      description={t(personal ? "affordability.descriptionPersonal" : "affordability.description")}
       icon={<IconBuilding />}
       tone="dvf"
-      badge={verdict.badge}
+      badge={verdict && !loading ? t(`affordability.${verdict}`) : undefined}
     >
       {items.map((item) => (
         <MetricRow
@@ -117,23 +125,4 @@ export function AffordabilityCard({ row, loading, preferences }: Props) {
       ))}
     </DatasetCard>
   );
-}
-
-function ratioVerdict(
-  ratio: number | null,
-  personal: boolean,
-  format: (n: number) => string,
-): { label: string; badge?: string } {
-  const ref = personal ? "votre capacité" : "la capacité locale";
-  if (ratio == null) return { label: "Données insuffisantes" };
-  if (ratio <= 1)
-    return {
-      label: personal
-        ? "Accessible avec votre capacité d'emprunt"
-        : "Accessible sur le revenu médian local",
-      badge: "Accessible",
-    };
-  const x = format(ratio);
-  if (ratio <= 1.5) return { label: `Tendu — ${x}× ${ref}`, badge: "Tendu" };
-  return { label: `Peu accessible — ${x}× ${ref}`, badge: "Peu accessible" };
 }

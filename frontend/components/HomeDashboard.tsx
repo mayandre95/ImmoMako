@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { fetchLocation, type LocationRow } from "@/api";
 import { useAuth } from "@/lib/auth-context";
 import { ApiStatusBanner } from "@/components/ApiStatusBanner";
@@ -15,14 +15,17 @@ import { CommuneSearch } from "@/components/CommuneSearch";
 import { EquipmentStatCards } from "@/components/EquipmentStatCards";
 import { OpportunityScoreCards } from "@/components/OpportunityScoreCards";
 import { PriceTrendChart } from "@/components/PriceTrendChart";
+import { SalesPeriodPicker } from "@/components/SalesPeriodPicker";
 import { SocialStatCards } from "@/components/SocialStatCards";
 import { StatCards } from "@/components/StatCards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { IconChart } from "@/components/ui/icons";
+import { useAvailablePeriod } from "@/hooks/use-available-period";
 import { useDashboardData } from "@/hooks/use-dashboard-data";
 import { useDvfSummary } from "@/hooks/use-dvf-summary";
 import { useDepartmentCommunes } from "@/hooks/use-department-communes";
 import { EMPTY_FILTERS, hasCommuneSelected, type DashboardFilters } from "@/lib/filters";
+import { latestPeriod, periodToDates, type Period } from "@/lib/period";
 import { APP_PAGE_SHELL_CLASS } from "@/lib/page-layout";
 import { MAP_PANEL_HEIGHT_CLASS, METRICS_MAP_PANEL_HEIGHT_CLASS } from "@/lib/map-layout";
 import { useLocale } from "@/lib/locale-context";
@@ -40,10 +43,22 @@ export function HomeDashboard() {
   const { t } = useLocale();
   const [filters, setFilters] = useState<DashboardFilters>(EMPTY_FILTERS);
   const [focusedDepartment, setFocusedDepartment] = useState<string | undefined>();
+  const [period, setPeriod] = useState<Period | null>(null);
+  const available = useAvailablePeriod();
   const { user } = useAuth();
   const { data, state, reload } = useDashboardData(filters);
   const dvf = useDvfSummary(filters);
   const communeSelected = hasCommuneSelected(filters);
+
+  const onPeriodChange = useCallback((next: Period) => {
+    setPeriod(next);
+    setFilters((prev) => ({ ...prev, ...periodToDates(next) }));
+  }, []);
+
+  // Start with the last 12 months, like the score.
+  useEffect(() => {
+    if (available) onPeriodChange(latestPeriod(available));
+  }, [available, onPeriodChange]);
 
   // Pre-fill the property-type filter from the user's saved search preferences.
   const preferredType = user?.preferences?.propertyType;
@@ -145,7 +160,12 @@ export function HomeDashboard() {
 
       {communeSelected ? (
         <>
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            {available && period ? (
+              <SalesPeriodPicker available={available} value={period} onChange={onPeriodChange} />
+            ) : (
+              <span />
+            )}
             <LiveRefreshControl onRefresh={reload} />
           </div>
           <div className="animate-slide-up grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -163,7 +183,11 @@ export function HomeDashboard() {
               opportunity={data.opportunityScore}
               loading={state.loading}
             />
-            <EquipmentStatCards row={data.equipmentSummary} loading={state.loading} />
+            <EquipmentStatCards
+              row={data.equipmentSummary}
+              opportunity={data.opportunityScore}
+              loading={state.loading}
+            />
             <OpportunityScoreCards
               row={data.opportunityScore}
               loading={state.loading}

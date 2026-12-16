@@ -83,6 +83,7 @@ export const en = {
     loadingSales: "Loading sales for commune…",
     saleOne: "{count} property sold in commune",
     saleMany: "{count} properties sold in commune",
+    saleLatest: "Latest {count} sales of the period",
     selectCommune: "Select a commune",
     communeOne: "{count} commune",
     communeMany: "{count} communes",
@@ -153,7 +154,7 @@ export const en = {
     infoPriorityDistricts:
       "Number of priority urban districts in the commune. For information: does not count in the score.",
     infoMedianIncome:
-      "Median household disposable income for the commune (€ per year).",
+      "Disposable income after tax and benefits, adjusted for household size: the first adult counts as 1, other people as less. Half of the inhabitants have more, half have less.",
     infoPovertyRate:
       "Share of households below the national poverty line.",
     infoInequality:
@@ -168,7 +169,7 @@ export const en = {
       "Neighbourhood-level (IRIS) breakdown available for {count} area.",
     infoIrisMany:
       "Neighbourhood-level (IRIS) breakdown available for {count} areas.",
-    hintMedianIncome: "€/year per household",
+    hintMedianIncome: "Standard of living, € per year",
     hintNotPublished: "Not published for this commune",
     hintPovertyRate: "Below poverty line",
     hintInequality: "Smaller ratio means incomes are closer together",
@@ -183,7 +184,7 @@ export const en = {
     description: "Schools, health, shops, sport and culture",
     sourceName: "INSEE facilities database (BPE)",
     sourceAbout:
-      "Services people use day to day. Restaurants, taxis, tradespeople, estate agencies and medical specialists are not counted.",
+      "Services people use day to day. Taxis, tradespeople, estate agencies and medical specialists are not counted. Access to GPs comes from DREES (2024).",
     sourceVintage: "Reference year: {year}",
     total: "Total",
     education: "Education",
@@ -194,15 +195,68 @@ export const en = {
       "Sum of the four categories. Divided by the population, it gives the \"Amenities per inhabitant\" score.",
     infoEducation: "Nursery, primary, middle and high schools.",
     infoHealth:
-      "GPs, dentists, nurses, physiotherapists, pharmacies, laboratories, health centres and hospitals. Each professional counts as one.",
+      "GPs, dentists, nurses, physiotherapists, pharmacies, laboratories, health centres and hospitals. A practice counts once per profession and address, however many practitioners work there.",
     infoCommerce: "Food shops, newsagents and post office service points.",
     infoSportCulture:
       "Sports halls, pitches, pools, gyms, cinemas, libraries, conservatories, museums and theatres.",
+    restaurants: "Restaurants",
+    infoRestaurants:
+      "Restaurants and fast food. Shown apart: their number mostly follows tourism, not daily needs.",
+    gpAccess: "Access to GPs",
+    gpVisits: "{count} visits / year",
+    infoGpAccess:
+      "GP visits available per year and per inhabitant, taking into account neighbouring communes, distances and how much each doctor works (APL indicator by DREES). The national average is about 3.7. Below 2.5, an area is generally considered underserved.",
+    hintNotScored: "Not part of the score",
     hintTotal: "In the commune",
     hintEducation: "Nursery to high school",
     hintHealth: "Everyday care, pharmacies & hospitals",
     hintCommerce: "Food, press & post",
     hintSportCulture: "Sports halls, cinemas, libraries…",
+  },
+  density: {
+    filter: "Type of commune",
+    all: "All types of commune",
+    dense: "Dense urban",
+    intermediate: "Intermediate density",
+    rural: "Rural",
+    similar: "Among similar communes",
+    peersDense: "Scores higher than this share of the {count} ranked dense urban communes",
+    peersIntermediate:
+      "Scores higher than this share of the {count} ranked intermediate density communes",
+    peersRural: "Scores higher than this share of the {count} ranked rural communes",
+    infoSimilar:
+      "A large city is more expensive and more exposed to crime than a village: this line compares it with communes of the same type (INSEE density grid). Across France, it scores higher than {share} of ranked communes.",
+  },
+  period: {
+    title: "Sales period",
+    from: "Sales from",
+    to: "to",
+    help: "12 months minimum. Only prices and sales change: the score always uses the last 12 months.",
+  },
+  affordability: {
+    title: "Budget",
+    description: "Borrowing capacity and prices, at this month's loan rate",
+    descriptionPersonal: "Your borrowing capacity and local prices",
+    ratio: "Price / capacity",
+    capacity: "Borrowing capacity",
+    capacityPersonal: "Your borrowing capacity",
+    medianPrice: "Median sale price",
+    targetPrice: "Estimated price for {surface} m²",
+    hintMedianPrice: "Median home sold (DVF)",
+    hintTargetPrice: "Wanted surface × median price per m² (DVF)",
+    propertyTax: "Property tax",
+    hintPropertyTax: "Overall rate on buildings (DGFiP), paid every year",
+    hintRate: "{who}: {rate} rate, {years} years, {dti} debt ratio",
+    whoLocal: "Local median income",
+    whoPersonal: "Your profile",
+    hintNoRate: "Loan rate not available",
+    affordable: "Affordable",
+    tight: "Tight",
+    outOfReach: "Out of reach",
+    hintAffordable: "The price fits the borrowing capacity",
+    hintTight: "The price is slightly above the borrowing capacity",
+    hintOutOfReach: "The price is well above the borrowing capacity",
+    hintUnknown: "Not enough data",
   },
   opportunity: {
     title: "Opportunity score",

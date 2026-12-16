@@ -1,6 +1,7 @@
 {{
   config(
     materialized='table',
+    indexes=[{'columns': ['location_id', 'date_mutation']}],
     tags=['dvf', 'fact'],
   )
 }}

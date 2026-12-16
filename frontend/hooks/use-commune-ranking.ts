@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchCommuneRanking, fetchCommuneRankingCount } from "@/api";
-import type { CommuneRankingRow, ScoreWeights } from "@/api";
+import type { CommuneRankingRow, DensityType, ScoreWeights } from "@/api";
 import type { PageSize, RankingMetric } from "@/lib/ranking";
 import type { MessageKey } from "@/lib/i18n";
 
@@ -16,6 +16,8 @@ type UseCommuneRankingParams = {
   weights?: ScoreWeights;
   /** Keep only communes where a home of `surface` m² costs at most `maxPrice`. */
   budget?: { maxPrice: number; surface: number };
+  /** Keep only communes of this type. */
+  density?: DensityType;
 };
 
 export function useCommuneRanking({
@@ -24,6 +26,7 @@ export function useCommuneRanking({
   metric,
   weights,
   budget,
+  density,
 }: UseCommuneRankingParams) {
   const [rows, setRows] = useState<CommuneRankingRow[]>([]);
   const [total, setTotal] = useState(0);
@@ -39,9 +42,10 @@ export function useCommuneRanking({
     setError(null);
 
     const offset = (page - 1) * pageSize;
-    const budgetParams = budget
-      ? { max_price: budget.maxPrice, surface: budget.surface }
-      : {};
+    const filterParams = {
+      ...(budget ? { max_price: budget.maxPrice, surface: budget.surface } : {}),
+      ...(density ? { density } : {}),
+    };
     const weightParams =
       metric === "personalized" && weights
         ? {
@@ -59,9 +63,9 @@ export function useCommuneRanking({
         limit: pageSize,
         offset,
         ...weightParams,
-        ...budgetParams,
+        ...filterParams,
       }),
-      fetchCommuneRankingCount({ metric, ...budgetParams }),
+      fetchCommuneRankingCount({ metric, ...filterParams }),
     ])
       .then(([data, { count }]) => {
         if (cancelled) return;
@@ -82,7 +86,7 @@ export function useCommuneRanking({
     return () => {
       cancelled = true;
     };
-  }, [page, pageSize, metric, queryKey]);
+  }, [page, pageSize, metric, density, queryKey]);
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const offset = (page - 1) * pageSize;

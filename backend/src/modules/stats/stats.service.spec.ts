@@ -31,8 +31,8 @@ describe('StatsService', () => {
     const [sql, params] = (db.query as any).mock.calls[0];
     expect(sql).toContain('FROM dvf_mutation_price');
     expect(sql).toContain('JOIN dim_location');
-    expect(sql).toContain('EXISTS');
-    expect(params).toEqual(['75056', '75', '2020-01-01', '2020-12-31', 'Appartement']);
+    expect(sql).toContain('m.has_apartment');
+    expect(params).toEqual(['75056', '75', '2020-01-01', '2020-12-31']);
     expect(out.transaction_count).toBe('3');
   });
 
@@ -229,6 +229,53 @@ describe('StatsService', () => {
     expect(listParams).toEqual([50, 150000, 10, 0]);
     expect(countParams).toEqual([50, 150000]);
     expect(count).toBe(12);
+  });
+
+  it('filters by type of commune, in the list and in the count', async () => {
+    const db = mockDb([{ count: 741 }]);
+    const svc = new StatsService(db as any);
+    await svc.communeRanking({
+      metric: 'composite_score',
+      order: 'desc',
+      limit: 10,
+      offset: 0,
+      density: 'dense',
+    });
+    await svc.communeRankingCount({ metric: 'composite_score', density: 'dense' });
+
+    const [[listSql, listParams], [countSql, countParams]] = (db.query as any).mock.calls;
+    expect(listSql).toContain('density_type = $1');
+    expect(countSql).toContain('density_type = $1');
+    expect(listParams).toEqual(['dense', 10, 0]);
+    expect(countParams).toEqual(['dense']);
+  });
+
+  it('compares a commune with France and with its peers, using personal weights', async () => {
+    const db = mockDb([{ density_type: 'dense', peer_count: 741, peer_better_than_pct: 63 }]);
+    const svc = new StatsService(db as any);
+    const out = await svc.communePosition({
+      codeCommune: '31555',
+      weights: { price: 1, social: 1, equipment: 0, safety: 0 },
+    });
+
+    const [sql, params] = (db.query as any).mock.calls[0];
+    expect(sql).toContain('WHERE is_ranked');
+    expect(params).toEqual([0.5, 0.5, 0, 0, '31555']);
+    expect(out?.peer_better_than_pct).toBe(63);
+  });
+
+  it('gives no position to a commune that is not ranked', async () => {
+    const svc = new StatsService(mockDb([]) as any);
+    expect(await svc.communePosition({ codeCommune: '75056' })).toBeNull();
+  });
+
+  it('gives the period covered by sales', async () => {
+    const period = { min_date: '2021-01-01', max_date: '2025-12-31' };
+    expect(await new StatsService(mockDb([period]) as any).salesPeriod()).toEqual(period);
+    expect(await new StatsService(mockDb([]) as any).salesPeriod()).toEqual({
+      min_date: null,
+      max_date: null,
+    });
   });
 
   it('lists income and prices even for communes that are not ranked', async () => {

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { fixtureEquipmentSummary } from "@/test/fixtures/api";
+import { fixtureEquipmentSummary, fixtureOpportunityScore } from "@/test/fixtures/api";
 import { EquipmentStatCards } from "./EquipmentStatCards";
 
 describe("EquipmentStatCards", () => {
@@ -13,12 +13,12 @@ describe("EquipmentStatCards", () => {
 
   it("shows dashes when row is missing", () => {
     render(<EquipmentStatCards row={null} />);
-    expect(screen.getAllByText("-")).toHaveLength(5);
+    expect(screen.getAllByText("-")).toHaveLength(7);
   });
 
   it("shows ellipsis while loading", () => {
     render(<EquipmentStatCards row={null} loading />);
-    expect(screen.getAllByText("…")).toHaveLength(5);
+    expect(screen.getAllByText("…")).toHaveLength(7);
   });
 
   it("shows shops apart from sport and culture", () => {
@@ -29,5 +29,14 @@ describe("EquipmentStatCards", () => {
     );
     expect(screen.getByText("31")).toBeInTheDocument();
     expect(screen.getByText("27")).toBeInTheDocument();
+  });
+
+  it("shows restaurants and access to GPs outside the score", () => {
+    render(
+      <EquipmentStatCards row={fixtureEquipmentSummary} opportunity={fixtureOpportunityScore} />,
+    );
+    expect(screen.getByText("431")).toBeInTheDocument();
+    expect(screen.getByText("5.1 visits / year")).toBeInTheDocument();
+    expect(screen.getAllByText("Not part of the score")).toHaveLength(2);
   });
 });

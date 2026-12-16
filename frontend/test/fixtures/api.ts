@@ -47,6 +47,7 @@ export const fixtureEquipmentSummary: CityEquipmentSummaryRow = {
   health_count: "2",
   commerce_count: "3",
   sport_culture_count: "2",
+  restaurant_count: "431",
 };
 
 export const fixtureSocialSummary: CitySocialSummaryRow = {
@@ -75,6 +76,8 @@ export const fixtureOpportunityScore: OpportunityScoreRow = {
   csp_diversity_index: "0.66",
   qpv_count: null,
   population: "15114",
+  density_type: "dense",
+  gp_visits_per_inhabitant: "5.1",
   equipment_count: "1241",
   equipment_per_1000: "82.1",
   crime_rate_per_1000: "668.5",

@@ -2,12 +2,12 @@
 """
 Build data/sample/ from the official files: the real data of a short list of communes.
 
-Standard library only. Put the downloaded (and unzipped) sources in one folder, named as in
-SOURCES below, then run:
-  python3 scripts/build_demo_sample.py <folder>
+Put the downloaded (and unzipped) sources in one folder, with the names used
+in main() and one DVF file per year (dvf_2021.gz, dvf_2022.gz...), then run:
+  .venv/bin/python scripts/build_demo_sample.py <folder>
 
-Two reductions keep the sample small: at most SALES_PER_COMMUNE sales per commune, and only the
-facility types counted as everyday services (dbt/seeds/bpe_daily_service.csv).
+Two reductions keep the sample small: at most SALES_PER_COMMUNE sales per commune and per year, and
+only the facility types shown by the app (dbt/seeds/bpe_daily_service.csv).
 """
 
 from __future__ import annotations
@@ -19,7 +19,11 @@ import sys
 from pathlib import Path
 from typing import Callable, Iterable, Iterator
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "sample"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "ingestion" / "drees"))
+from load_raw_apl import read_rows  # noqa: E402
+
+OUT = ROOT / "data" / "sample"
 SALES_PER_COMMUNE = 20
 
 ARRONDISSEMENTS = (
@@ -39,10 +43,19 @@ COMMUNES = ARRONDISSEMENTS | SPLIT_CITIES | {
     "73011", "74010", "74056", "86194",
 }
 
-SERVICES = Path(__file__).resolve().parents[1] / "dbt" / "seeds" / "bpe_daily_service.csv"
+SERVICES = ROOT / "dbt" / "seeds" / "bpe_daily_service.csv"
 with SERVICES.open(encoding="utf-8") as services:
     BPE_TYPES = {row["typequ"] for row in csv.DictReader(services)}
-BPE_COLUMNS = ["AN", "DCIRIS", "DEP", "REG", "TYPEQU", "LAMBERT_X", "LAMBERT_Y", "QUALITE_XY"]
+BPE_COLUMNS = [
+    "AN", "DCIRIS", "DEP", "REG", "TYPEQU", "LAMBERT_X", "LAMBERT_Y", "QUALITE_XY",
+    "NUMVOIE", "INDREP", "TYPVOIE", "LIBVOIE", "LONGITUDE", "LATITUDE", "DENS3",
+]
+# Left empty in the sample: the app does not show them, and DVF must not help to identify people.
+PRIVATE_DVF_COLUMNS = [
+    "adresse_numero", "adresse_suffixe", "adresse_nom_voie", "adresse_code_voie",
+    "id_parcelle", "ancien_id_parcelle", "numero_volume",
+    *(f"lot{n}_numero" for n in range(1, 6)),
+]
 RP_COLUMNS = ["IRIS", "COM", "P21_ACT1564"] + [f"C21_ACT1564_CS{n}" for n in range(1, 7)]
 
 Row = dict
@@ -88,7 +101,7 @@ def in_sample(column: str) -> Callable[[Row], bool]:
 
 def sample_sales(folder: Path) -> Iterator[Row]:
     """Keep whole mutations, spread evenly over the year, so prices per m² stay correct."""
-    for path in sorted(folder.glob("dvf*.gz")):
+    for path in sorted(folder.glob("dvf_*.gz")):
         by_commune: dict[str, dict[str, list[Row]]] = {}
         for row in read(path, ","):
             if row["code_commune"] in COMMUNES:
@@ -103,7 +116,8 @@ def sample_sales(folder: Path) -> Iterator[Row]:
             homes.sort(key=lambda lines: (lines[0]["date_mutation"], lines[0]["id_mutation"]))
             step = max(1, len(homes) // SALES_PER_COMMUNE)
             for lines in homes[::step][:SALES_PER_COMMUNE]:
-                yield from lines
+                for line in lines:
+                    yield {**line, **dict.fromkeys(PRIVATE_DVF_COLUMNS, "")}
 
 
 def main() -> int:
@@ -153,6 +167,10 @@ def main() -> int:
         "codes_postaux.csv",
         filter(in_sample("#Code_commune_INSEE"), read(src / "post.csv", encoding="latin-1")),
         encoding="latin-1",  # as published: the loader expects it
+    )
+    write(
+        "apl.csv",
+        (r for r in read_rows((src / "apl.xlsx").read_bytes()) if r["codgeo"] in COMMUNES),
     )
     return 0
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Load geo-DVF into raw_dvf_transaction (wraps ingestion/dvf/load_raw_dvf.py).
 #
-# Production: one DVF file per invocation (national geo-DVF CSV or CSV.gz).
+# Production: one geo-DVF file per year, all loaded in the same transaction.
 #
 # Usage:
-#   load_dvf.sh url --url https://.../dvf.csv.gz --truncate
+#   load_dvf.sh url --url https://.../2024/full.csv.gz https://.../2025/full.csv.gz --truncate
 #   load_dvf.sh file path/to.csv --truncate
 #   load_dvf.sh sample [--max-rows 100]   # tests / local dev (tests/fixtures)
 #   load_dvf.sh --help
@@ -17,7 +17,7 @@ usage() {
   cat <<'EOF'
 Usage: load_dvf.sh --help | url <loader-args...> | file <path> [loader-args...] | sample [loader-args...]
 
-  url [args...]            Load one remote geo-DVF CSV or CSV.gz (use --url or DVF_CSV_URL).
+  url [args...]            Load remote geo-DVF CSV or CSV.gz files (use --url or DVF_CSV_URL).
 
   file <path> [args...]    Load a local CSV or CSV.gz; relative paths are under data_platform/.
 

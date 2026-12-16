@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help demo stop warehouse sample test test-app airflow
+.PHONY: help demo data app stop warehouse sample test test-app airflow
 
 VENV := data_platform/.venv
 
@@ -16,7 +16,12 @@ warehouse: $(VENV)/bin/dbt ## Démarre PostgreSQL
 sample: warehouse ## Charge les données d'exemple et construit les modèles dbt
 	./data_platform/scripts/load_sample_demo.sh
 
-demo: sample ## Lance toute la démo (base, données d'exemple, API, application)
+data: warehouse ## Charge les données nationales complètes (remplace l'extrait, environ 20 Go)
+	./data_platform/scripts/load_all_default.sh
+
+demo: sample app ## Lance toute la démo (base, données d'exemple, API, application)
+
+app: ## Lance l'API et l'application sur les données déjà chargées
 	docker compose -f docker-compose.demo.yml up -d --build
 	@echo "Application : http://localhost:3000"
 	@echo "API         : http://localhost:3001/docs"

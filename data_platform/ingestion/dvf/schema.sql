@@ -49,5 +49,6 @@ CREATE TABLE IF NOT EXISTS raw_dvf_transaction (
     latitude            TEXT
 );
 
-CREATE INDEX IF NOT EXISTS idx_raw_dvf_transaction_source ON raw_dvf_transaction (source_file);
-CREATE INDEX IF NOT EXISTS idx_raw_dvf_transaction_commune ON raw_dvf_transaction (code_commune);
+-- No index: dbt reads the whole table, and indexes would slow down the load of 20 million lines.
+DROP INDEX IF EXISTS idx_raw_dvf_transaction_source;
+DROP INDEX IF EXISTS idx_raw_dvf_transaction_commune;

@@ -64,10 +64,10 @@ function mockDashboardData(overrides?: {
   };
 }
 
-const useDashboardDataMock = vi.fn(() => mockDashboardData());
+const useDashboardDataMock = vi.fn((_filters?: unknown) => mockDashboardData());
 
 vi.mock("@/hooks/use-dashboard-data", () => ({
-  useDashboardData: () => useDashboardDataMock(),
+  useDashboardData: (filters: unknown) => useDashboardDataMock(filters),
 }));
 
 vi.mock("@/hooks/use-dvf-summary", () => ({
@@ -78,6 +78,11 @@ vi.mock("@/hooks/use-dvf-summary", () => ({
     reload: vi.fn(),
   }),
 }));
+
+vi.mock("@/hooks/use-available-period", () => {
+  const available = { start: "2021-01", end: "2025-12" };
+  return { useAvailablePeriod: () => available };
+});
 
 vi.mock("next/dynamic", () => ({
   default: () => {
@@ -195,7 +200,7 @@ describe("HomeDashboard", () => {
   });
 
   it("shows API error banner when dashboard load fails", () => {
-    useDashboardDataMock.mockReturnValueOnce(
+    useDashboardDataMock.mockImplementation(() =>
       mockDashboardData({ error: "Not found", apiReachable: true }),
     );
 
@@ -203,6 +208,7 @@ describe("HomeDashboard", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent(/API error/i);
     expect(screen.getByText(/Not found/i)).toBeInTheDocument();
+    useDashboardDataMock.mockImplementation(() => mockDashboardData());
   });
 
   it("selects a commune from search and passes it to the map", async () => {
@@ -237,6 +243,20 @@ describe("HomeDashboard", () => {
     };
     expect(lastProps.selectedCommune).toBeUndefined();
     expect(lastProps.focusedDepartment).toBeUndefined();
+  });
+
+  it("starts with the last 12 months of sales and lets the user change them", async () => {
+    const ue = userEvent.setup();
+    renderWithAuth(<HomeDashboard />);
+    await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
+    expect(useDashboardDataMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ from: "2025-01-01", to: "2025-12-31" }),
+    );
+
+    await ue.selectOptions(screen.getByLabelText("Sales from"), "2021-01");
+    expect(useDashboardDataMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ from: "2021-01-01", to: "2025-12-31" }),
+    );
   });
 
   it("updates property type filter from the DVF card", async () => {

@@ -90,6 +90,8 @@ export type CityEquipmentSummaryRow = {
   health_count: string;
   commerce_count: string;
   sport_culture_count: string;
+  /** Shown apart: not in the total nor in the score. */
+  restaurant_count: string;
 };
 
 export type CitySocialSummaryRow = {
@@ -123,6 +125,21 @@ export type IrisSocialSummaryRow = {
   caf_beneficiary_share: string | null;
 };
 
+/** INSEE density grid. */
+export type DensityType = "dense" | "intermediate" | "rural";
+
+/** Share of other ranked communes with a lower score. */
+export type CommunePosition = {
+  density_type: DensityType | null;
+  national_count: number;
+  national_better_than_pct: number | null;
+  peer_count: number;
+  peer_better_than_pct: number | null;
+};
+
+/** First and last day with a usable sale price. */
+export type SalesPeriod = { min_date: string | null; max_date: string | null };
+
 /** Why a commune is not ranked. */
 export type MissingData =
   | "split_by_arrondissement"
@@ -146,6 +163,9 @@ export type OpportunityScoreRow = {
   csp_diversity_index: string | null;
   qpv_count: string | null;
   population: string | null;
+  density_type: DensityType | null;
+  /** DREES indicator (APL): GP visits available per year and inhabitant. Never scored. */
+  gp_visits_per_inhabitant: string | null;
   equipment_count: string | null;
   equipment_per_1000: string | null;
   crime_rate_per_1000: string | null;

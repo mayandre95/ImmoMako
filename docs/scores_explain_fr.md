@@ -11,7 +11,7 @@ Pour chaque métrique :
 | **?** (popover) | Explication détaillée |
 | **Calcul** | Logique mathématique ou source de données (non affiché dans l'UI) |
 
-Ordre d'affichage sur le tableau de bord : **Marché immobilier** → **Indicateurs sociaux** → **Services du quotidien** → **Score d'opportunité** → **Historique prix / m²**.
+Ordre d'affichage sur le tableau de bord : **Marché immobilier** → **Indicateurs sociaux** → **Services du quotidien** → **Score d'opportunité** → **Budget** → **Historique prix / m²**.
 
 Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platform/dbt/models/marts/app_opportunity_score.sql).
 
@@ -21,7 +21,12 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 
 **Sous-titre :** Prix et volumes de vente  
 **Source :** DVF - *Demandes de Valeurs Foncières, filtrées par commune et type de bien.*  
-**Filtre :** Type de bien (Tous types / Appartement / Maison)
+**Filtres :** type de bien (Tous types / Appartement / Maison) et période des ventes.
+
+La période va de 2021 à 2025, au mois près, avec **12 mois minimum** : en dessous, il y a trop peu de
+ventes et les saisons faussent la médiane. Elle change les prix, le nombre de ventes, la courbe et les
+points de la carte. Elle ne change pas le score, qui utilise toujours les 12 derniers mois : un acheteur
+paie le prix d'aujourd'hui, et les autres sources n'ont qu'une seule année.
 
 ### Ventes
 
@@ -54,54 +59,28 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 
 | | |
 |---|---|
-| **Valeur** | Plage de dates (ex. `15-01-2025 → 19-12-2025`, en anglais `15 Jan 2025 → 19 Dec 2025`) |
+| **Valeur** | Plage de dates (ex. `15 janv. 2025 → 19 déc. 2025`, en anglais `15 Jan 2025 → 19 Dec 2025`) |
 | **Indice** | *Première à dernière vente* |
 | **?** | Dates de vente la plus ancienne et la plus récente dans cette vue. |
 | **Calcul** | `MIN` et `MAX` de `date_mutation` sur les ventes incluses dans le filtre. |
 
 ---
 
-## Accessibilité
+## Budget
 
-**Sous-titre :** Prix d'achat rapporté à la capacité d'emprunt locale  
-**Source :** ImmoMako (DVF + INSEE Filosofi + BCE + DGFiP) - *Croisement du prix médian de vente, du revenu médian des ménages et du taux de crédit habitat en vigueur.*  
-**Composant UI :** `AffordabilityCard` (tableau de bord commune).
+**Sous-titre :** Capacité d'emprunt et prix, au taux de crédit du mois  
+**Source :** DVF, INSEE Filosofi, BCE, DGFiP  
+**Composant UI :** `AffordabilityCard`
 
-### Accessibilité
+Avec un revenu renseigné dans les préférences, la carte utilise le profil de l'utilisateur. Sinon, elle
+utilise le revenu médian de la commune.
 
-| | |
+| Métrique | Calcul |
 |---|---|
-| **Valeur** | Multiplicateur (ex. `1,8×`) - ligne mise en avant, avec verdict *Accessible / Tendu / Peu accessible* |
-| **Indice** | *Prix médian rapporté à la capacité d'emprunt. Plus bas = plus accessible* |
-| **?** | Rapport entre le prix médian de vente de la commune et la capacité d'emprunt d'un ménage médian. Un ratio de 1,8× signifie que le prix médian représente 1,8 fois ce qu'un ménage médian peut emprunter. Plus le ratio est bas, plus le logement est accessible. |
-| **Calcul** | `price_to_capacity_ratio` = prix médian de vente (`median_valeur_fonciere`) ÷ capacité d'emprunt (`borrowing_capacity_eur`). Le verdict découpe ce ratio en paliers *Accessible / Tendu / Peu accessible*. |
-
-### Capacité d'emprunt
-
-| | |
-|---|---|
-| **Valeur** | Montant en € (ex. `210 000 €`), avec le taux réel utilisé (ex. `3,10 %`) |
-| **Indice** | *Montant empruntable par un ménage médian* |
-| **?** | Estimation du capital qu'un ménage au revenu médian de la commune peut emprunter, sur 20 ans, au taux de crédit habitat en vigueur. |
-| **Calcul** | `borrowing_capacity_eur` : mensualité soutenable = revenu médian × taux d'endettement (DTI, **35 %**) / 12, capitalisée sur `assumed_term_months` (**240 mois**) au taux mensuel `assumed_interest_rate`. Ce taux est le **taux mensuel RÉEL de la BCE** (série MIR crédits habitat France `M.FR.B.A2C.A.R.A.2250.EUR.N`, ex. `3,10 %`), et non un `0.035` codé en dur. |
-
-### Prix médian de vente
-
-| | |
-|---|---|
-| **Valeur** | Montant en € (ex. `250 000 €`) |
-| **Indice** | *Prix de vente médian de la commune* |
-| **?** | Prix de vente déclaré médian sur la commune, utilisé comme numérateur du ratio d'accessibilité. |
-| **Calcul** | `median_valeur_fonciere` - médiane DVF de `valeur_fonciere` sur les ventes de la commune. |
-
-### Taxe foncière
-
-| | |
-|---|---|
-| **Valeur** | Pourcentage (ex. `24,5 %`) |
-| **Indice** | *Charge annuelle récurrente* |
-| **?** | Taux global de taxe foncière sur les propriétés bâties appliqué dans la commune : charge annuelle récurrente à prévoir après l'achat, en plus du remboursement du crédit. |
-| **Calcul** | `property_tax_rate_pct` - taux global bâti publié par la **DGFiP**. |
+| **Prix / capacité** | prix ÷ capacité d'emprunt. Jusqu'à 1 : *Accessible* ; jusqu'à 1,5 : *Tendu* ; au-delà : *Peu accessible* |
+| **Capacité d'emprunt** | mensualité = revenu mensuel × 35 %, convertie en capital sur 20 ans au dernier taux mensuel de la BCE (série MIR, crédits habitat France). Avec un profil : durée et taux d'endettement choisis, plus l'apport |
+| **Prix médian de vente** ou **prix estimé** | prix médian des biens vendus ; avec un profil : surface voulue × prix médian au m² |
+| **Taxe foncière** | taux global sur le bâti publié par la DGFiP (`property_tax_rate_pct`) |
 
 ---
 
@@ -116,8 +95,8 @@ Implémentation technique : mart dbt [`app_opportunity_score.sql`](../data_platf
 | | |
 |---|---|
 | **Valeur** | Montant en €/an (ex. `22 500 €`) |
-| **Indice** | *€/an par ménage* |
-| **?** | Revenu médian disponible des ménages de la commune (€ par an). |
+| **Indice** | *Niveau de vie, € par an* |
+| **?** | Revenu disponible après impôts et aides, corrigé de la taille du ménage. |
 | **Calcul** | Champ FiLoSoFi `med` - revenu médian disponible par unité de consommation. Dernier millésime par commune. |
 
 ### Taux de pauvreté
@@ -167,12 +146,34 @@ INSEE, est dans [`bpe_daily_service.csv`](../data_platform/dbt/seeds/bpe_daily_s
 | **Santé** | `health_count` | généralistes, dentistes, infirmiers, kinésithérapeutes, pharmacies, laboratoires, centres de santé, hôpitaux |
 | **Commerces** | `commerce_count` | commerces alimentaires, presse, points de service de La Poste |
 | **Sport & culture** | `sport_culture_count` | équipements sportifs courants, cinémas, bibliothèques, conservatoires, musées, salles de spectacle |
+| **Restaurants** | `restaurant_count` | restaurants et restauration rapide, **hors total et hors score** |
+| **Accès aux généralistes** | `gp_visits_per_inhabitant` | consultations accessibles par an et par habitant (APL 2024, DREES), **hors score** |
 
-Non comptés : restaurants, taxis, artisans du bâtiment, agences immobilières, médecins spécialistes,
+Non comptés : taxis, artisans du bâtiment, agences immobilières, médecins spécialistes,
 enseignement supérieur, tourisme.
 
 Limite : chaque équipement compte pour un, qu'il s'agisse d'un hôpital ou d'un terrain de pétanque.
-Les soignants, déclarés un par un, pèsent souvent plus de la moitié du total.
+
+### Pourquoi un cabinet compte une seule fois
+
+La BPE compte les écoles et les commerces par lieu, mais les soignants libéraux un par un : un cabinet
+de cinq infirmiers y pèse autant que cinq écoles. Trois méthodes ont été comparées sur toute la France
+pour les généralistes, dentistes, infirmiers et kinésithérapeutes :
+
+| Méthode | Lignes comptées | Part de la santé dans le total | Défaut |
+|---|---|---|---|
+| Chaque soignant compte | 298 267 | 44 % | favorise les communes qui concentrent les cabinets |
+| **Une fois par métier et par adresse** (retenue) | 143 686 | 29 % | ignore la taille du cabinet |
+| Une fois par adresse | 121 968 | 27 % | une maison de santé avec un médecin et un dentiste ne compterait que pour un |
+
+La deuxième méthode mesure la variété des services proches, comme pour les autres équipements. Elle ne
+dit pas s'il est facile d'obtenir un rendez-vous : c'est le rôle de l'**accès aux généralistes**, qui
+tient compte des communes voisines, des distances et de l'activité des médecins.
+
+### Pourquoi les restaurants sont à part
+
+Leur nombre suit surtout le tourisme. Les compter ferait monter les stations et les centres-villes,
+sans dire grand-chose de la vie quotidienne.
 
 ---
 
@@ -201,6 +202,16 @@ Exemple avec les poids conseillés : prix 80, mixité 60, équipements 40, sécu
 
 Les poids viennent des curseurs de l'utilisateur. Un curseur à 0 retire le critère. Si tous sont à 0,
 les poids conseillés s'appliquent.
+
+### Parmi ses semblables
+
+Une grande ville est plus chère et plus exposée à la délinquance qu'un village. La fiche affiche donc
+aussi la part des communes **du même type** dont la note est plus basse, avec les mêmes poids. Le type
+vient de la grille de densité de l'INSEE : urbain dense, densité intermédiaire, rural. Le classement
+peut être filtré par type.
+
+La note, elle, reste nationale. Des poids différents selon la taille donneraient deux notes
+impossibles à comparer entre elles.
 
 ### Le budget est un filtre
 
@@ -243,15 +254,6 @@ suffisantes pour classer cette commune » avec la raison (colonne `missing_data`
 
 ---
 
-## Aide-mémoire présentation
-
-1. **Commencer par le contexte** : commune sélectionnée, filtres actifs (type de bien, période).
-2. **Marché immobilier** : chiffres bruts DVF (volume, prix, €/m²).
-3. **Indicateurs sociaux** : profil social (revenus, pauvreté, quartiers prioritaires).
-4. **Services du quotidien** : décomptes BPE par catégorie.
-5. **Score d'opportunité** : synthèse 0-100 - expliquer que c'est un **classement relatif** vs les autres communes, pas une note absolue.
-6. **Historique** : tendance dans le temps sur le même indicateur €/m².
-
-### `PERCENT_RANK()` (pour les questions techniques)
+## `PERCENT_RANK()`
 
 Fonction SQL utilisée pour les scores 0-100 : position relative entre 0 (plus bas) et 1 (plus haut) dans la distribution, avec gestion des ex æquo.

@@ -5,7 +5,9 @@ export type {
   CityEquipmentSummaryRow,
   CityHousingSummaryRow,
   CitySocialSummaryRow,
+  CommunePosition,
   CommuneRankingRow,
+  DensityType,
   DepartmentRow,
   EquipmentRow,
   HealthResponse,
@@ -16,6 +18,7 @@ export type {
   OpportunityScoreRow,
   ScoreWeights,
   RegionRow,
+  SalesPeriod,
   SearchPreferences,
   TransactionRow,
   TransactionSummary,
@@ -41,8 +44,10 @@ export {
   fetchCitySocialSummaryCount,
   fetchIrisSocialSummary,
   fetchOpportunityScore,
+  fetchCommunePosition,
   fetchCommuneRanking,
   fetchCommuneRankingCount,
+  fetchSalesPeriod,
   fetchTransactionSummary,
 } from "./stats";
 export { fetchTransactions } from "./transactions";

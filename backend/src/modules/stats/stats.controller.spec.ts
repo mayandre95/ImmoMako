@@ -221,4 +221,34 @@ describe('StatsController', () => {
     });
     expect(res.count).toBe(34875);
   });
+
+  it('filters by type of commune and rejects unknown types', async () => {
+    const moduleRef = await makeModule({ communeRankingCount: jest.fn(async () => 741) });
+    const ctrl = moduleRef.get(StatsController);
+    const svc = moduleRef.get(StatsService) as any;
+
+    await ctrl.communeRankingCount({ metric: 'composite_score', density: 'dense' } as any);
+    expect(svc.communeRankingCount).toHaveBeenCalledWith(
+      expect.objectContaining({ density: 'dense' }),
+    );
+    await expect(
+      ctrl.communeRankingCount({ metric: 'composite_score', density: 'city' } as any),
+    ).rejects.toThrow();
+  });
+
+  it('returns the position of a commune, or an empty list when it is not ranked', async () => {
+    const position = { density_type: 'dense', peer_count: 741 };
+    const communePosition = jest.fn(async () => position as typeof position | null);
+    const moduleRef = await makeModule({ communePosition });
+    const ctrl = moduleRef.get(StatsController);
+
+    expect(await ctrl.communePosition({ code_commune: '31555', w_price: '1' } as any)).toEqual([position]);
+    expect(communePosition).toHaveBeenCalledWith({
+      codeCommune: '31555',
+      weights: { price: 1, social: 0, equipment: 0, safety: 0 },
+    });
+
+    communePosition.mockResolvedValueOnce(null);
+    expect(await ctrl.communePosition({ code_commune: '75056' } as any)).toEqual([]);
+  });
 });

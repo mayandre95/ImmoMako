@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import type { CommuneRankingRow, SearchPreferences } from "@/api";
+import type { CommuneRankingRow, DensityType, SearchPreferences } from "@/api";
 import { fetchLocation, fetchOpportunityScore } from "@/api";
 import { CommuneRankingTable } from "@/components/CommuneRankingTable";
 import { AppViewNav } from "@/components/AppViewNav";
@@ -18,12 +18,15 @@ import { DatasetCard } from "@/components/ui/DatasetCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { inputClassName } from "@/components/ui/field-styles";
 import { IconChart, IconMapPin } from "@/components/ui/icons";
+import { useAvailablePeriod } from "@/hooks/use-available-period";
 import { useDashboardData } from "@/hooks/use-dashboard-data";
 import { useDvfSummary } from "@/hooks/use-dvf-summary";
 import { useDepartmentCommunes } from "@/hooks/use-department-communes";
 import { useCommuneRanking } from "@/hooks/use-commune-ranking";
 import { EMPTY_FILTERS, type DashboardFilters } from "@/lib/filters";
 import { parseNumeric } from "@/lib/format";
+import type { MessageKey } from "@/lib/i18n";
+import { latestPeriod, periodToDates } from "@/lib/period";
 import { APP_PAGE_SHELL_CLASS } from "@/lib/page-layout";
 import { MAP_PANEL_HEIGHT_CLASS } from "@/lib/map-layout";
 import {
@@ -54,6 +57,12 @@ const FranceMap = dynamic(() => import("./FranceMap").then((m) => m.FranceMap), 
 
 const UPDATE_DELAY_MS = 300;
 
+const DENSITY_OPTIONS: { value: DensityType; label: MessageKey }[] = [
+  { value: "dense", label: "density.dense" },
+  { value: "intermediate", label: "density.intermediate" },
+  { value: "rural", label: "density.rural" },
+];
+
 function settingsFrom(preferences: SearchPreferences): RankingSettingsValue {
   return {
     weights: preferences.weights,
@@ -73,6 +82,7 @@ export function RankingDashboard() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(50);
   const [metric, setMetric] = useState<RankingMetric>(DEFAULT_RANKING_METRIC);
+  const [density, setDensity] = useState<DensityType | "">("");
   const [selectedRow, setSelectedRow] = useState<CommuneRankingRow | null>(
     null,
   );
@@ -134,6 +144,7 @@ export function RankingDashboard() {
     metric,
     weights: applied.weights,
     budget,
+    density: density || undefined,
   });
 
   useEffect(() => {
@@ -164,14 +175,17 @@ export function RankingDashboard() {
     };
   }, [selectedRow]);
 
+  // Same 12 months as the score, so that the card and the ranking show the same prices.
+  const available = useAvailablePeriod();
   const filters = useMemo<DashboardFilters>(
     () => ({
       ...EMPTY_FILTERS,
+      ...(available ? periodToDates(latestPeriod(available)) : {}),
       codeCommune: selectedRow?.code_commune ?? "",
       nomCommune: selectedRow?.nom_commune ?? "",
       codePostal: "",
     }),
-    [selectedRow],
+    [selectedRow, available],
   );
 
   const { data, state } = useDashboardData(filters);
@@ -183,6 +197,12 @@ export function RankingDashboard() {
 
   const onMetricChange = (nextMetric: RankingMetric) => {
     setMetric(nextMetric);
+    setPage(1);
+    setSelectedRow(null);
+  };
+
+  const onDensityChange = (next: DensityType | "") => {
+    setDensity(next);
     setPage(1);
     setSelectedRow(null);
   };
@@ -207,25 +227,40 @@ export function RankingDashboard() {
             {t("ranking.description")}
           </p>
         </div>
-        <label className="flex max-w-md items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
-            <IconChart />
-          </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex min-w-64 max-w-md flex-1 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
+              <IconChart />
+            </span>
+            <select
+              className={`${inputClassName} min-w-0 flex-1`}
+              value={metric}
+              aria-label={t("ranking.rankBySrOnly")}
+              onChange={(e) =>
+                onMetricChange(e.target.value as RankingMetric)
+              }
+            >
+              {RANKING_METRICS.map((key) => (
+                <option key={key} value={key}>
+                  {t(RANKING_METRIC_OPTION_KEYS[key])}
+                </option>
+              ))}
+            </select>
+          </label>
           <select
-            className={`${inputClassName} min-w-0 flex-1`}
-            value={metric}
-            aria-label={t("ranking.rankBySrOnly")}
-            onChange={(e) =>
-              onMetricChange(e.target.value as RankingMetric)
-            }
+            className={`${inputClassName} w-auto`}
+            value={density}
+            aria-label={t("density.filter")}
+            onChange={(e) => onDensityChange(e.target.value as DensityType | "")}
           >
-            {RANKING_METRICS.map((key) => (
-              <option key={key} value={key}>
-                {t(RANKING_METRIC_OPTION_KEYS[key])}
+            <option value="">{t("density.all")}</option>
+            {DENSITY_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {t(option.label)}
               </option>
             ))}
           </select>
-        </label>
+        </div>
       </header>
 
       <RankingSettings

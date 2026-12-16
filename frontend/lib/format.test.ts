@@ -101,8 +101,8 @@ describe("formatMonthLabel", () => {
 });
 
 describe("formatDate", () => {
-  it("uses the reader's usual order", () => {
-    expect(formatDate("2025-01-30T00:00:00.000Z", "fr")).toBe("30-01-2025");
+  it("writes the month in letters, in the reader's language", () => {
+    expect(formatDate("2025-01-30T00:00:00.000Z", "fr")).toBe("30 janv. 2025");
     expect(formatDate("2025-01-30T00:00:00.000Z", "en")).toBe("30 Jan 2025");
   });
 

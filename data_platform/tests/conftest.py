@@ -144,5 +144,10 @@ def bpe_loader():
 
 
 @pytest.fixture(scope="session")
+def apl_loader():
+    return import_loader("drees/load_raw_apl.py")
+
+
+@pytest.fixture(scope="session")
 def filosofi_loader():
     return import_loader("filosofi/load_raw_filosofi.py")

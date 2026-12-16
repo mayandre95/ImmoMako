@@ -103,6 +103,19 @@ describe("RankingDashboard", () => {
     );
   });
 
+  it("filters by type of commune", async () => {
+    renderWithAuth(<RankingDashboard />);
+    expect(useCommuneRankingMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ density: undefined }),
+    );
+    fireEvent.change(screen.getByLabelText("Type of commune"), { target: { value: "dense" } });
+    await waitFor(() =>
+      expect(useCommuneRankingMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({ density: "dense", page: 1 }),
+      ),
+    );
+  });
+
   it("asks for the income when it is unknown", () => {
     renderWithAuth(<RankingDashboard />);
     expect(screen.getByText(/Add your income/)).toBeInTheDocument();

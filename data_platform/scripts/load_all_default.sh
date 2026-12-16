@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Production load: fetch all four sources from default public URLs, then refresh dbt.
+# Production load: fetch all sources from default public URLs, then refresh dbt.
 # Override any URL via environment variables (see below).
 # Assumes Postgres is up (scripts/postgres_up.sh).
 #
@@ -43,6 +43,7 @@ immomako_activate_venv
 : "${CODE_POSTAL_URL:=https://datanova.laposte.fr/data-fair/api/v1/datasets/laposte-hexasmal/raw}"
 
 # Optional: limit DVF rows during trials (unset = full file)
+# ${arr[@]+...} below: macOS ships Bash 3.2, where expanding an empty array fails under set -u.
 DVF_EXTRA=()
 if [[ -n "${DVF_MAX_ROWS:-}" ]]; then
   DVF_EXTRA=(--max-rows "$DVF_MAX_ROWS")
@@ -56,7 +57,7 @@ fi
 
 echo "==> DVF (geo-DVF national)"
 echo "    $DVF_CSV_URL"
-"$SCRIPT_DIR/load_dvf.sh" url --url "$DVF_CSV_URL" --truncate "${DVF_EXTRA[@]}"
+"$SCRIPT_DIR/load_dvf.sh" url --url "$DVF_CSV_URL" --truncate ${DVF_EXTRA[@]+"${DVF_EXTRA[@]}"}
 
 echo "==> COG communes"
 echo "    $COG_COMMUNE_URL"
@@ -124,9 +125,8 @@ if ! command -v dbt >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "==> dbt deps / run / test"
+echo "==> dbt deps / build"
 cd "$DATA_PLATFORM_ROOT/dbt"
 dbt deps
-dbt run
-dbt test
+dbt build
 echo "done: production sources loaded and dbt models refreshed."

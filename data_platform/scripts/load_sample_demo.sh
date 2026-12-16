@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local dev refresh: load tests/fixtures CSVs into raw, then dbt deps / run / test.
+# Local dev refresh: load tests/fixtures CSVs into raw, then dbt deps / build.
 # Production data: ./scripts/load_all_default.sh (see data_platform/README.md).
 # Assumes Postgres is already up (see scripts/postgres_up.sh).
 set -euo pipefail
@@ -15,19 +15,9 @@ if ! command -v dbt >/dev/null 2>&1; then
   exit 1
 fi
 
-"$SCRIPT_DIR/load_dvf.sh" sample
-"$SCRIPT_DIR/load_cog.sh" sample
-"$SCRIPT_DIR/load_bpe.sh" sample
-"$SCRIPT_DIR/load_filosofi.sh" sample
-"$SCRIPT_DIR/load_rates.sh" sample
-"$SCRIPT_DIR/load_taxe_fonciere.sh" sample
-"$SCRIPT_DIR/load_qpv.sh" sample
-"$SCRIPT_DIR/load_rp_csp.sh" sample
-"$SCRIPT_DIR/load_delinquance.sh" sample
-"$SCRIPT_DIR/load_codes_postaux.sh" sample
+immomako_load_samples
 
 cd "$DATA_PLATFORM_ROOT/dbt"
 dbt deps
-dbt run
-dbt test
+dbt build
 echo "done: sample data loaded and dbt models refreshed."

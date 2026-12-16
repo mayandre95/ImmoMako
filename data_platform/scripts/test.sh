@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run all data_platform tests (ingestion pytest + dbt test). Assumes Postgres is up.
+# Run all data_platform tests (ingestion pytest + dbt build). Assumes Postgres is up.
 # Uses the isolated test database (immomako_test); dev data in immomako is untouched.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,16 +13,10 @@ echo "==> ingestion tests"
 "$SCRIPT_DIR/ingestion_test.sh"
 
 echo "==> load sample fixtures (dbt needs full raw tables after pytest)"
-"$SCRIPT_DIR/load_dvf.sh" sample
-"$SCRIPT_DIR/load_cog.sh" sample
-"$SCRIPT_DIR/load_bpe.sh" sample
-"$SCRIPT_DIR/load_filosofi.sh" sample
+immomako_load_samples
 
-echo "==> dbt run (materialize models before tests)"
+echo "==> dbt build (models + tests, in dependency order)"
 "$SCRIPT_DIR/dbt.sh" deps
-"$SCRIPT_DIR/dbt.sh" run
-
-echo "==> dbt tests"
-"$SCRIPT_DIR/dbt_test.sh"
+"$SCRIPT_DIR/dbt.sh" build
 
 echo "done: all data_platform tests passed."

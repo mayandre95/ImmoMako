@@ -55,9 +55,17 @@ immomako_use_test_db() {
   export DBT_TARGET=test
 }
 
+# Load every tests/fixtures sample into the active database (dev or test).
+immomako_load_samples() {
+  local source
+  for source in dvf cog bpe filosofi rates taxe_fonciere qpv rp_csp delinquance codes_postaux; do
+    "$DATA_PLATFORM_ROOT/scripts/load_${source}.sh" sample
+  done
+}
+
 immomako_ensure_test_database() {
   local container="${POSTGRES_CONTAINER_NAME:-immomako-postgres}"
-  if ! docker exec "$container" pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DEV_DB" >/dev/null 2>&1; then
+  if ! docker exec "$container" pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DEV_DB" >/dev/null 2>&1; then
     echo "error: Postgres is not ready (container: $container); run scripts/postgres_up.sh" >&2
     return 1
   fi

@@ -11,9 +11,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./sql/init_postgres.sql:/docker-entrypoint-initdb.d/01_init_postgis.sql:ro
-      - ./sql/init_test_database.sh:/docker-entrypoint-initdb.d/02_init_test_database.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U immomako -d immomako"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U immomako -d immomako"]
       interval: 5s
       timeout: 5s
       retries: 10

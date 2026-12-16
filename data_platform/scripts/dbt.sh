@@ -21,7 +21,7 @@ cd "$DATA_PLATFORM_ROOT/dbt"
 
 dbt_args=("$@")
 if [[ ${#dbt_args[@]} -eq 0 ]] || [[ "${dbt_args[*]}" != *" --target "* ]]; then
-  dbt_args=(--target "$DBT_TARGET" "${dbt_args[@]}")
+  dbt_args=(--target "$DBT_TARGET" ${dbt_args[@]+"${dbt_args[@]}"})
 fi
 
 exec dbt "${dbt_args[@]}"

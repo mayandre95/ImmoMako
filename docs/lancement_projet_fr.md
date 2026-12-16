@@ -13,7 +13,7 @@ plateforme (warehouse, orchestration, API, front) et pour la tester.
 | Outil | Usage |
 |-------|-------|
 | **Docker** + **Docker Compose** | Postgres/PostGIS, Airflow |
-| **Python 3.11+** | loaders d'ingestion + dbt (dans un `.venv`) |
+| **Python 3.9+** | loaders d'ingestion + dbt (dans un `.venv`) |
 | **Node.js 20+** + **npm** | backend NestJS + frontend Next.js |
 | **Bash** | les scripts `scripts/*.sh` (sous Windows : **Git Bash**) |
 
@@ -31,6 +31,9 @@ plateforme (warehouse, orchestration, API, front) et pour la tester.
 ---
 
 ## 1. Démarrage rapide (le chemin le plus court)
+
+Tout en une commande, depuis la racine du dépôt (Docker et Python suffisent) : `make demo`.
+Étape par étape :
 
 De quoi avoir la stack applicative complète avec les **données d'exemple**
 (`tests/fixtures`, 26 communes) — idéal pour développer backend/frontend.
@@ -195,7 +198,7 @@ cd data_platform
 ./scripts/postgres_up.sh             # garantit l'existence de immomako_test
 ./scripts/ingestion_test.sh          # pytest des loaders
 ./scripts/dbt_test.sh                # tests dbt sur immomako_test
-./scripts/test.sh                    # pipeline complet : ingestion + dbt run + dbt test
+./scripts/test.sh                    # pipeline complet : ingestion + dbt build
 
 # Backend
 cd ../backend && ./scripts/test.sh

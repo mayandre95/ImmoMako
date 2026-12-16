@@ -36,8 +36,8 @@ Ingestion loaders land public datasets into Postgres `raw_*` tables, then **dbt*
 | `dbt.sh` | `dbt` with `DBT_PROFILES_DIR` (e.g. `run`, `deps`). |
 | `ingestion_test.sh` | `pytest` for loaders + `load_*.sh` (integration tests need Postgres). |
 | `dbt_test.sh` | `dbt test` on **`immomako_test`** (forwards args). |
-| `test.sh` | Ingestion + `dbt run` + dbt tests (uses **`immomako_test`** only). |
-| `load_sample_demo.sh` | Sample loads (`tests/fixtures`) + `dbt deps` + `dbt run` + `dbt test` (**`immomako`**). |
+| `test.sh` | Ingestion tests + `dbt build` (uses **`immomako_test`** only). |
+| `load_sample_demo.sh` | Sample loads (`tests/fixtures`) + `dbt deps` + `dbt build` (**`immomako`**). |
 | `load_all_default.sh` | Production loads from default public URLs + dbt refresh (**`immomako`**). |
 
 Two databases on the same PostGIS instance:
@@ -76,7 +76,7 @@ Tests (isolated `immomako_test` - does not touch dev data):
 ```bash
 ./scripts/postgres_up.sh      # ensures immomako_test exists
 ./scripts/ingestion_test.sh   # loaders only
-./scripts/test.sh             # ingestion + dbt run + dbt tests (Postgres required)
+./scripts/test.sh             # ingestion + dbt build (Postgres required)
 ```
 
 ## Load data
@@ -194,7 +194,7 @@ Composite: `app_opportunity_score` (DVF price + FiLoSoFi social + BPE quality).
 
 Scheduled ingestion lives in [`airflow/`](airflow/README.md): one DAG per
 domain (`referentiels`, `logement`, `demo`) wrapping the `load_*.sh` loaders, plus a
-terminal `gold_refresh` DAG running `dbt deps/run/test`. It's a thin scheduler over
+terminal `gold_refresh` DAG running `dbt deps/build/source freshness`. It's a thin scheduler over
 the same scripts — no duplicated ingestion logic.
 
 ```bash
@@ -204,4 +204,4 @@ cd airflow && cp .env.example .env && docker compose up -d --build   # UI: :8080
 
 ## Next
 
-COG/IGN → `dim_location.geom`; watermarking (`pipeline_state`) + dbt `source freshness`.
+COG/IGN → `dim_location.geom`; watermarking (`pipeline_state`).

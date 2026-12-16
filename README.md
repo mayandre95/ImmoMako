@@ -44,29 +44,24 @@ URLs et provenance : [`data_platform/README.md`](data_platform/README.md) et
 
 ## Démarrage rapide (données d'exemple)
 
-Prérequis : Docker, Python 3.11+, Node.js 20+.
+Prérequis : Docker et Python 3.9+.
 
 ```bash
-# Warehouse + données d'exemple + dbt
-cd data_platform
-./scripts/bootstrap_venv.sh
-./scripts/postgres_up.sh
-./scripts/load_sample_demo.sh
-
-# API : http://localhost:3001 (Swagger sur /docs)
-cd ../backend
-cp .env.example .env
-npm install
-./scripts/run.sh
-
-# Application : http://localhost:3000 (dans un autre terminal)
-cd frontend
-cp .env.example .env.local
-npm install
-./scripts/run_dev.sh
+make demo
 ```
 
-Toutes les commandes : [`docs/lancement_projet_fr.md`](docs/lancement_projet_fr.md).
+Cette commande démarre PostgreSQL, charge les échantillons des 10 sources, construit et teste les
+modèles dbt, puis lance l'application sur <http://localhost:3000> et l'API sur
+<http://localhost:3001/docs>. `make stop` arrête tout, `make help` liste les autres commandes.
+
+Lancement étape par étape : [`docs/lancement_projet_fr.md`](docs/lancement_projet_fr.md).
+
+## Tests
+
+```bash
+make test      # loaders (pytest) et modèles dbt, sur une base isolée
+make test-app  # API (Jest) et application (Vitest), nécessite Node.js 20+
+```
 
 ## Origine du projet
 

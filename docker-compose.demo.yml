@@ -1,0 +1,31 @@
+# Local demo: API + web app on top of the warehouse started by data_platform/docker-compose.yml.
+# Use `make demo`, which also loads the sample data. Credentials here are local-only.
+
+services:
+  backend:
+    build: ./backend
+    container_name: immomako-backend
+    environment:
+      PORT: 3001
+      POSTGRES_HOST: host.docker.internal
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: immomako
+      POSTGRES_PASSWORD: immomako
+      POSTGRES_DB: immomako
+      CORS_ORIGIN: http://localhost:3000
+      JWT_SECRET: local-demo-secret
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:3001:3001"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    container_name: immomako-frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:3000"

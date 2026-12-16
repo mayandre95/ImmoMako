@@ -38,8 +38,7 @@ Publie temporairement le port Postgres pour charger depuis l'hôte, puis retire-
 # ajoute temporairement sous le service postgres :  ports: ["5432:5432"]
 cd data_platform
 ./scripts/bootstrap_venv.sh
-DATABASE_URL="postgresql://immomako:$POSTGRES_PASSWORD@localhost:5432/immomako" \
-  ./scripts/load_all_default.sh        # DVF, COG, BPE, FiLoSoFi, taux, taxe, QPV, RP, délinquance, codes postaux + dbt
+POSTGRES_PASSWORD="$POSTGRES_PASSWORD" ./scripts/load_all_default.sh        # DVF, COG, BPE, FiLoSoFi, taux, taxe, QPV, RP, délinquance, codes postaux + dbt
 ```
 Astuce essais rapides : `DVF_MAX_ROWS=50000 SKIP_DBT=1 ./scripts/load_all_default.sh`.
 

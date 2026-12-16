@@ -11,7 +11,7 @@ scripts used for manual loads — no duplicated ingestion logic.
 | `immomako_referentiels` | `0 3 1 * *` (monthly) | COG commune / département / région | `raw_insee_cog_*` |
 | `immomako_logement` | `0 4 1 * *` (monthly) | geo-DVF | `raw_dvf_transaction` |
 | `immomako_demo` | `0 5 1 * *` (monthly) | BPE + FiLoSoFi (communes & IRIS) | `raw_bpe_equipement`, `raw_filosofi` |
-| `immomako_gold_refresh` | triggered | `dbt deps && dbt run && dbt test` | builds `stg_*` → `app_*` |
+| `immomako_gold_refresh` | triggered | `dbt deps`, `dbt build`, `dbt source freshness` | builds `stg_*` → `app_*` |
 
 Each domain DAG: **check source URL (HEAD)** → **load** → **trigger
 `immomako_gold_refresh`**. The gold DAG runs only when triggered and is
@@ -57,8 +57,7 @@ docker compose exec airflow-scheduler airflow dags test immomako_referentiels
 ## Notes / next steps
 
 - **Watermarking** (`pipeline_state` ETag/Last-Modified to skip unchanged files)
-  and dbt `source freshness` alerts are described in the root README; the HEAD
-  check here is the first step. Loaders currently `--truncate` + full reload.
+  is not implemented yet; the HEAD check here is the first step. Loaders currently `--truncate` + full reload.
 - **Notifications**: set `SLACK_WEBHOOK_URL` in `.env` to get task-failure pings.
 - **Metadata DB**: Airflow uses its own `airflow-meta` Postgres; it never touches
   the `immomako` warehouse.

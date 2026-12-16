@@ -39,7 +39,7 @@ Python**. Cinq notions suffisent pour comprendre notre pipeline :
 | Concept | C'est quoi | Chez nous |
 |---|---|---|
 | **DAG** | *Directed Acyclic Graph* : un workflow = un graphe de tâches sans cycle. | `immomako_referentiels`, `immomako_logement`, … |
-| **Task** | Une étape du DAG (un nœud du graphe). | `load_cog_commune`, `dbt_run`, … |
+| **Task** | Une étape du DAG (un nœud du graphe). | `load_cog_commune`, `dbt_build`, … |
 | **Operator** | Le *type* d'une tâche : ce qu'elle exécute. | `BashOperator` (lance un script), `PythonOperator` (lance une fonction), `TriggerDagRunOperator` (déclenche un autre DAG). |
 | **Scheduler** | Le processus qui lit les DAGs, décide quoi lancer et quand, en respectant les dépendances. | conteneur `airflow-scheduler` |
 | **Executor** | Le composant qui exécute réellement les tâches. | `LocalExecutor` (tâches en sous-processus sur la même machine) |
@@ -145,7 +145,7 @@ profite sans modification.
 | `immomako_demo` | `0 5 1 * *` (mensuel) | BPE + FiLoSoFi **+ QPV (ANCT) + RP-CSP (INSEE)** | `raw_bpe_equipement`, `raw_filosofi`, `raw_qpv`, `raw_rp_csp` |
 | `immomako_emprunt` | `0 6 1 * *` (mensuel) | **taux crédit (BCE) + taxe foncière (DGFiP)** | `raw_interest_rate`, `raw_taxe_fonciere` |
 | `immomako_cadre_vie` | `0 7 1 * *` (mensuel) | **délinquance (SSMSI)** | `raw_delinquance` |
-| `immomako_gold_refresh` | déclenché | `dbt deps && dbt run && dbt test` | construit `stg_* → app_*` |
+| `immomako_gold_refresh` | déclenché | `dbt deps`, `dbt build`, `dbt source freshness` | construit `stg_* → app_*` |
 
 ### Sources et DAG cible
 
@@ -185,7 +185,7 @@ surchargeables par variable d'environnement — même contrat que `scripts/load_
 ### Le DAG terminal `immomako_gold_refresh`
 
 ```
-   dbt_deps  ──▶  dbt_run  ──▶  dbt_test
+   dbt_deps  ──▶  dbt_build  ──▶  dbt_source_freshness
 ```
 
 `schedule=None` + `max_active_runs=1` : il ne tourne que lorsqu'il est déclenché,
@@ -203,7 +203,7 @@ même fenêtre, leurs déclenchements se **sérialisent** au lieu de se marcher 
                                           ▼  trigger
                           ┌─────────────────────────────┐
                           │   immomako_gold_refresh     │
-                          │   dbt deps → run → test       │
+                          │   dbt deps → build            │
                           │   raw_* → stg_* → … → app_*   │
                           └─────────────────────────────┘
 ```

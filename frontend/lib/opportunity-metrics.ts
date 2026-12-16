@@ -5,7 +5,7 @@ type Format = ReturnType<typeof useFormat>;
 
 export function formatEuroPerSqm(
   value: number | null,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro" | "formatPercent">,
 ): string | null {
   if (value == null || !Number.isFinite(value)) return null;
   return `${fmt.formatFrNumber(value)} €/m²`;
@@ -20,7 +20,7 @@ export function buildPriceHint(
 export function buildPriceInfo(
   medianPricePerSqm: number | null,
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro" | "formatPercent">,
 ): string {
   const price = formatEuroPerSqm(medianPricePerSqm, fmt);
   if (price) {
@@ -39,7 +39,7 @@ export function buildSocialMixInfo(
   medianIncome: number | null,
   povertyRate: number | null,
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro" | "formatPercent">,
 ): string {
   const income =
     medianIncome != null ? fmt.formatEuro(medianIncome) : null;
@@ -62,7 +62,7 @@ export function buildAmenitiesHint(
 export function buildAmenitiesInfo(
   equipmentCount: number | null,
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro" | "formatPercent">,
 ): string {
   if (equipmentCount != null) {
     return t("opportunity.infoQualityOfLifeWithData", {

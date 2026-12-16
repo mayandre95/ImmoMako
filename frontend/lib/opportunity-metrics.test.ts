@@ -12,15 +12,15 @@ import {
 } from "./opportunity-metrics";
 
 const fmt = {
-  formatFrNumber: (n: number | null, opts?: { maximumFractionDigits?: number }) => {
+  formatFrNumber: (n: number | null | undefined, opts?: Intl.NumberFormatOptions) => {
     if (n == null) return "-";
     return new Intl.NumberFormat("en-US", opts).format(n);
   },
-  formatEuro: (n: number | null) => {
+  formatEuro: (n: number | null | undefined) => {
     if (n == null) return "-";
     return `${new Intl.NumberFormat("en-US").format(n)} €`;
   },
-  formatPercent: (n: number | null) => {
+  formatPercent: (n: number | null | undefined) => {
     if (n == null) return "-";
     return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(n)} %`;
   },

@@ -386,4 +386,7 @@ export const en = {
   },
 } as const;
 
-export type Messages = typeof en;
+/** Same keys as `en`, with any string as value, so other locales can translate them. */
+type Translated<T> = { [K in keyof T]: T[K] extends string ? string : Translated<T[K]> };
+
+export type Messages = Translated<typeof en>;

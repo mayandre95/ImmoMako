@@ -37,7 +37,7 @@ const defaultFetchInit: RequestInit = {
 
 export async function apiGet<T>(
   path: string,
-  params?: Record<string, string | number | undefined>,
+  params?: Record<string, string | number | boolean | undefined>,
 ): Promise<T> {
   const url = new URL(path, getApiBaseUrl());
   if (params) {

@@ -63,6 +63,8 @@ describe("UserSettingsSync", () => {
       displayName: "jane",
       locale: "fr",
       theme: "dark",
+      preferences: null,
+      onboarded: true,
     });
 
     await waitFor(() => {
@@ -79,6 +81,8 @@ describe("UserSettingsSync", () => {
       displayName: "jane",
       locale: "fr",
       theme: "light",
+      preferences: null,
+      onboarded: true,
     });
 
     renderSettingsSync({
@@ -87,6 +91,8 @@ describe("UserSettingsSync", () => {
       displayName: "jane",
       locale: "en",
       theme: "light",
+      preferences: null,
+      onboarded: true,
     });
 
     await waitFor(() => {

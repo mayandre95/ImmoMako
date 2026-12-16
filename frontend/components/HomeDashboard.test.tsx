@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { LocationRow } from "@/api";
@@ -11,6 +11,7 @@ import {
   fixtureSummary,
   fixtureTransaction,
 } from "@/test/fixtures/api";
+import { renderWithAuth } from "@/test/test-utils";
 
 const mockReload = vi.fn();
 const franceMapProps = vi.fn();
@@ -66,7 +67,7 @@ function mockDashboardData(overrides?: {
 const useDashboardDataMock = vi.fn(() => mockDashboardData());
 
 vi.mock("@/hooks/use-dashboard-data", () => ({
-  useDashboardData: (...args: unknown[]) => useDashboardDataMock(...args),
+  useDashboardData: () => useDashboardDataMock(),
 }));
 
 vi.mock("@/hooks/use-dvf-summary", () => ({
@@ -139,7 +140,7 @@ vi.mock("@/hooks/use-department-communes", () => ({
 
 describe("HomeDashboard", () => {
   it("renders map and search but hides insight cards until a commune is selected", () => {
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     expect(screen.getByTestId("commune-search-stub")).toBeInTheDocument();
     expect(screen.getByTestId("france-map-stub")).toBeInTheDocument();
@@ -154,7 +155,7 @@ describe("HomeDashboard", () => {
 
   it("shows all dataset cards and price chart after a commune is selected", async () => {
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
 
@@ -170,7 +171,7 @@ describe("HomeDashboard", () => {
 
   it("hides insight cards and price chart when commune selection is cleared", async () => {
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
     await ue.click(screen.getByRole("button", { name: /clear-search/i }));
@@ -185,7 +186,7 @@ describe("HomeDashboard", () => {
   it("shows loading placeholders on DVF card when commune is selected and data is loading", async () => {
     useDashboardDataMock.mockImplementation(() => mockDashboardData({ loading: true }));
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
 
@@ -198,7 +199,7 @@ describe("HomeDashboard", () => {
       mockDashboardData({ error: "Not found", apiReachable: true }),
     );
 
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     expect(screen.getByRole("alert")).toHaveTextContent(/API error/i);
     expect(screen.getByText(/Not found/i)).toBeInTheDocument();
@@ -206,7 +207,7 @@ describe("HomeDashboard", () => {
 
   it("selects a commune from search and passes it to the map", async () => {
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
 
@@ -223,7 +224,7 @@ describe("HomeDashboard", () => {
 
   it("clears commune selection from search", async () => {
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
     await ue.click(screen.getByRole("button", { name: /clear-search/i }));
@@ -240,7 +241,7 @@ describe("HomeDashboard", () => {
 
   it("updates property type filter from the DVF card", async () => {
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
     await ue.selectOptions(screen.getByLabelText(/property type/i), "Appartement");
@@ -250,7 +251,7 @@ describe("HomeDashboard", () => {
 
   it("passes housing summary rows to the price trend chart when a commune is selected", async () => {
     const ue = userEvent.setup();
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     await ue.click(screen.getByRole("button", { name: /pick-lyon/i }));
 
@@ -263,7 +264,7 @@ describe("HomeDashboard", () => {
   });
 
   it("passes department communes to the picker", () => {
-    render(<HomeDashboard />);
+    renderWithAuth(<HomeDashboard />);
 
     const lastProps = communePickerProps.mock.calls.at(-1)?.[0] as {
       communes: LocationRow[];

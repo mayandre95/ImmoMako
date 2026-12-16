@@ -69,10 +69,10 @@ vi.mock("react-map-gl/maplibre", () => {
   const MockMap = forwardRef(function MockMap(
     {
       children,
-      className,
+      style,
     }: {
       children?: ReactNode;
-      className?: string;
+      style?: React.CSSProperties;
     },
     ref: React.Ref<{
       getMap: () => {
@@ -96,7 +96,7 @@ vi.mock("react-map-gl/maplibre", () => {
       }),
     }));
     return (
-      <div data-testid="maplibre-map" className={className}>
+      <div data-testid="maplibre-map" style={style}>
         {children}
       </div>
     );
@@ -124,7 +124,7 @@ describe("FranceMap", () => {
           });
         }
         return Promise.reject(new Error("unexpected fetch"));
-      }) as typeof fetch,
+      }) as unknown as typeof fetch,
     );
   });
 
@@ -150,12 +150,10 @@ describe("FranceMap", () => {
     expect(inner.className).toContain("h-full");
     expect(inner.className).toContain("w-full");
 
-    expect(screen.getByTestId("maplibre-map")).toHaveClass(
-      "absolute",
-      "inset-0",
-      "h-full",
-      "w-full",
-    );
+    expect(screen.getByTestId("maplibre-map")).toHaveStyle({
+      width: "100%",
+      height: "100%",
+    });
   });
 
   it("shows department layers but no sales until a commune is selected", async () => {
@@ -300,9 +298,13 @@ describe("FranceMap", () => {
         transaction_id: "t1",
         location_id: "loc1",
         date_mutation: "2020-07-01",
+        nature_mutation: "Vente",
         valeur_fonciere: "100000",
+        surface_reelle_bati: "33",
         price_per_sqm_built: "3000",
         type_local: "Maison",
+        code_type_local: "1",
+        code_postal: "75001",
         longitude: null,
         latitude: null,
       },

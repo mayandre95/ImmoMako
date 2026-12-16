@@ -55,7 +55,7 @@ export function HomeDashboard() {
 
   const activeDepartment =
     focusedDepartment ??
-    (communeSelected ? data.location?.code_departement : undefined);
+    (communeSelected ? (data.location?.code_departement ?? undefined) : undefined);
 
   const {
     communes: departmentCommunes,

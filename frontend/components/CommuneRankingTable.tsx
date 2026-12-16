@@ -6,13 +6,14 @@ import {
   RANKING_METRIC_COLUMN_KEYS,
   type RankingMetric,
 } from "@/lib/ranking";
+import type { MessageKey } from "@/lib/i18n";
 import { useFormat, useLocale } from "@/lib/locale-context";
 
 type Props = {
   rows: CommuneRankingRow[];
   metric: RankingMetric;
   loading?: boolean;
-  error?: string | null;
+  error?: MessageKey | null;
   offset?: number;
   selectedCodeCommune?: string;
   onSelect?: (row: CommuneRankingRow) => void;

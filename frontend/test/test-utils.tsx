@@ -24,6 +24,8 @@ function toAuthUser(partial: {
     displayName: partial.displayName,
     locale: partial.locale ?? "en",
     theme: partial.theme ?? "light",
+    preferences: null,
+    onboarded: true,
   };
 }
 

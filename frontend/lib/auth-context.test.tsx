@@ -44,6 +44,8 @@ describe("AuthProvider", () => {
       displayName: "alpha",
       locale: "en",
       theme: "light",
+      preferences: null,
+      onboarded: true,
     });
     render(
       <AuthProvider>
@@ -64,6 +66,8 @@ describe("AuthProvider", () => {
       displayName: "x",
       locale: "en",
       theme: "light",
+      preferences: null,
+      onboarded: true,
     });
     const ue = userEvent.setup();
     render(
@@ -88,6 +92,8 @@ describe("AuthProvider", () => {
       displayName: "New",
       locale: "fr",
       theme: "dark",
+      preferences: null,
+      onboarded: true,
     });
     const ue = userEvent.setup();
     render(
@@ -118,6 +124,8 @@ describe("AuthProvider", () => {
       displayName: "a",
       locale: "en",
       theme: "light",
+      preferences: null,
+      onboarded: true,
     });
     vi.spyOn(api, "logoutUser").mockResolvedValue({ ok: true });
     const ue = userEvent.setup();

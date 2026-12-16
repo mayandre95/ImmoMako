@@ -1,3 +1,4 @@
+import type { DashboardFilters } from "@/lib/filters";
 import type {
   CityEquipmentSummaryRow,
   CityHousingSummaryRow,
@@ -71,10 +72,12 @@ export const fixtureOpportunityScore: OpportunityScoreRow = {
   price_median_per_sqm: "10000",
   median_income_eur: "32000",
   poverty_rate: "14.2",
+  csp_diversity_index: null,
   qpv_share: null,
   equipment_density: "0.7",
   transit_accessibility: null,
   safety_index: null,
+  property_tax_rate_pct: null,
   assumed_interest_rate: "0.035",
   assumed_term_months: 240,
   assumed_max_dti: "0.35",
@@ -103,10 +106,11 @@ export const fixtureTransaction: TransactionRow = {
   nom_commune: "Paris",
 };
 
-export const filtersWithCommune = {
+export const filtersWithCommune: DashboardFilters = {
   codeCommune: "75101",
   nomCommune: "Paris",
+  codePostal: "75001",
   from: "2020-01-01",
   to: "2024-12-31",
-  typeLocal: "" as const,
+  typeLocal: "",
 };

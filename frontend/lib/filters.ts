@@ -21,15 +21,19 @@ export const EMPTY_FILTERS: DashboardFilters = {
   typeLocal: "",
 };
 
-export function hasCommuneSelected(f: DashboardFilters): boolean {
+export function hasCommuneSelected(f: Pick<DashboardFilters, "codeCommune">): boolean {
   return f.codeCommune.trim().length > 0;
 }
 
 /** Commune + date filters shared by most dashboard datasets (excludes DVF property type). */
-export function communeQueryKey(f: DashboardFilters): string {
+export function communeQueryKey(
+  f: Pick<DashboardFilters, "codeCommune" | "from" | "to"> & Partial<DashboardFilters>,
+): string {
   return [f.codeCommune, f.from, f.to].join("|");
 }
 
-export function filtersQueryKey(f: DashboardFilters): string {
+export function filtersQueryKey(
+  f: Pick<DashboardFilters, "codeCommune" | "from" | "to" | "typeLocal">,
+): string {
   return [communeQueryKey(f), f.typeLocal].join("|");
 }

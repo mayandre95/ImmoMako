@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { fetchCommuneRanking, fetchCommuneRankingCount } from "@/api";
 import type { CommuneRankingRow } from "@/api";
 import type { PageSize, RankingMetric } from "@/lib/ranking";
+import type { MessageKey } from "@/lib/i18n";
 
 export type { PageSize } from "@/lib/ranking";
 
@@ -24,7 +25,7 @@ export function useCommuneRanking({
   const [rows, setRows] = useState<CommuneRankingRow[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<MessageKey | null>(null);
 
   const wKey = weights
     ? `${weights.price}|${weights.social}|${weights.quality}`

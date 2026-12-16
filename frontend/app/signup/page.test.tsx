@@ -29,6 +29,8 @@ describe("SignupPage", () => {
       displayName: "User",
       locale: "en",
       theme: "light",
+      preferences: null,
+      onboarded: true,
     });
     renderWithAuth(<SignupPage />);
     await waitFor(() => {

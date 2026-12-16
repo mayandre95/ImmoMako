@@ -5,7 +5,7 @@ type Format = ReturnType<typeof useFormat>;
 
 export function formatInequalityRatio(
   ratio: number | null,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro">,
 ): string {
   if (ratio == null) return fmt.formatFrNumber(null);
   return `${fmt.formatFrNumber(ratio, { maximumFractionDigits: 1 })}×`;
@@ -15,7 +15,7 @@ function inequalityParams(
   ratio: number | null,
   incomeD1: string | null | undefined,
   incomeD9: string | null | undefined,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro">,
 ) {
   const ratioLabel =
     ratio == null ? null : formatInequalityRatio(ratio, fmt).replace("×", "");
@@ -31,7 +31,7 @@ export function buildInequalityHint(
   incomeD1: string | null | undefined,
   incomeD9: string | null | undefined,
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro">,
 ): string | undefined {
   const { ratioLabel, d1, d9, hasIncomes } = inequalityParams(
     ratio,
@@ -59,7 +59,7 @@ export function buildInequalityInfo(
   incomeD1: string | null | undefined,
   incomeD9: string | null | undefined,
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
-  fmt: Format,
+  fmt: Pick<Format, "formatFrNumber" | "formatEuro">,
 ): string {
   if (ratio == null) return t("social.infoInequality");
 

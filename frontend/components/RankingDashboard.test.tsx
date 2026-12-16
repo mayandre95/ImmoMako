@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { RankingDashboard } from "./RankingDashboard";
 import { renderWithAuth } from "@/test/test-utils";
 
-const useCommuneRankingMock = vi.fn(() => ({
+const useCommuneRankingMock = vi.fn((_params: unknown) => ({
   rows: [
     {
       code_commune: "75101",
@@ -19,7 +19,7 @@ const useCommuneRankingMock = vi.fn(() => ({
 }));
 
 vi.mock("@/hooks/use-commune-ranking", () => ({
-  useCommuneRanking: (...args: unknown[]) => useCommuneRankingMock(...args),
+  useCommuneRanking: (params: unknown) => useCommuneRankingMock(params),
 }));
 
 vi.mock("@/hooks/use-dashboard-data", () => ({

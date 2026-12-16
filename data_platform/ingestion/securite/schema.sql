@@ -14,12 +14,13 @@ CREATE TABLE IF NOT EXISTS raw_delinquance (
     indicateur          TEXT,   -- crime family label
     unite_de_compte     TEXT,   -- counting unit (Victime, Infraction, ...)
     nombre              TEXT,   -- count (may be NA when confidential)
-    taux_pour_mille     TEXT,   -- rate per 1000 inhabitants
+    taux_pour_mille     TEXT,   -- rate per 1000 inhabitants, or per 1000 dwellings for burglaries
     est_diffuse         TEXT    -- 'diff' / 'ndiff' confidentiality flag
 );
 
 -- Added later: ALTER also upgrades tables created before these columns existed.
 ALTER TABLE raw_delinquance ADD COLUMN IF NOT EXISTS insee_pop TEXT;             -- commune population
+ALTER TABLE raw_delinquance ADD COLUMN IF NOT EXISTS insee_log TEXT;             -- number of dwellings
 ALTER TABLE raw_delinquance ADD COLUMN IF NOT EXISTS complement_info_taux TEXT;  -- SSMSI estimate when the rate is confidential
 
 CREATE INDEX IF NOT EXISTS idx_raw_delinquance_codgeo ON raw_delinquance (codgeo);

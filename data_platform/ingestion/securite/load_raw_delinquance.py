@@ -37,11 +37,11 @@ INSERT_SQL = """
 INSERT INTO raw_delinquance (
     source_file, source_row_number,
     codgeo, annee, indicateur, unite_de_compte, nombre, taux_pour_mille, est_diffuse,
-    insee_pop, complement_info_taux
+    insee_pop, insee_log, complement_info_taux
 ) VALUES (
     %s, %s,
     %s, %s, %s, %s, %s, %s, %s,
-    %s, %s
+    %s, %s, %s
 )
 """
 
@@ -137,6 +137,7 @@ def load_rows(
                     _get(row, "taux_pour_mille"),
                     _get(row, "est_diffuse"),
                     _get(row, "insee_pop"),
+                    _get(row, "insee_log"),
                     _get(row, "complement_info_taux"),
                 )
             )

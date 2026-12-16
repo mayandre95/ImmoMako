@@ -119,6 +119,17 @@ models:
 
   - name: dvf_mutation_price
     description: One row per sale (id_mutation × commune), with price per built square metre.
+    columns:
+      - name: id_mutation
+        description: DVF identifier of the sale.
+      - name: code_commune
+        description: INSEE commune code (not the postal code).
+      - name: valeur_fonciere
+        description: Total price of the sale in euros, taken once.
+      - name: total_surface_bati
+        description: Built surface of the dwellings sold. A dwelling repeated for several land uses counts once.
+      - name: price_per_sqm_built
+        description: valeur_fonciere / total_surface_bati. NULL outside 100 to 30,000 euros, seen as outliers.
     tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -141,3 +152,48 @@ models:
         tests:
           - not_null
           - unique
+
+unit_tests:
+  - name: sale_price_per_sqm_counts_each_dwelling_once
+    description: >
+      house: one house repeated for two land uses. building: six flats and an outbuilding sold together.
+      twins: two identical flats, each repeated for two land uses. symbolic: one-euro sale.
+    model: dvf_mutation_price
+    given:
+      - input: ref('normalized_dvf_transaction')
+        rows:
+          - {id_mutation: house, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 170000, type_local: Maison, surface_reelle_bati: 110, nombre_pieces_principales: 3, nature_culture: jardins, surface_terrain: 329}
+          - {id_mutation: house, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 170000, type_local: Maison, surface_reelle_bati: 110, nombre_pieces_principales: 3, nature_culture: sols, surface_terrain: 337}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Appartement, surface_reelle_bati: 48, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Appartement, surface_reelle_bati: 56, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Appartement, surface_reelle_bati: 59, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Appartement, surface_reelle_bati: 62, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Appartement, surface_reelle_bati: 67, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Appartement, surface_reelle_bati: 74, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: building, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 480000, type_local: Dépendance, surface_reelle_bati: null, nombre_pieces_principales: 3, nature_culture: null, surface_terrain: null}
+          - {id_mutation: twins, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 200000, type_local: Appartement, surface_reelle_bati: 50, nombre_pieces_principales: 3, nature_culture: sols, surface_terrain: 400}
+          - {id_mutation: twins, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 200000, type_local: Appartement, surface_reelle_bati: 50, nombre_pieces_principales: 3, nature_culture: sols, surface_terrain: 400}
+          - {id_mutation: twins, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 200000, type_local: Appartement, surface_reelle_bati: 50, nombre_pieces_principales: 3, nature_culture: jardins, surface_terrain: 100}
+          - {id_mutation: twins, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 200000, type_local: Appartement, surface_reelle_bati: 50, nombre_pieces_principales: 3, nature_culture: jardins, surface_terrain: 100}
+          - {id_mutation: symbolic, code_commune: '01053', nature_mutation: Vente, valeur_fonciere: 1, type_local: Maison, surface_reelle_bati: 90, nombre_pieces_principales: 3, nature_culture: sols, surface_terrain: 300}
+    expect:
+      rows:
+        - {id_mutation: house, total_surface_bati: 110, has_house: true, has_apartment: false}
+        - {id_mutation: building, total_surface_bati: 366, has_house: false, has_apartment: true}
+        - {id_mutation: twins, total_surface_bati: 100, has_house: false, has_apartment: true}
+        - {id_mutation: symbolic, total_surface_bati: 90, has_house: true, has_apartment: false}
+
+  - name: crime_rate_is_per_inhabitant_without_double_count
+    description: 1,000 inhabitants and 500 dwellings. 10 burglaries per 1,000 dwellings are 5 per 1,000 inhabitants.
+    model: normalized_delinquance_commune
+    given:
+      - input: ref('stg_delinquance')
+        rows:
+          - {code_commune: '01053', annee: 2025, indicateur: Cambriolages de logement, taux_pour_mille: 10, population: 1000, dwellings: 500}
+          - {code_commune: '01053', annee: 2025, indicateur: Usage de stupéfiants, taux_pour_mille: 4, population: 1000, dwellings: 500}
+          - {code_commune: '01053', annee: 2025, indicateur: Usage de stupéfiants (AFD), taux_pour_mille: 3, population: 1000, dwellings: 500}
+          - {code_commune: '01053', annee: 2025, indicateur: Vols avec armes, taux_estime_pour_mille: 1, population: 1000, dwellings: 500}
+          - {code_commune: '01053', annee: 2024, indicateur: Vols avec armes, taux_pour_mille: 50, population: 1000, dwellings: 500}
+    expect:
+      rows:
+        - {code_commune: '01053', annee: 2025, total_crime_rate_per_1000: '10.000000'}

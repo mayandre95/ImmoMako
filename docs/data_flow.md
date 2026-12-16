@@ -22,7 +22,7 @@ Ce document décrit le **découpage cible en couches** des données structurées
 | Staging | `stg_dvf__transaction` | Typé, nettoyé |
 | Core | `normalized_dvf_transaction` (ou `normalized_sale`) | Grain + déduplication + mesures |
 | Dimension | `dim_location` | Cible de jointure pour tous les faits rattachés à un territoire |
-| Fait | `fact_transaction` | Une ligne par **vente** au grain documenté |
+| Fait | `fact_transaction` | Une ligne par **ligne du fichier DVF** ; une vente peut en avoir plusieurs (voir `dvf_mutation_price`) |
 | App | `app_city_housing_summary` | Métriques pré-agrégées pour l'API |
 
 ## Sources intégrées (traçabilité par couche)
@@ -50,6 +50,6 @@ Récapitulatif des tables par source (au-delà de DVF détaillé ci-dessus) :
 
 ## Habitudes de conception
 
-- Documenter le **grain** sur chaque `fact_*` (ex. une ligne par vente notariée).
+- Documenter le **grain** sur chaque `fact_*` (ex. une ligne du fichier DVF pour `fact_transaction`).
 - Garder le **temps** cohérent (`dim_date` ou colonnes de date explicites) pour les tendances.
 - Ajouter des **tests** aux frontières (ex. clés uniques sur `normalized_*`, FK not-null sur les faits).

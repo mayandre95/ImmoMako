@@ -53,7 +53,7 @@ paie le prix d'aujourd'hui, et les autres sources n'ont qu'une seule année.
 | **Valeur** | Prix au m² en € (ex. `4 200 €/m²`) |
 | **Indice** | *Surface bâtie uniquement* |
 | **?** | Prix médian au m² de surface bâtie, lorsque disponible. |
-| **Calcul** | 50e percentile de `price_per_sqm_built` au niveau **vente** (id_mutation) : prix total / somme des surfaces bâties (maison ou appartement), pas par ligne DVF. |
+| **Calcul** | 50e percentile de `price_per_sqm_built` au niveau **vente** (id_mutation) : prix total / somme des surfaces bâties (maison ou appartement), pas par ligne DVF. Un logement répété pour plusieurs usages du terrain compte une fois. |
 
 ### Période
 
@@ -202,6 +202,17 @@ Exemple avec les poids conseillés : prix 80, mixité 60, équipements 40, sécu
 
 Les poids viennent des curseurs de l'utilisateur. Un curseur à 0 retire le critère. Si tous sont à 0,
 les poids conseillés s'appliquent.
+
+### Le taux de délinquance
+
+Il additionne les taux des familles de faits publiées par le SSMSI, avec deux corrections :
+
+- les cambriolages sont publiés pour 1 000 logements : ils sont ramenés à 1 000 habitants ;
+- les amendes forfaitaires pour usage de stupéfiants font déjà partie de l'usage de stupéfiants : elles
+  ne sont pas ajoutées une deuxième fois.
+
+Limite : les familles n'ont pas la même unité (victimes, infractions, véhicules, mis en cause). Ce total
+sert seulement à classer les communes entre elles.
 
 ### Parmi ses semblables
 

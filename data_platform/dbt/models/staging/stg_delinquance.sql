@@ -6,6 +6,7 @@
 }}
 
 -- Staging: SSMSI recorded crime. Grain = commune × year × indicator × counting unit.
+-- Rates are per 1,000 inhabitants, except burglaries: per 1,000 dwellings.
 -- Source years are 2-digit (e.g. '16' = 2016); normalise to 4-digit.
 SELECT
     raw_id,
@@ -23,5 +24,6 @@ SELECT
     {{ parse_decimal('taux_pour_mille') }} AS taux_pour_mille,
     NULLIF(TRIM(est_diffuse), '')     AS est_diffuse,
     {{ parse_decimal('insee_pop') }}            AS population,
+    {{ parse_decimal('insee_log') }}            AS dwellings,
     {{ parse_decimal('complement_info_taux') }} AS taux_estime_pour_mille
 FROM {{ source('raw', 'raw_delinquance') }}

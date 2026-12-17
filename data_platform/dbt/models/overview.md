@@ -19,6 +19,6 @@ et la sécurité. Ce site décrit les tables construites avec dbt. Les descripti
 | `core` | met en commun les règles : une ligne par vente, une valeur par commune |
 | `marts` | tables finales, lues par l'API |
 
-[Documentation de l'API](https://mayandre95.github.io/ImmoMako/api/) · [Code source et résultats](https://github.com/mayandre95/ImmoMako)
+[Application en ligne](https://immomako.vercel.app/) · [Documentation de l'API](https://mayandre95.github.io/ImmoMako/api/) · [Code source et résultats](https://github.com/mayandre95/ImmoMako)
 
 {% enddocs %}

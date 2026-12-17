@@ -6,7 +6,7 @@ export const fr: Messages = {
     ellipsis: "…",
     loading: "Chargement…",
     wakingUp:
-      "Ce serveur gratuit s'endort quand personne ne l'utilise. Il se réveille : jusqu'à une minute.",
+      "Ce serveur gratuit s'endort quand personne ne l'utilise. Il se réveille, juste une petite minute…",
     redirecting: "Redirection…",
     redirectingToLogin: "Redirection vers la connexion…",
     commune: "Commune",

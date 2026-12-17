@@ -8,6 +8,9 @@ ImmoMako croise des données publiques françaises (ventes immobilières, revenu
 équipements, sécurité) au niveau de la commune, et les expose dans une application cartographique.
 La chaîne est complète : ingestion, modélisation, tests, orchestration, API et interface.
 
+**[Essayer en ligne](https://immomako.vercel.app/)**, sans compte. Le serveur gratuit s'endort sans visite : la première
+page peut prendre une minute.
+
 **Technologies** : Python, SQL, dbt, PostgreSQL, Airflow, Docker, GitHub Actions, NestJS, Next.js.
 
 ![Démonstration : budget, priorités, classement, carte et fiche d'une commune](docs/images/demo.gif)
@@ -156,7 +159,10 @@ communes touristiques sont pénalisées. Dans les petites communes, quelques ven
 
 Détail des calculs : [`docs/scores_explain_fr.md`](docs/scores_explain_fr.md).
 
-## Essayer le projet
+## Essayer le projet sur sa machine
+
+La [version en ligne](https://immomako.vercel.app/) couvre toute la France, mais sa carte montre seulement les
+ventes de 2025. Le projet complet se lance en local.
 
 Prérequis : Docker démarré, Python 3.9+ et `make`. Sous Windows, passer par WSL.
 

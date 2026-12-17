@@ -4,7 +4,7 @@ export const en = {
     ellipsis: "…",
     loading: "Loading…",
     wakingUp:
-      "This free server sleeps when nobody uses it. It is waking up: up to one minute.",
+      "This free server sleeps when nobody uses it. It is waking up, just a minute…",
     redirecting: "Redirecting…",
     redirectingToLogin: "Redirecting to login…",
     commune: "Commune",

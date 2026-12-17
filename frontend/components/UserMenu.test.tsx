@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import * as api from "@/api";
+import * as api from "@/api-client";
 import { UserMenu } from "./UserMenu";
 import { renderWithAuth, toAuthUser } from "@/test/test-utils";
 

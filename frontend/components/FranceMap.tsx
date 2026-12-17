@@ -13,7 +13,7 @@ import {
   type LocationRow,
   type MapTransactionPoint,
   type TransactionRow,
-} from "@/api";
+} from "@/api-client";
 import {
   boundsFromGeometry,
   communeCodeFromFeature,

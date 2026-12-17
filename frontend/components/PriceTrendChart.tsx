@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import ReactECharts from "echarts-for-react";
-import type { CityHousingSummaryRow } from "@/api";
+import type { CityHousingSummaryRow } from "@/api-client";
 import { Panel } from "@/components/ui/Panel";
 import { priceTrendChartOption } from "@/lib/chart-theme";
 import { chartSeriesFromHousingSummary } from "@/lib/housing-chart";

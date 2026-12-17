@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { forwardRef, useImperativeHandle } from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchTransactions } from "@/api";
+import { fetchTransactions } from "@/api-client";
 import { MAP_PANEL_HEIGHT_CLASS } from "@/lib/map-layout";
 import { FranceMap } from "./FranceMap";
 
@@ -51,7 +51,7 @@ const miniDeptGeo = {
   ],
 };
 
-vi.mock("@/api", () => ({
+vi.mock("@/api-client", () => ({
   fetchTransactions: vi.fn(() =>
     Promise.resolve([
       {

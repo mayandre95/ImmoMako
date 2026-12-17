@@ -1,11 +1,11 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "@/api";
+import { ApiError } from "@/api-client";
 import { EMPTY_FILTERS } from "@/lib/filters";
 import { fixtureSummary, filtersWithCommune } from "@/test/fixtures/api";
 import { useDvfSummary } from "./use-dvf-summary";
 
-vi.mock("@/api", () => ({
+vi.mock("@/api-client", () => ({
   ApiError: class ApiError extends Error {
     status: number;
     constructor(message: string, status: number) {
@@ -23,7 +23,7 @@ describe("useDvfSummary", () => {
   });
 
   it("does not fetch when no commune is selected", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDvfSummary(EMPTY_FILTERS));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
@@ -33,7 +33,7 @@ describe("useDvfSummary", () => {
   });
 
   it("loads summary when commune is selected", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDvfSummary(filtersWithCommune));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
@@ -48,7 +48,7 @@ describe("useDvfSummary", () => {
   });
 
   it("passes type_local when filter is set", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() =>
       useDvfSummary({ ...filtersWithCommune, typeLocal: "Appartement" }),
     );
@@ -61,7 +61,7 @@ describe("useDvfSummary", () => {
   });
 
   it("refetches only summary when type changes", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result, rerender } = renderHook(
       (filters) => useDvfSummary(filters),
       { initialProps: filtersWithCommune },
@@ -81,7 +81,7 @@ describe("useDvfSummary", () => {
   });
 
   it("sets error when fetch fails", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.fetchTransactionSummary).mockRejectedValueOnce(
       new ApiError("Bad request", 400),
     );
@@ -95,7 +95,7 @@ describe("useDvfSummary", () => {
   });
 
   it("reload refetches summary", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDvfSummary(filtersWithCommune));
 
     await waitFor(() => expect(result.current.loading).toBe(false));

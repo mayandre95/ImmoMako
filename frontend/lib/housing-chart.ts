@@ -1,4 +1,4 @@
-import type { CityHousingSummaryRow } from "@/api";
+import type { CityHousingSummaryRow } from "@/api-client";
 import { parseNumeric } from "@/lib/format";
 
 export function chartSeriesFromHousingSummary(

@@ -4,7 +4,7 @@ import { PriorityDistrictsRow } from "@/components/PriorityDistrictsRow";
 import { DatasetCard } from "@/components/ui/DatasetCard";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { IconUsers } from "@/components/ui/icons";
-import type { CitySocialSummaryRow, OpportunityScoreRow } from "@/api";
+import type { CitySocialSummaryRow, OpportunityScoreRow } from "@/api-client";
 import { parseNumeric } from "@/lib/format";
 import {
   buildInequalityHint,

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { listAllLocationsByDepartment } from "@/api";
-import type { LocationRow } from "@/api";
+import { listAllLocationsByDepartment } from "@/api-client";
+import type { LocationRow } from "@/api-client";
 import { COMMUNE_LOAD_ERROR_KEY } from "@/components/CommunePicker";
 
 export function useDepartmentCommunes(codeDepartement?: string) {

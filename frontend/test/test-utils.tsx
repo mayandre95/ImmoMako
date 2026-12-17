@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
 import { render, type RenderOptions } from "@testing-library/react";
 import { vi } from "vitest";
-import type { AuthUser } from "@/api";
-import * as api from "@/api";
+import type { AuthUser } from "@/api-client";
+import * as api from "@/api-client";
 import { AuthProvider } from "@/lib/auth-context";
 import { LocaleProvider } from "@/lib/locale-context";
 import { ThemeProvider } from "@/lib/theme-context";

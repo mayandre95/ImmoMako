@@ -1,6 +1,6 @@
 "use client";
 
-import type { TransactionRow } from "@/api";
+import type { TransactionRow } from "@/api-client";
 import { parseNumeric } from "@/lib/format";
 import { useFormat, useLocale } from "@/lib/locale-context";
 

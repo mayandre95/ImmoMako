@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { updateUserSettings } from "@/api";
+import { updateUserSettings } from "@/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { useLocale } from "@/lib/locale-context";
 import { useTheme } from "@/lib/theme-context";

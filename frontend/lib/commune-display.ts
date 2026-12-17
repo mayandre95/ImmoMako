@@ -1,4 +1,4 @@
-import type { LocationRow } from "@/api";
+import type { LocationRow } from "@/api-client";
 
 type CommuneCodeFields = Pick<LocationRow, "code_postal" | "code_commune">;
 type CommuneLabelFields = Pick<

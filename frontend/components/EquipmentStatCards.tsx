@@ -3,7 +3,7 @@
 import { DatasetCard } from "@/components/ui/DatasetCard";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { IconBuilding } from "@/components/ui/icons";
-import type { CityEquipmentSummaryRow, OpportunityScoreRow } from "@/api";
+import type { CityEquipmentSummaryRow, OpportunityScoreRow } from "@/api-client";
 import { parseNumeric } from "@/lib/format";
 import { useFormat, useLocale } from "@/lib/locale-context";
 

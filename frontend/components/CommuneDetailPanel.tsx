@@ -1,6 +1,6 @@
 "use client";
 
-import type { LocationRow, TransactionSummary } from "@/api";
+import type { LocationRow, TransactionSummary } from "@/api-client";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
 import { IconMapPin } from "@/components/ui/icons";

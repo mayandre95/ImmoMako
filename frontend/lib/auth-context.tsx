@@ -18,7 +18,7 @@ import {
   startGuestSession,
   type AuthUser,
   type SearchPreferences,
-} from "@/api";
+} from "@/api-client";
 import type { MessageKey } from "@/lib/i18n";
 import { authErrorKey } from "@/lib/auth-errors";
 

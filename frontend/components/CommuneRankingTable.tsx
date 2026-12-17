@@ -1,6 +1,6 @@
 "use client";
 
-import type { CommuneRankingRow } from "@/api";
+import type { CommuneRankingRow } from "@/api-client";
 import {
   formatRankingValue,
   RANKING_METRIC_COLUMN_KEYS,

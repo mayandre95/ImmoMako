@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RankingDashboard } from "./RankingDashboard";
-import * as api from "@/api";
+import * as api from "@/api-client";
 import { fixtureOpportunityScore } from "@/test/fixtures/api";
 import { DEFAULT_PREFERENCES } from "@/lib/preferences";
 import { renderWithAuth, toAuthUser } from "@/test/test-utils";

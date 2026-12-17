@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
-import { fetchLocation, type LocationRow } from "@/api";
+import { fetchLocation, type LocationRow } from "@/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { ApiStatusBanner } from "@/components/ApiStatusBanner";
 import { AppViewNav } from "@/components/AppViewNav";
@@ -27,7 +27,7 @@ import { useDepartmentCommunes } from "@/hooks/use-department-communes";
 import { EMPTY_FILTERS, hasCommuneSelected, type DashboardFilters } from "@/lib/filters";
 import { latestPeriod, periodToDates, type Period } from "@/lib/period";
 import { APP_PAGE_SHELL_CLASS } from "@/lib/page-layout";
-import { MAP_PANEL_HEIGHT_CLASS, METRICS_MAP_PANEL_HEIGHT_CLASS } from "@/lib/map-layout";
+import { METRICS_MAP_PANEL_HEIGHT_CLASS } from "@/lib/map-layout";
 import { useLocale } from "@/lib/locale-context";
 
 const FranceMap = dynamic(() => import("./FranceMap").then((m) => m.FranceMap), {

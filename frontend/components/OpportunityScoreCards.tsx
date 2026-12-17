@@ -1,6 +1,6 @@
 "use client";
 
-import type { OpportunityScoreRow, ScoreWeights } from "@/api";
+import type { OpportunityScoreRow, ScoreWeights } from "@/api-client";
 import { ScoreRows } from "@/components/ScoreRows";
 import { DatasetCard } from "@/components/ui/DatasetCard";
 import { IconSparkles } from "@/components/ui/icons";

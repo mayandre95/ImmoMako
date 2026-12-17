@@ -1,6 +1,6 @@
 "use client";
 
-import type { OpportunityScoreRow } from "@/api";
+import type { OpportunityScoreRow } from "@/api-client";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { useLocale } from "@/lib/locale-context";
 

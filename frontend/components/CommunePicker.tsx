@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { LocationRow } from "@/api";
+import type { LocationRow } from "@/api-client";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Panel } from "@/components/ui/Panel";
 import { IconMapPin, IconSearch } from "@/components/ui/icons";

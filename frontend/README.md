@@ -6,7 +6,7 @@ Dashboard wired to the NestJS API (`backend/`). Requires Postgres with dbt model
 
 | Path | Role |
 |------|------|
-| `api/` | Backend HTTP client - one module per resource (`client`, `health`, `locations`, `stats`, `transactions`, `map`) |
+| `api-client/` | Backend HTTP client (not named `api/`: Vercel would deploy each file as a function) - one module per resource (`client`, `health`, `locations`, `stats`, `transactions`, `map`) |
 | `hooks/` | React hooks that compose API calls (`use-dashboard-data`) |
 | `lib/` | UI helpers (filters, format, chart transforms) - no API or mock data |
 | `components/` | Dashboard UI |
@@ -55,4 +55,4 @@ npm run start
 ./scripts/lint.sh
 ```
 
-Coverage includes `api/`, `hooks/`, `lib/`, and UI components. Test fixtures live in `test/fixtures/` (tests only).
+Coverage includes `api-client/`, `hooks/`, `lib/`, and UI components. Test fixtures live in `test/fixtures/` (tests only).

@@ -10,7 +10,7 @@ import type {
   OpportunityScoreRow,
   ScoreWeights,
   TransactionSummary,
-} from "@/api";
+} from "@/api-client";
 import { parseNumeric } from "@/lib/format";
 import {
   buildInequalityHint,

@@ -1,6 +1,6 @@
 import { screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import * as api from "@/api";
+import * as api from "@/api-client";
 import LoginPage from "@/app/login/page";
 import { mockRouter } from "@/test/mock-router";
 import { renderWithAuth, toAuthUser } from "@/test/test-utils";

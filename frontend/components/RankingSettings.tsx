@@ -1,6 +1,6 @@
 "use client";
 
-import type { ScoreWeights } from "@/api";
+import type { ScoreWeights } from "@/api-client";
 import { ScoreWeightSliders } from "@/components/ScoreWeightSliders";
 import { inputClassName } from "@/components/ui/field-styles";
 import { useFormat, useLocale } from "@/lib/locale-context";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, fetchTransactionSummary, type TransactionSummary } from "@/api";
+import { ApiError, fetchTransactionSummary, type TransactionSummary } from "@/api-client";
 import type { DashboardFilters } from "@/lib/filters";
 import { filtersQueryKey, hasCommuneSelected } from "@/lib/filters";
 

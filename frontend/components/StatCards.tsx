@@ -6,7 +6,7 @@ import { inputClassName, labelClassName } from "@/components/ui/field-styles";
 import { IconChart } from "@/components/ui/icons";
 import { parseNumeric } from "@/lib/format";
 import type { DashboardFilters } from "@/lib/filters";
-import type { TransactionSummary } from "@/api";
+import type { TransactionSummary } from "@/api-client";
 import { useFormat, useLocale } from "@/lib/locale-context";
 
 type Props = {

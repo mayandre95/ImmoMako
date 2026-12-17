@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchCommuneRanking, fetchCommuneRankingCount } from "@/api";
-import type { CommuneRankingRow, DensityType, ScoreWeights } from "@/api";
+import { fetchCommuneRanking, fetchCommuneRankingCount } from "@/api-client";
+import type { CommuneRankingRow, DensityType, ScoreWeights } from "@/api-client";
 import type { PageSize, RankingMetric } from "@/lib/ranking";
 import type { MessageKey } from "@/lib/i18n";
 

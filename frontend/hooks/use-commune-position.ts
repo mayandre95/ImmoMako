@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchCommunePosition } from "@/api";
-import type { CommunePosition, ScoreWeights } from "@/api";
+import { fetchCommunePosition } from "@/api-client";
+import type { CommunePosition, ScoreWeights } from "@/api-client";
 
 /** Rank of a commune among all communes and among similar ones. Null when unknown. */
 export function useCommunePosition(

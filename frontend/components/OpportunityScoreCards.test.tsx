@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as api from "@/api";
+import * as api from "@/api-client";
 import { fixtureOpportunityScore } from "@/test/fixtures/api";
 import { OpportunityScoreCards } from "./OpportunityScoreCards";
 

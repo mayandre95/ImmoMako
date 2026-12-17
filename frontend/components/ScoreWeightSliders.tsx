@@ -1,6 +1,6 @@
 "use client";
 
-import type { ScoreWeights } from "@/api";
+import type { ScoreWeights } from "@/api-client";
 import type { MessageKey } from "@/lib/i18n";
 import { useFormat, useLocale } from "@/lib/locale-context";
 import { DEFAULT_WEIGHTS, normaliseWeights } from "@/lib/preferences";

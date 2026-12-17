@@ -19,7 +19,7 @@ import {
   type LocationRow,
   type OpportunityScoreRow,
   type TransactionRow,
-} from "@/api";
+} from "@/api-client";
 import type { DashboardFilters } from "@/lib/filters";
 import { communeQueryKey, hasCommuneSelected } from "@/lib/filters";
 

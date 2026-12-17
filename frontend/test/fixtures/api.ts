@@ -7,7 +7,7 @@ import type {
   OpportunityScoreRow,
   TransactionRow,
   TransactionSummary,
-} from "@/api";
+} from "@/api-client";
 
 export const fixtureLocation: LocationRow = {
   location_id: "loc-1",

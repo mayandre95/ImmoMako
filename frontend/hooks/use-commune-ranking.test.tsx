@@ -2,7 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useCommuneRanking } from "./use-commune-ranking";
 
-vi.mock("@/api", () => ({
+vi.mock("@/api-client", () => ({
   fetchCommuneRanking: vi.fn(() =>
     Promise.resolve([
       { code_commune: "75101", nom_commune: "Paris 1er", value: "45000" },
@@ -17,7 +17,7 @@ describe("useCommuneRanking", () => {
   });
 
   it("loads rows and total for the current page", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() =>
       useCommuneRanking({ page: 1, pageSize: 50, metric: "median_income_eur" }),
     );
@@ -40,7 +40,7 @@ describe("useCommuneRanking", () => {
   });
 
   it("uses offset for later pages", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() =>
       useCommuneRanking({ page: 3, pageSize: 100, metric: "composite_score" }),
     );
@@ -57,7 +57,7 @@ describe("useCommuneRanking", () => {
   });
 
   it("sends weights to the list, and the budget to both the list and the count", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() =>
       useCommuneRanking({
         page: 1,
@@ -90,7 +90,7 @@ describe("useCommuneRanking", () => {
   });
 
   it("sets error state when fetch fails", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.fetchCommuneRanking).mockRejectedValueOnce(new Error("network"));
 
     const { result } = renderHook(() =>

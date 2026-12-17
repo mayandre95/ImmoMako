@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { searchLocations, type LocationRow } from "@/api";
+import { searchLocations, type LocationRow } from "@/api-client";
 import { IconSearch } from "@/components/ui/icons";
 import { inputClassName } from "@/components/ui/field-styles";
 import { communePostalCode, formatCommuneLabel } from "@/lib/commune-display";
@@ -81,6 +81,7 @@ export function CommuneSearch({
         </span>
         <input
           type="search"
+          role="combobox"
           className={`${inputClassName} pl-10`}
           value={query}
           onChange={(e) => onInputChange(e.target.value)}

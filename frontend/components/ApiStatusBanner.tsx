@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { HealthResponse } from "@/api";
+import type { HealthResponse } from "@/api-client";
 import { useLocale } from "@/lib/locale-context";
 
 type Props = {

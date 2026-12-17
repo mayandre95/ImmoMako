@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import * as api from "@/api";
+import * as api from "@/api-client";
 import { AuthProvider } from "@/lib/auth-context";
 import { LocaleProvider, useLocale } from "@/lib/locale-context";
 import { ThemeProvider, useTheme } from "@/lib/theme-context";

@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import type { CommuneRankingRow, DensityType, SearchPreferences } from "@/api";
-import { fetchLocation, fetchOpportunityScore } from "@/api";
+import type { CommuneRankingRow, DensityType, SearchPreferences } from "@/api-client";
+import { fetchLocation, fetchOpportunityScore } from "@/api-client";
 import { CommuneRankingTable } from "@/components/CommuneRankingTable";
 import { AppViewNav } from "@/components/AppViewNav";
 import { RankingCommuneStatsCard } from "@/components/RankingCommuneStatsCard";

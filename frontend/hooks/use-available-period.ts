@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchSalesPeriod } from "@/api";
+import { fetchSalesPeriod } from "@/api-client";
 import type { Period } from "@/lib/period";
 
 /** Months covered by the sales data. Null until known, or when the API cannot tell. */

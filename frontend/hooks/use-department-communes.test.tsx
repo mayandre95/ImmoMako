@@ -4,7 +4,7 @@ import { fixtureLocation } from "@/test/fixtures/api";
 import { COMMUNE_LOAD_ERROR_KEY } from "@/components/CommunePicker";
 import { useDepartmentCommunes } from "./use-department-communes";
 
-vi.mock("@/api", () => ({
+vi.mock("@/api-client", () => ({
   listAllLocationsByDepartment: vi.fn(() => Promise.resolve([fixtureLocation])),
 }));
 
@@ -22,7 +22,7 @@ describe("useDepartmentCommunes", () => {
   });
 
   it("loads communes for the focused department", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDepartmentCommunes("75"));
 
     await waitFor(() => {
@@ -52,7 +52,7 @@ describe("useDepartmentCommunes", () => {
   });
 
   it("sets error state when the API call fails", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.listAllLocationsByDepartment).mockRejectedValueOnce(
       new Error("network"),
     );

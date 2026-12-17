@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "@/api";
+import { ApiError } from "@/api-client";
 import { EMPTY_FILTERS } from "@/lib/filters";
 import {
   fixtureEquipmentSummary,
@@ -11,7 +11,7 @@ import {
 } from "@/test/fixtures/api";
 import { useDashboardData } from "./use-dashboard-data";
 
-vi.mock("@/api", () => ({
+vi.mock("@/api-client", () => ({
   ApiError: class ApiError extends Error {
     status: number;
     constructor(message: string, status: number) {
@@ -38,7 +38,7 @@ describe("useDashboardData", () => {
   });
 
   it("loads health only when no commune is selected", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDashboardData(EMPTY_FILTERS));
 
     await waitFor(() => {
@@ -54,7 +54,7 @@ describe("useDashboardData", () => {
   });
 
   it("loads full dashboard when commune is selected", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDashboardData(filtersWithCommune));
 
     await waitFor(() => {
@@ -87,7 +87,7 @@ describe("useDashboardData", () => {
   });
 
   it("does not refetch when only typeLocal changes", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result, rerender } = renderHook(
       (filters) => useDashboardData(filters),
       { initialProps: filtersWithCommune },
@@ -106,7 +106,7 @@ describe("useDashboardData", () => {
   });
 
   it("tolerates health check failure", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.fetchHealth).mockRejectedValueOnce(new Error("down"));
 
     const { result } = renderHook(() => useDashboardData(filtersWithCommune));
@@ -120,7 +120,7 @@ describe("useDashboardData", () => {
   });
 
   it("sets error state when location fetch fails", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.fetchLocation).mockRejectedValueOnce(
       new ApiError("Not found (/locations/99999)", 404),
     );
@@ -137,7 +137,7 @@ describe("useDashboardData", () => {
   });
 
   it("marks network errors as unreachable", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.fetchLocation).mockRejectedValueOnce(
       new TypeError("Failed to fetch"),
     );
@@ -151,7 +151,7 @@ describe("useDashboardData", () => {
   });
 
   it("stores iris social rows when returned", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     vi.mocked(api.fetchIrisSocialSummary).mockResolvedValueOnce([
       {
         code_iris: "751010101",
@@ -175,7 +175,7 @@ describe("useDashboardData", () => {
   });
 
   it("reload refetches data", async () => {
-    const api = await import("@/api");
+    const api = await import("@/api-client");
     const { result } = renderHook(() => useDashboardData(filtersWithCommune));
 
     await waitFor(() => expect(result.current.state.loading).toBe(false));

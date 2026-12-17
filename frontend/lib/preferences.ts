@@ -1,4 +1,4 @@
-import type { OpportunityScoreRow, ScoreWeights, SearchPreferences } from "@/api";
+import type { OpportunityScoreRow, ScoreWeights, SearchPreferences } from "@/api-client";
 import { parseNumeric } from "@/lib/format";
 
 /** Same defaults as the API and the dbt model. */

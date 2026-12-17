@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useLocale } from "@/lib/locale-context";
 import { ScoreWeightSliders } from "@/components/ScoreWeightSliders";
 import { DEFAULT_PREFERENCES, normaliseWeights } from "@/lib/preferences";
-import type { SearchPreferences } from "@/api";
+import type { SearchPreferences } from "@/api-client";
 
 const TERM_OPTIONS = [10, 15, 20, 25, 30];
 

@@ -33,12 +33,7 @@ export function buildInequalityHint(
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
   fmt: Pick<Format, "formatFrNumber" | "formatEuro">,
 ): string | undefined {
-  const { ratioLabel, d1, d9, hasIncomes } = inequalityParams(
-    ratio,
-    incomeD1,
-    incomeD9,
-    fmt,
-  );
+  const { d1, d9, hasIncomes } = inequalityParams(ratio, incomeD1, incomeD9, fmt);
 
   if (hasIncomes) {
     return t("social.hintInequalityWithIncomes", {

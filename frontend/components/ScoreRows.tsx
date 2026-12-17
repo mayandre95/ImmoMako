@@ -1,6 +1,6 @@
 "use client";
 
-import type { DensityType, MissingData, OpportunityScoreRow, ScoreWeights } from "@/api";
+import type { DensityType, MissingData, OpportunityScoreRow, ScoreWeights } from "@/api-client";
 import { MetricRow } from "@/components/ui/MetricRow";
 import { useCommunePosition } from "@/hooks/use-commune-position";
 import { parseNumeric } from "@/lib/format";

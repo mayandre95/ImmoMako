@@ -192,6 +192,20 @@ describe('Auth API e2e', () => {
       .expect(401);
   });
 
+  it('POST /auth/guest opens a session without an account', async () => {
+    const agent = request.agent(app.getHttpServer());
+    const res = await agent.post('/auth/guest').send({ locale: 'fr' }).expect(201);
+    expect(res.body.displayName).toBe('Invité');
+
+    const me = await agent.get('/auth/me').expect(200);
+    expect(me.body.id).toBe(res.body.id);
+
+    await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: res.body.email, password: 'no-password' })
+      .expect(401);
+  });
+
   it('GET /auth/me requires authentication', async () => {
     await request(app.getHttpServer()).get('/auth/me').expect(401);
   });

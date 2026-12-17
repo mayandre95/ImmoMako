@@ -3,6 +3,8 @@ export const en = {
     emDash: "-",
     ellipsis: "…",
     loading: "Loading…",
+    wakingUp:
+      "This free server sleeps when nobody uses it. It is waking up: up to one minute.",
     redirecting: "Redirecting…",
     redirectingToLogin: "Redirecting to login…",
     commune: "Commune",
@@ -84,6 +86,8 @@ export const en = {
     saleOne: "{count} property sold in commune",
     saleMany: "{count} properties sold in commune",
     saleLatest: "Latest {count} sales of the period",
+    salesSince:
+      "Online version: only sales since {year} are on the map.",
     selectCommune: "Select a commune",
     communeOne: "{count} commune",
     communeMany: "{count} communes",
@@ -340,6 +344,9 @@ export const en = {
   },
   login: {
     title: "Log in",
+    welcome: "Welcome to ImmoMako",
+    guest: "Try without an account",
+    guestHint: "Full access for 7 days, no email needed.",
     email: "Email",
     password: "Password",
     submit: "Log in",

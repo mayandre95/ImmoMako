@@ -5,6 +5,11 @@ export function getApiBaseUrl(): string {
   return url.replace(/\/$/, "");
 }
 
+/** The base can be a path ("/api"), when the web app forwards requests to the API. */
+function apiUrl(path: string): URL {
+  return new URL(`${getApiBaseUrl()}${path}`, window.location.origin);
+}
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -39,7 +44,7 @@ export async function apiGet<T>(
   path: string,
   params?: Record<string, string | number | boolean | undefined>,
 ): Promise<T> {
-  const url = new URL(path, getApiBaseUrl());
+  const url = apiUrl(path);
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       if (v !== undefined && v !== "") url.searchParams.set(k, String(v));
@@ -50,7 +55,7 @@ export async function apiGet<T>(
 }
 
 export async function apiPost<T>(path: string, body?: unknown): Promise<T> {
-  const url = new URL(path, getApiBaseUrl());
+  const url = apiUrl(path);
   const res = await fetch(url.toString(), {
     ...defaultFetchInit,
     method: "POST",
@@ -61,7 +66,7 @@ export async function apiPost<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export async function apiPatch<T>(path: string, body: unknown): Promise<T> {
-  const url = new URL(path, getApiBaseUrl());
+  const url = apiUrl(path);
   const res = await fetch(url.toString(), {
     ...defaultFetchInit,
     method: "PATCH",

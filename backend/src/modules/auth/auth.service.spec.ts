@@ -39,6 +39,20 @@ describe('AuthService', () => {
     );
   });
 
+  it('refuses sign-up, but not guests, when GUEST_ONLY is set', async () => {
+    const db = mockDb([{ id: 'guest-1', email: 'guest-1@guest.invalid', display_name: 'Guest' }]);
+    const guestOnly = {
+      get: (key: string, fallback?: string) => (key === 'GUEST_ONLY' ? 'true' : config.get(key, fallback)),
+    };
+    const svc = new AuthService(db as any, guestOnly as any);
+
+    await expect(
+      svc.register({ email: 'jane@example.com', password: 'password123' }),
+    ).rejects.toThrow('Sign-up is disabled');
+    expect(db.query).not.toHaveBeenCalled();
+    expect((await svc.createGuest({})).user.id).toBe('guest-1');
+  });
+
   it('logs in with valid credentials', async () => {
     const bcrypt = await import('bcryptjs');
     const hash = await bcrypt.hash('password123', 10);

@@ -39,6 +39,15 @@ describe("getApiBaseUrl", () => {
     process.env.NEXT_PUBLIC_API_URL = "http://api.example.com/";
     expect(getApiBaseUrl()).toBe("http://api.example.com");
   });
+
+  it("goes through the web app when the base is a path", async () => {
+    process.env.NEXT_PUBLIC_API_URL = "/api";
+    const fetchMock = mockFetchJson(() => ({ ok: true, body: {} }));
+    vi.stubGlobal("fetch", fetchMock);
+    await fetchHealth();
+    expect(fetchMock.mock.calls[0][0]).toBe(`${window.location.origin}/api/health`);
+    vi.unstubAllGlobals();
+  });
 });
 
 describe("ApiError", () => {

@@ -1546,9 +1546,134 @@ paths:
                   - onboarded
         "400":
           description: Invalid request body
+        "403":
+          description: Sign-up is disabled (GUEST_ONLY=true)
         "409":
           description: Email already registered
       summary: Create an account and sign in
+      tags:
+        - auth
+  /auth/guest:
+    post:
+      operationId: AuthController_guest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                locale:
+                  type: string
+                  enum:
+                    - en
+                    - fr
+                theme:
+                  type: string
+                  enum:
+                    - light
+                    - dark
+      responses:
+        "201":
+          description: Temporary user, deleted after 7 days. Also sets the session cookie.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  displayName:
+                    type: string
+                  locale:
+                    type: string
+                    enum:
+                      - en
+                      - fr
+                  theme:
+                    type: string
+                    enum:
+                      - light
+                      - dark
+                  preferences:
+                    type: object
+                    properties:
+                      incomeMonthlyEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      downPaymentEur:
+                        type: number
+                        nullable: true
+                        minimum: 0
+                      maxDti:
+                        type: number
+                        minimum: 0.05
+                        maximum: 0.6
+                        description: Maximum debt-to-income ratio.
+                      termYears:
+                        type: integer
+                        minimum: 5
+                        maximum: 35
+                      propertyType:
+                        type: string
+                        enum:
+                          - ""
+                          - Appartement
+                          - Maison
+                      surfaceM2:
+                        type: number
+                        minimum: 9
+                        maximum: 1000
+                      weights:
+                        type: object
+                        properties:
+                          price:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          social:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          equipment:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          safety:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                        required:
+                          - price
+                          - social
+                          - equipment
+                          - safety
+                    required:
+                      - incomeMonthlyEur
+                      - downPaymentEur
+                      - maxDti
+                      - termYears
+                      - propertyType
+                      - surfaceM2
+                      - weights
+                    nullable: true
+                  onboarded:
+                    type: boolean
+                required:
+                  - id
+                  - email
+                  - displayName
+                  - locale
+                  - theme
+                  - preferences
+                  - onboarded
+        "400":
+          description: Invalid request body
+      summary: Try the app without an account
       tags:
         - auth
   /auth/login:

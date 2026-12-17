@@ -166,7 +166,7 @@ make demo
 
 Cette commande démarre PostgreSQL, charge un extrait réel des sources (90 communes, 20 ventes au plus par
 commune et par an), construit et teste les modèles dbt, puis lance l'application sur <http://localhost:3000> et l'API sur
-<http://localhost:3001/docs>. Il suffit ensuite de créer un compte local avec n'importe quelle adresse.
+<http://localhost:3001/docs>. Il suffit ensuite de cliquer sur « Essayer sans compte ».
 `make stop` arrête tout, `make help` liste les autres commandes.
 
 Pour toute la France, `make data` télécharge et charge les sources complètes à la place de l'extrait
@@ -177,6 +177,7 @@ Les ventes s'arrêtent au 31 décembre 2025 : c'est la dernière version publié
 (vérifié en décembre 2026).
 
 Lancement étape par étape : [`docs/lancement_projet_fr.md`](docs/lancement_projet_fr.md).
+Hébergement gratuit, avec une base allégée : [`docs/deploiement_fr.md`](docs/deploiement_fr.md).
 
 ## Tests
 

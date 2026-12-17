@@ -15,6 +15,7 @@ import {
   logoutUser,
   registerUser,
   saveUserPreferences,
+  startGuestSession,
   type AuthUser,
   type SearchPreferences,
 } from "@/api";
@@ -36,6 +37,10 @@ type AuthContextValue = {
       theme?: "light" | "dark";
     },
   ) => Promise<MessageKey | null>;
+  startGuest: (options: {
+    locale?: "en" | "fr";
+    theme?: "light" | "dark";
+  }) => Promise<MessageKey | null>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   updateUser: (user: AuthUser) => void;
@@ -117,6 +122,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const startGuest = useCallback(
+    async (options: { locale?: "en" | "fr"; theme?: "light" | "dark" }) => {
+      try {
+        setUser(await startGuestSession(options));
+        return null;
+      } catch (error) {
+        return authErrorMessage(error);
+      }
+    },
+    [],
+  );
+
   const logout = useCallback(async () => {
     try {
       await logoutUser();
@@ -149,12 +166,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       ready,
       login,
       register,
+      startGuest,
       logout,
       refreshUser,
       updateUser,
       savePreferences,
     }),
-    [user, ready, login, register, logout, refreshUser, updateUser, savePreferences],
+    [user, ready, login, register, startGuest, logout, refreshUser, updateUser, savePreferences],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

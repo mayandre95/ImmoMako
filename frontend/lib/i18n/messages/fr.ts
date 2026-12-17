@@ -5,6 +5,8 @@ export const fr: Messages = {
     emDash: "-",
     ellipsis: "…",
     loading: "Chargement…",
+    wakingUp:
+      "Ce serveur gratuit s'endort quand personne ne l'utilise. Il se réveille : jusqu'à une minute.",
     redirecting: "Redirection…",
     redirectingToLogin: "Redirection vers la connexion…",
     commune: "Commune",
@@ -88,6 +90,8 @@ export const fr: Messages = {
     saleOne: "{count} bien vendu dans la commune",
     saleMany: "{count} biens vendus dans la commune",
     saleLatest: "Les {count} dernières ventes de la période",
+    salesSince:
+      "Version en ligne : seules les ventes depuis {year} sont sur la carte.",
     selectCommune: "Sélectionnez une commune",
     communeOne: "{count} commune",
     communeMany: "{count} communes",
@@ -345,6 +349,9 @@ export const fr: Messages = {
   },
   login: {
     title: "Connexion",
+    welcome: "Bienvenue sur ImmoMako",
+    guest: "Essayer sans compte",
+    guestHint: "Accès complet pendant 7 jours, sans e-mail.",
     email: "E-mail",
     password: "Mot de passe",
     submit: "Connexion",

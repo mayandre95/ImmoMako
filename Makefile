@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help demo data app stop warehouse sample test test-app docs airflow
+.PHONY: help demo data app stop warehouse sample test test-app docs online airflow
 
 VENV := data_platform/.venv
 
@@ -36,6 +36,9 @@ test-app: ## Teste l'API et l'application (Node.js 20+)
 docs: warehouse ## Ouvre la documentation dbt sur http://localhost:8081 (Ctrl+C pour arrêter)
 	./data_platform/scripts/dbt.sh docs generate
 	./data_platform/scripts/dbt.sh docs serve --port 8081
+
+online: warehouse ## Prépare la base allégée pour la version en ligne (voir docs/deploiement_fr.md)
+	./data_platform/scripts/export_online.sh
 
 airflow: warehouse ## Démarre Airflow sur http://localhost:8080
 	cd data_platform/airflow && (test -f .env || cp .env.example .env)

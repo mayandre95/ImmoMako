@@ -1,0 +1,30 @@
+# API of the online version, on Render (free plan). Step-by-step guide: docs/deploiement_fr.md.
+services:
+  - type: web
+    name: immomako-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: / # not /health: it would keep the free database awake
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: POSTGRES_HOST
+        sync: false # asked by Render, never written here
+      - key: POSTGRES_USER
+        sync: false
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: POSTGRES_DB
+        sync: false
+      - key: POSTGRES_SSL
+        value: "true"
+      - key: POSTGRES_POOL_MAX
+        value: "5"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GUEST_ONLY # no account creation: no email address is stored
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"

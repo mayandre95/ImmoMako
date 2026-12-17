@@ -40,6 +40,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 /** Sales drawn for a commune, latest first (API limit). */
 const MAX_POINTS = 1000;
+/** Set online only: the free database keeps the latest sales, see docs/deploiement_fr.md. */
+const MAP_SALES_SINCE = process.env.NEXT_PUBLIC_MAP_SALES_SINCE;
 const NO_FEATURES: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 const MAP_STYLE = "https://demotiles.maplibre.org/style.json";
 
@@ -645,6 +647,11 @@ export function FranceMap({
               : readOnly
                 ? t("ranking.mapHint")
                 : t("map.selectCommune")}
+          {selectedCommune && MAP_SALES_SINCE ? (
+            <span className="mt-1 block text-ink-600 dark:text-ink-300">
+              {t("map.salesSince", { year: MAP_SALES_SINCE })}
+            </span>
+          ) : null}
           {loadingCommunesGeo || communesGeoFailed ? (
             <span className="mt-1 block text-ink-600 dark:text-ink-300">
               {t(loadingCommunesGeo ? "map.loadingCommunes" : "map.communesUnavailable")}

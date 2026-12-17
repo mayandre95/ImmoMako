@@ -11,6 +11,14 @@ describe("SignupPage", () => {
     vi.restoreAllMocks();
   });
 
+  it("sends visitors to the guest page in the online version", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GUEST_ONLY", "true");
+    renderWithAuth(<SignupPage />);
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/login"));
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
   it("redirects to home when already authenticated", async () => {
     renderWithAuth(<SignupPage />, {
       initialUser: toAuthUser({ email: "x@y.z", displayName: "x" }),

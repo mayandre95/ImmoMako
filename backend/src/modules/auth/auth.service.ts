@@ -1,11 +1,13 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   OnModuleInit,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
+import { randomUUID } from 'node:crypto';
 import { DbService } from '../db/db.service';
 import { signAuthToken } from '../../lib/auth-token';
 import { DEV_JWT_SECRET } from '../../lib/jwt-secret';
@@ -77,6 +79,8 @@ export type PublicUser = {
 
 const BCRYPT_ROUNDS = 10;
 
+const GUEST_EMAIL_PATTERN = 'guest-%@guest.invalid';
+
 function toPublicUser(row: AppUserRow): PublicUser {
   return {
     id: row.id,
@@ -131,6 +135,10 @@ export class AuthService implements OnModuleInit {
     locale?: 'en' | 'fr';
     theme?: 'light' | 'dark';
   }): Promise<{ user: PublicUser; token: string }> {
+    // Online version: guests only, so that no email address is ever stored.
+    if (this.config.get<string>('GUEST_ONLY') === 'true') {
+      throw new ForbiddenException('Sign-up is disabled');
+    }
     const email = params.email.trim().toLowerCase();
     const displayName = params.displayName?.trim() || defaultDisplayName(email);
     const locale = params.locale ?? 'en';
@@ -154,6 +162,35 @@ export class AuthService implements OnModuleInit {
       }
       throw err;
     }
+  }
+
+  /** Temporary account, to try the app without giving an email. Nobody can log in to it. */
+  async createGuest(params: {
+    locale?: 'en' | 'fr';
+    theme?: 'light' | 'dark';
+  }): Promise<{ user: PublicUser; token: string }> {
+    // Sessions last 7 days: older guests can no longer come back.
+    await this.db.query(
+      `DELETE FROM app_user WHERE email LIKE $1 AND created_at < NOW() - INTERVAL '7 days'`,
+      [GUEST_EMAIL_PATTERN],
+    );
+    const locale = params.locale ?? 'en';
+    const res = await this.db.query<AppUserRow>(
+      `
+      INSERT INTO app_user (email, password_hash, display_name, locale, theme)
+      VALUES ($1, $2, $3, $4, $5)
+      RETURNING ${USER_COLUMNS}
+      `,
+      [
+        `guest-${randomUUID()}@guest.invalid`,
+        'no-password', // not a bcrypt hash: never matches a password
+        locale === 'fr' ? 'Invité' : 'Guest',
+        locale,
+        params.theme ?? 'light',
+      ],
+    );
+    const user = toPublicUser(res.rows[0]);
+    return { user, token: this.createToken(user) };
   }
 
   async login(params: {

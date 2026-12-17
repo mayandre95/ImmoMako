@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HomeDashboard } from "@/components/HomeDashboard";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { OnboardingModal } from "@/components/OnboardingModal";
 import { RankingDashboard } from "@/components/RankingDashboard";
 import { useAuth } from "@/lib/auth-context";
@@ -29,11 +30,7 @@ export function DashboardViewShell() {
   }, [showMetrics, showRanking]);
 
   if (!ready) {
-    return (
-      <div className="flex min-h-[50vh] items-center justify-center text-sm text-ink-700 dark:text-ink-300">
-        {t("common.loading")}
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (!user) {

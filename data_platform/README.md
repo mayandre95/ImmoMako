@@ -40,6 +40,7 @@ Ingestion loaders land public datasets into Postgres `raw_*` tables, then **dbt*
 | `dbt_test.sh` | `dbt test` on **`immomako_test`** (forwards args). |
 | `test.sh` | Ingestion tests + `dbt build` (uses **`immomako_test`** only). |
 | `load_sample_demo.sh` | Sample loads (`data/sample`) + `dbt deps` + `dbt build` (**`immomako`**). |
+| `export_online.sh` | Light national database for free hosting (~600 MB), read from **`immomako`**. |
 | `load_all_default.sh` | Production loads from default public URLs + dbt refresh (**`immomako`**). |
 
 Two databases on the same PostGIS instance:

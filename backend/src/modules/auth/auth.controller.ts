@@ -13,6 +13,7 @@ import {
   ApiConflictResponse,
   ApiCookieAuth,
   ApiCreatedResponse,
+  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -33,6 +34,8 @@ const registerSchema = z.object({
   locale: z.enum(['en', 'fr']).optional(),
   theme: z.enum(['light', 'dark']).optional(),
 });
+
+const guestSchema = registerSchema.pick({ locale: true, theme: true });
 
 const loginSchema = z.object({
   email: z.string().trim().email(),
@@ -79,6 +82,8 @@ const registerBody = {
   },
   required: ['email', 'password'],
 };
+
+const guestBody = { type: 'object', properties: { locale, theme } };
 
 const loginBody = {
   type: 'object',
@@ -161,6 +166,7 @@ export class AuthController {
   @ApiCreatedResponse({ description: 'Also sets the session cookie.', schema: userSchema })
   @ApiBadRequestResponse({ description: 'Invalid request body' })
   @ApiConflictResponse({ description: 'Email already registered' })
+  @ApiForbiddenResponse({ description: 'Sign-up is disabled (GUEST_ONLY=true)' })
   async register(@Body() body: unknown, @Res({ passthrough: true }) res: Response) {
     const input = parseBody(registerSchema, body);
     const { user, token } = await this.auth.register({
@@ -170,6 +176,20 @@ export class AuthController {
       locale: input.locale,
       theme: input.theme,
     });
+    setAuthCookie(res, token);
+    return user;
+  }
+
+  @Post('guest')
+  @ApiOperation({ summary: 'Try the app without an account' })
+  @ApiBody({ schema: guestBody })
+  @ApiCreatedResponse({
+    description: 'Temporary user, deleted after 7 days. Also sets the session cookie.',
+    schema: userSchema,
+  })
+  @ApiBadRequestResponse({ description: 'Invalid request body' })
+  async guest(@Body() body: unknown, @Res({ passthrough: true }) res: Response) {
+    const { user, token } = await this.auth.createGuest(parseBody(guestSchema, body ?? {}));
     setAuthCookie(res, token);
     return user;
   }

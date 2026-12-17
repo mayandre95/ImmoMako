@@ -15,6 +15,13 @@ export function registerUser(params: {
   return apiPost<AuthUser>("/auth/register", params);
 }
 
+export function startGuestSession(params: {
+  locale?: "en" | "fr";
+  theme?: "light" | "dark";
+}): Promise<AuthUser> {
+  return apiPost<AuthUser>("/auth/guest", params);
+}
+
 export function loginUser(params: {
   email: string;
   password: string;

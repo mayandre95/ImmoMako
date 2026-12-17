@@ -1,9 +1,10 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Pool, PoolConfig, QueryResult, QueryResultRow } from 'pg';
 
 @Injectable()
 export class DbService implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(DbService.name);
   private pool!: Pool;
 
   constructor(private readonly config: ConfigService) {}
@@ -26,10 +27,12 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
       connectionTimeoutMillis: this.config.get<number>('POSTGRES_POOL_CONN_TIMEOUT_MS')
         ? Number(this.config.get('POSTGRES_POOL_CONN_TIMEOUT_MS'))
         : 10_000,
-      ssl: this.config.get<string>('POSTGRES_SSL', 'false') === 'true' ? { rejectUnauthorized: false } : undefined,
+      ssl: this.config.get<string>('POSTGRES_SSL', 'false') === 'true' ? true : undefined,
     };
 
     this.pool = new Pool(poolConfig);
+    // Serverless databases close idle connections. Without a listener, this would stop the API.
+    this.pool.on('error', (err) => this.logger.warn(`Idle connection lost: ${err.message}`));
   }
 
   async onModuleDestroy() {

@@ -55,6 +55,7 @@ export { fetchMapTransactions } from "./map";
 export {
   fetchCurrentUser,
   loginUser,
+  startGuestSession,
   logoutUser,
   registerUser,
   saveUserPreferences,

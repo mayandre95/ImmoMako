@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { useAuth } from "@/lib/auth-context";
+import { isGuestOnly } from "@/lib/guest-only";
 import { useLocale } from "@/lib/locale-context";
 import { useTheme } from "@/lib/theme-context";
 
@@ -19,7 +21,8 @@ export default function SignupPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (ready && user) router.replace("/");
+    if (isGuestOnly()) router.replace("/login");
+    else if (ready && user) router.replace("/");
   }, [ready, user, router]);
 
   async function onSubmit(e: FormEvent) {
@@ -43,12 +46,8 @@ export default function SignupPage() {
     router.replace("/");
   }
 
-  if (!ready) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center text-sm text-ink-700 dark:text-ink-300">
-        {t("common.loading")}
-      </div>
-    );
+  if (!ready || isGuestOnly()) {
+    return <LoadingScreen />;
   }
 
   if (user) {

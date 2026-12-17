@@ -9,6 +9,7 @@ describe("LoginPage", () => {
   beforeEach(() => {
     mockRouter.replace.mockClear();
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
     localStorage.setItem("immomako_locale", "en");
     document.documentElement.lang = "en";
   });
@@ -86,6 +87,28 @@ describe("LoginPage", () => {
     expect(
       await screen.findByText("E-mail ou mot de passe incorrect."),
     ).toBeInTheDocument();
+  });
+
+  it("opens the app without an account", async () => {
+    const { userEvent } = await import("@testing-library/user-event");
+    const ue = userEvent.setup();
+    vi.spyOn(api, "startGuestSession").mockResolvedValue(
+      toAuthUser({ email: "guest-1@guest.invalid", displayName: "Guest" }),
+    );
+    renderWithAuth(<LoginPage />);
+    await ue.click(await screen.findByRole("button", { name: "Try without an account" }));
+    await waitFor(() => {
+      expect(api.startGuestSession).toHaveBeenCalledWith({ locale: "en", theme: "light" });
+      expect(mockRouter.replace).toHaveBeenCalledWith("/");
+    });
+  });
+
+  it("only offers guest access in the online version", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GUEST_ONLY", "true");
+    renderWithAuth(<LoginPage />);
+    expect(await screen.findByRole("button", { name: "Try without an account" })).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Sign up" })).not.toBeInTheDocument();
   });
 
   it("requires email before submit", async () => {
